@@ -3,6 +3,8 @@
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
 > Geändert am 10.11.2026: Alle KI-Funktionen sind entfallen. US-09 beschreibt jetzt die Volltextsuche. US-10, US-15, US-18 und US-19 sind entfallen. In den übrigen Stories sind Verweise auf Tutor, Sprachmodell und Arbeitsbereich angepasst.
+>
+> Geändert am 26.11.2026: Projekt umbenannt zu studip-plus. US-12 und US-14 (Fristen-Tracker) gehören jetzt zum MVP (vorher nein), siehe [06-mvp.md](06-mvp.md).
 
 User Stories verfeinern die Epics aus [03-epics.md](03-epics.md). Sie folgen der Vorlage des Kursbuchs:
 
@@ -36,9 +38,9 @@ Die Spalte „MVP“ zeigt, welche Stories zum MVP gehören (siehe [06-mvp.md](0
 | US-09 | Inhalte durchsuchen | EP-04 | Must | ja |
 | US-10 | Cloud-Sprachmodell nutzen | EP-04 | entfallen | – |
 | US-11 | Änderungen seit dem letzten Sync anzeigen | EP-05 | Should | ja |
-| US-12 | Anstehende Fristen sehen | EP-08 | Should | nein |
+| US-12 | Anstehende Fristen sehen | EP-08 | Must | ja |
 | US-13 | Heutige Veranstaltungen sehen | EP-09 | Should | ja |
-| US-14 | Frist selbst eintragen | EP-08 | Should | nein |
+| US-14 | Frist selbst eintragen | EP-08 | Must | ja |
 | US-15 | Tagesbriefing im Chat „Mein Tag“ lesen | EP-09 | entfallen | – |
 | US-16 | Stud.IP-Nachrichten beim Modul sehen | EP-10 | Should | ja |
 | US-17 | Dateien als Ordnerstruktur durchsuchen | EP-11 | Should | ja |
@@ -196,7 +198,7 @@ Als Studierende:r möchte ich nach jedem Sync sehen, welche Dateien neu, geände
 
 Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module sehen, um keine Abgabe zu verpassen.
 
-**Priorität:** Should. **Begründung:** Erfüllt G-04.1 (Teil des optionalen Ziels G-04). Hoher Nutzen im Alltag, der Kernnutzen funktioniert aber auch ohne. Die Datenquelle in Stud.IP ist noch ungeklärt (siehe offener Punkt).
+**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist eine der drei namensgebenden Zusatzfunktionen von studip-plus. Die Datenquelle in Stud.IP ist noch ungeklärt (siehe offener Punkt); falls Stud.IP keine Fristen liefert, trägt US-14 das Ziel allein.
 
 **Akzeptanzkriterien:**
 - **AK1:** Gegeben ein Modul hat anstehende Fristen, dann zeigt die Chatliste bei diesem Modul die verbleibenden Kalendertage bis zur nächsten Frist (z. B. „T−4“). Eine Frist am nächsten Tag hat 1 verbleibenden Tag.
@@ -213,7 +215,7 @@ Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module sehen,
 
 Als Studierende:r möchte ich eigene Fristen eintragen, bearbeiten und löschen, um auch Abgaben im Blick zu behalten, die nicht in Stud.IP stehen.
 
-**Priorität:** Should. **Begründung:** Erfüllt zusammen mit US-12 das Ziel G-04.1. Liefert Stud.IP keine Abgabefristen über die API, ist diese Story die einzige Quelle für die Fristenübersicht. Dann steigt ihre Priorität auf die von US-12.
+**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Erfüllt zusammen mit US-12 das Ziel G-04.1 und ist Teil des Fristen-Trackers. Liefert Stud.IP keine Abgabefristen über die API, ist diese Story die einzige Quelle für die Fristenübersicht.
 
 **Akzeptanzkriterien:**
 - **AK1:** Gegeben ich wähle im Bereich „Fristen“ eines Modul-Chats „Frist eintragen“ und gebe Titel und Datum ein, wenn ich „Frist speichern“ wähle, dann erscheint die Frist bei diesem Modul mit der Herkunft „selbst eingetragen“.

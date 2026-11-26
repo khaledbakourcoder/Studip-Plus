@@ -3,15 +3,17 @@
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
 > Geändert am 10.11.2026: Der Chatbot ist durch eine Volltextsuche ersetzt. Alle KI-Funktionen sind entfallen.
+>
+> Geändert am 26.11.2026: Projekt umbenannt zu studip-plus. US-12 und US-14 (Fristen-Tracker) gehören jetzt zum MVP.
 
 ## Ziel
 
-Der MVP ist eine lokale Web-App, die die Inhalte aller Module des aktuellen Semesters durchsuchbar macht: Dateien, Ankündigungen und Nachrichten der Lehrenden. Die App zeigt diese Inhalte an. Man kann nichts anlegen oder ändern. Erlaubt ist nur, Einträge als gelesen zu markieren.
+Der MVP ist eine bessere Stud.IP-Oberfläche mit drei Kernfunktionen: einem Dashboard („Mein Tag“), einer Volltextsuche über Dateien, Ankündigungen und Nachrichten der Lehrenden, und einem Fristen-Tracker. Die App zeigt Stud.IP-Inhalte an und ergänzt eigene Fristen. Änderbar ist nur, Einträge als gelesen zu markieren und eigene Fristen zu verwalten (US-14) — an Stud.IP selbst wird nichts geändert.
 
 ## Grundregeln
 
 - **Stud.IP wird nur gelesen.** Die App sendet nur GET-Anfragen. „Gelesen“ gilt nur in der App (US-11 AK5, US-16 AK5).
-- **Nichts bearbeiten.** Es gibt keine eigenen Fristen und keine Zuordnung von Kursen zu Modulen.
+- **Eigene Daten nur lokal.** Fristen, die Nutzende selbst eintragen (US-14), und ihr Gelesen-Status liegen nur in der App. Eine Zuordnung von Kursen zu Modulen gibt es im MVP nicht.
 - **Alles lokal.** Suche und Anzeige laufen auf dem eigenen Rechner. Kursinhalte und Nachrichten gehen an keinen anderen Host (NFR-03).
 - **Keine KI.** Die Suche ist eine Volltextsuche mit Rangfolge nach BM25 ([ADR-06](../architecture/adr/ADR-06-volltextsuche.md)).
 
@@ -30,9 +32,9 @@ Der MVP ist eine lokale Web-App, die die Inhalte aller Module des aktuellen Seme
 | US-09 | Inhalte durchsuchen | ja | Kernnutzen, einschließlich AK7 (Suche über alle Module unter „Mein Tag“). |
 | US-10 | Cloud-Sprachmodell nutzen | entfallen | KI-Funktion entfällt (10.11.2026). |
 | US-11 | Änderungen seit dem letzten Sync anzeigen | ja | Anzeige von neuen Dateien und Ankündigungen, als gelesen markieren. |
-| US-12 | Anstehende Fristen sehen | nein | Die Datenquelle in Stud.IP ist ungeklärt (siehe offener Punkt bei US-12). |
+| US-12 | Anstehende Fristen sehen | ja | Kernfunktion Fristen-Tracker. Die Datenquelle in Stud.IP ist ungeklärt (siehe offener Punkt bei US-12), notfalls trägt US-14 allein. |
 | US-13 | Heutige Veranstaltungen sehen | ja | Reine Anzeige, die Daten liefert Stud.IP. |
-| US-14 | Frist selbst eintragen | nein | Bearbeiten. |
+| US-14 | Frist selbst eintragen | ja | Kernfunktion Fristen-Tracker, ggf. einzige Fristenquelle. |
 | US-15 | Tagesbriefing lesen | entfallen | Brauchte ein Sprachmodell (10.11.2026). |
 | US-16 | Stud.IP-Nachrichten beim Modul sehen | ja | Anzeige beim Modul, als gelesen markieren. Die Suche findet die Nachrichten mit. |
 | US-17 | Dateien als Ordnerstruktur durchsuchen | ja | Reine Anzeige und Filter nach Namen. |

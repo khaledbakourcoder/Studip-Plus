@@ -1,6 +1,8 @@
 # Epics
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+>
+> Geändert am 26.11.2026: Projekt umbenannt zu studip-plus (Zusatzfunktionen statt KI-Tutor). EP-08 Fristenübersicht ist jetzt eine der drei Kernfunktionen (Dashboard, Suche, Fristen-Tracker) und wechselt von Should auf Must; US-12 und US-14 gehören jetzt zum MVP (siehe [06-mvp.md](06-mvp.md)).
 
 Epics beschreiben die großen Funktionsbereiche aus Sicht der Nutzerrolle. Sie werden in [04-user-stories.md](04-user-stories.md) zu User Stories verfeinert. Die Priorisierung folgt MoSCoW (Must, Should, Could, Won't). Welche Stories zum MVP gehören, steht in [06-mvp.md](06-mvp.md).
 
@@ -17,7 +19,7 @@ Epics beschreiben die großen Funktionsbereiche aus Sicht der Nutzerrolle. Sie w
 | EP-05 | Neuigkeiten-Übersicht | Should | G-01.3 | US-11 |
 | EP-06 | Knowledge Graph pro Modul | entfallen | – | – |
 | EP-07 | Personalisiertes Dashboard | Won't (v1.0) | – | – |
-| EP-08 | Fristenübersicht | Should | G-04.1 | US-12, US-14 |
+| EP-08 | Fristenübersicht (Fristen-Tracker) | Must | G-04.1 | US-12, US-14 |
 | EP-09 | Tagesübersicht | Should | G-04.2 | US-13 |
 | EP-10 | Nachrichten beim Modul | Should | G-05 | US-16 |
 | EP-11 | Dateien im Modul | Should | G-01.3 | US-17 |
@@ -94,13 +96,15 @@ Epics beschreiben die großen Funktionsbereiche aus Sicht der Nutzerrolle. Sie w
 
 **Priorität:** Won't (v1.0). **Begründung:** Hoher Aufwand bei Entwurf und Test, und das Epic trägt zu keinem Must-Ziel bei. Personalisierung nach „Lernstilen“ ist zudem wissenschaftlich nicht belegt (Pashler et al., 2008). Das Epic bleibt als mögliche Erweiterung dokumentiert.
 
-## EP-08 Fristenübersicht
+*Abzugrenzen von „Mein Tag“ (EP-05, EP-08, EP-09): Das ist bereits ein Dashboard mit Übersicht, Suche, Neuigkeiten und Fristen für alle Module — nur ohne individuelles Onboarding/Personalisierung. EP-07 beschreibt ausschließlich diese zusätzliche Personalisierungsschicht.*
+
+## EP-08 Fristenübersicht (Fristen-Tracker)
 
 **Beschreibung:** Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module in der Navigation, beim Modul und unter „Mein Tag“ sehen und eigene Fristen eintragen.
 
 **Ziele:** G-04.1
 
-**Priorität:** Should. **Begründung:** Fristen sind im Studienalltag die dringendste Information und stehen deshalb bei jedem Modul direkt in der Navigation. Der Kernnutzen (Sync und Suche) funktioniert aber auch ohne sie, und ob Stud.IP Abgabefristen über die API liefert, ist noch ungeklärt (siehe US-12, offener Punkt).
+**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist neben Dashboard und Suche eine der drei namensgebenden Zusatzfunktionen von studip-plus gegenüber Stud.IP selbst. Ob Stud.IP Abgabefristen über die API liefert, ist noch ungeklärt (siehe US-12, offener Punkt); falls nicht, trägt US-14 (selbst eingetragene Fristen) allein das Ziel G-04.1.
 
 **Akzeptanzkriterien:**
 - US-12 und US-14 sind abgenommen.
