@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudIP-Tutor</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="navigation" aria-label="Navigation">
+    <a class="marke" href="#/"><span class="logo" aria-hidden="true">S</span>StudIP-Tutor</a>
+    <nav class="nav" aria-label="Ansichten und Module">
+      <ul class="ansichten">
+        <li><a href="#/" data-ansicht="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Mein Tag</a></li>
+        <li><a href="#/dateien" data-ansicht="dateien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Dateien</a></li>
+        <li><a href="#/neuigkeiten" data-ansicht="neuigkeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6z"/></svg>Neuigkeiten<span class="zahl" id="zahl-neu"></span></a></li>
+      </ul>
+      <h2 class="nav-titel">Module</h2>
+      <ul class="modulliste" id="modulliste"></ul>
+    </nav>
+    <div class="fortschritt" id="fortschritt" role="status" aria-live="polite" hidden>
+      <span id="fortschritt-text">Sync läuft …</span>
+      <progress id="fortschritt-balken"></progress>
+    </div>
+    <div class="fuss">
+      <span class="stand" id="stand">–</span>
+      <button type="button" class="symbol" id="sync" aria-label="Jetzt synchronisieren" title="Jetzt synchronisieren">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.9L20 16"/><path d="M20 20v-4h-4"/></svg>
+      </button>
+    </div>
+  </aside>
+  <main id="inhalt" class="inhalt" tabindex="-1"></main>
+</div>
+
+<div id="hinweis" class="hinweis" role="status" aria-live="polite" hidden></div>
+
+<div id="anmeldung" class="anmeldung" hidden>
+  <form id="anmeldeformular" class="anmeldekarte">
+    <p class="marke"><span class="logo" aria-hidden="true">S</span>StudIP-Tutor</p>
+    <h1>Anmelden</h1>
+    <p class="leise">Mit deinem Stud.IP-Konto der HS Flensburg. Das Passwort liegt danach nur im Schlüsselbund deines Rechners.</p>
+    <label>Benutzername <input name="benutzer" autocomplete="username" required></label>
+    <label>Passwort <input name="passwort" type="password" autocomplete="current-password" required></label>
+    <p class="fehler" id="anmeldefehler" role="alert"></p>
+    <button type="submit" class="primaer" id="anmeldeknopf">Anmelden</button>
+    <p class="leise klein" id="demohinweis" hidden>Demo-Modus: Benutzer <b>demo</b>, Passwort <b>demo</b>. Es werden keine echten Daten geladen.</p>
+  </form>
+</div>
+</body>
+</html>
