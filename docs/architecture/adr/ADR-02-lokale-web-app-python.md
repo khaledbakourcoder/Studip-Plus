@@ -2,7 +2,9 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
-**Status:** vorgeschlagen · **Datum:** 29.10.2026 · **Bezug:** NFR-03, NFR-07, QS-02
+**Status:** ersetzt am 26.11.2026 · **Datum:** 29.10.2026 · **Bezug:** NFR-03, NFR-07, QS-02
+
+> **Ersetzt durch [ADR-09](ADR-09-nextjs-typescript.md).** Der Code zu dieser Entscheidung ist gelöscht. Die Entscheidung bleibt als Verlauf stehen und gilt nicht mehr.
 
 ## Kontext
 

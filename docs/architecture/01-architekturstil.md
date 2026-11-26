@@ -3,6 +3,8 @@
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
 > Geändert am 10.11.2026: Die KI-Komponenten (Sprachmodell, Tutor, Briefing, Agenten) sind entfallen. Der Architekturstil bleibt. Aus QS-05 und den Treibern sind die KI-Bezüge entfernt.
+>
+> Geändert am 26.11.2026: Stack-Wechsel von Python/FastAPI auf Next.js/TypeScript ([ADR-09](adr/ADR-09-nextjs-typescript.md)). Schichten und Qualitätsszenarien bleiben, nur die Technik je Schicht ändert sich (siehe Abschnitt 4).
 
 Die Architektur wird nach dem Attribute-Driven Design (ADD) des Kursbuchs (Kapitel 3.6) hergeleitet: von den Qualitätsanforderungen über Szenarien und Taktiken zum Architekturmuster.
 
@@ -46,15 +48,15 @@ Die Treiber sind die nichtfunktionalen Anforderungen aus [05-nfr.md](../requirem
 
 Das System ist **ein** Programm, das lokal auf dem Rechner der Studierenden läuft. Intern ist es in fünf Schichten geteilt. Jede Schicht nutzt nur die Schicht darunter. Externe Systeme werden in der Infrastrukturschicht über Adapter angebunden. Die Oberfläche läuft im Browser und spricht über HTTP mit dem lokalen Server (Client-Server auf einem Gerät).
 
-| Schicht | Aufgabe |
-|---|---|
-| Präsentation | Weboberfläche im Design „Arbeitsplatz hell“ (Desktop-first) |
-| Steuerung | HTTP-Endpunkte, nehmen Anfragen an und rufen Anwendungsdienste auf |
-| Anwendung | Anwendungsfälle: Anmeldung, Sync, Aufbereitung, Inhaltssuche, Übersicht, Nachrichten, Dateien (Fristen nach dem MVP) |
-| Domäne | Fachobjekte: Modul, Kurs, Datei, Termin, Ankündigung, Nachricht, Treffer |
-| Infrastruktur | Adapter zu Stud.IP, Schlüsselbund, SQLite, Dateiablage, MarkItDown, Suchindex |
+| Schicht | Aufgabe | Technik (ADR-09) |
+|---|---|---|
+| Präsentation | Weboberfläche: Dashboard „Mein Tag“, Modulansicht, Suche, Fristen-Tracker | Next.js App Router, React Server/Client Components |
+| Steuerung | Endpunkte, nehmen Anfragen an und rufen Anwendungsdienste auf | Next.js Route Handlers, Server Actions |
+| Anwendung | Anwendungsfälle: Anmeldung, Sync, Aufbereitung, Inhaltssuche, Übersicht, Nachrichten, Dateien, Fristen | TypeScript, framework-unabhängig |
+| Domäne | Fachobjekte: Modul, Kurs, Datei, Termin, Ankündigung, Nachricht, Treffer, Frist | TypeScript |
+| Infrastruktur | Adapter zu Stud.IP, Schlüsselbund, SQLite, Dateiablage, Dateiumwandlung, Suchindex | `better-sqlite3`, `@napi-rs/keyring`, `officeparser` |
 
-Details: [02-komponenten.md](02-komponenten.md), [03-verteilung.md](03-verteilung.md), Begründung: [ADR-01](adr/ADR-01-schichtenarchitektur.md).
+Details: [02-komponenten.md](02-komponenten.md), [03-verteilung.md](03-verteilung.md), Begründung: [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-09](adr/ADR-09-nextjs-typescript.md).
 
 ## 5. Betrachtete Alternativen
 
