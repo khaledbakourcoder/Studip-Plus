@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Lokale Daten der App, enthalten echte Kursinhalte und Nachrichten
+demo-daten/
+demo-daten-ki/
+spike-studip/out/
+
+# Urheberrechtlich geschütztes Kursmaterial und abgeleitete Daten
+moodle/
+graphify-out/
+
+# Anderes Projekt
+Software/

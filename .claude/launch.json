@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studip-tutor",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "studip_tutor", "--kein-browser"],
+      "port": 8765,
+      "url": "http://127.0.0.1:8765"
+    },
+    {
+      "name": "studip-tutor-demo",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "studip_tutor", "--demo", "--neu", "--kein-browser", "--port", "8766"],
+      "port": 8766,
+      "url": "http://127.0.0.1:8766"
+    }
+  ]
+}
