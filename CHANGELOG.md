@@ -2,6 +2,24 @@
 
 ## Unveröffentlicht
 
+### Geändert (26.11.2026): Umbenennung zu studip-plus, Stack-Wechsel auf Next.js/TypeScript
+
+Auslöser: Projektentscheidung, das Produkt klar als Nicht-KI-Anwendung zu positionieren ("bessere Stud.IP-Oberfläche" statt "Tutor") und auf Next.js/TypeScript umzusteigen.
+
+**Name und Funktionsumfang**
+- Arbeitstitel von „StudIP-Tutor“ zu „studip-plus“ geändert (`docs/requirements/01-vision.md`).
+- EP-08 Fristenübersicht (Fristen-Tracker) von Should auf Must hochgestuft und ins MVP aufgenommen (US-12, US-14). Die drei Kernfunktionen sind jetzt: Dashboard „Mein Tag“, Volltextsuche, Fristen-Tracker.
+
+**Stack**
+- Neu: [ADR-09](docs/architecture/adr/ADR-09-nextjs-typescript.md) — Next.js (App Router) mit TypeScript statt Python/FastAPI.
+- Ersetzt: [ADR-02](docs/architecture/adr/ADR-02-lokale-web-app-python.md) (Python/FastAPI). Überarbeitet: [ADR-04](docs/architecture/adr/ADR-04-schluesselbund.md) (Node-Bibliothek statt Python `keyring`).
+- Node-Äquivalente: `better-sqlite3` statt Pythons `sqlite3`, `officeparser` statt MarkItDown, `@napi-rs/keyring` statt `keyring`.
+
+**Code**
+- Gelöscht: die komplette Python-Implementierung (`src/`, `tests/`, `pyproject.toml`), die Python-Launch-Konfiguration und die virtuelle Umgebung. Das Next.js-Projekt wird neu aufgesetzt.
+
+**Nicht geprüft:** Next.js-Projekt ist noch nicht aufgesetzt; Design-Dokumente (Klassendiagramm, Sequenzdiagramme, Datenbankschema, Oberfläche) sind noch nicht auf TypeScript/Next.js aktualisiert.
+
 ### Entfernt (10.11.2026): alle KI-Funktionen
 
 Auslöser: Entscheidung des Projektbearbeiters, die App ohne KI weiterzuführen. Die KI-Unterstützung bei der Erstellung von Entwurf und Code bleibt offengelegt (`ki-nutzung.md`).
