@@ -6,6 +6,8 @@
 
 > **Wichtig:** Die Personas und ihre Reaktionen sind **simuliert**. Sie ersetzen keinen Test mit echten Studierenden. Sie helfen, offensichtliche Stolperstellen vor dem echten Test zu finden (NFR-07 verlangt einen Test mit 3 Personen).
 
+> **Überholt (26.11.2026):** Zusätzlich zum KI-Hinweis oben: Stack-Wechsel auf Next.js/TypeScript (ADR-09) und Fristen-Tracker jetzt im MVP (vorher nach dem MVP). Gültig bleiben die UI-Konzepte; ein neuer Walkthrough mit dem Fristen-Tracker im MVP steht aus.
+
 **Gegenstand:** die Screens „Hell – Mein Tag“ und „Hell – Modul Datenbanken“ im Design-Canvas, Stand 29.10.2026.
 
 **Methode:** Cognitive Walkthrough mit lautem Denken. Jede Persona sieht den Screen 5 Sekunden lang, sagt ihren ersten Eindruck und löst dann sechs Aufgaben. Bewertet wird, ob sie den Weg ohne Hilfe findet:

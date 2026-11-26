@@ -1,5 +1,7 @@
 # Klassendiagramm und Paketstruktur
 
+
+> **Überholt (26.11.2026):** Stack-Wechsel auf Next.js/TypeScript (ADR-09). Inhaltlich noch gültig, Technik-Bezüge (Python-Pakete, Dateinamen) sind zu überarbeiten.
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
 > Geändert am 10.11.2026: Die KI-Klassen (`Antwort`, `Agent`, `EigeneDatei`, `TutorService`, `BriefingService`, `AgentenService`, `ILanguageModel`, `OllamaModel`, `OpenAIModel`) sind entfallen. Neu ist der `InhaltsSucheService`. `Frist` und `FristenService` sind Entwurf nach dem MVP und noch nicht im Code.

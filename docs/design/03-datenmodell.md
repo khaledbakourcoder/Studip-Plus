@@ -1,5 +1,7 @@
 # Datenmodell
 
+
+> **Überholt (26.11.2026):** Stack-Wechsel auf Next.js/TypeScript (ADR-09). Inhaltlich noch gültig, Technik-Bezüge (Python-Pakete, Dateinamen) sind zu überarbeiten.
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
 > Geändert am 10.11.2026: `EIGENE_DATEI`, der Arbeitsbereich, die Agenten und das Sprachmodell sind entfallen. Passwörter stehen weiter nur im Schlüsselbund.
