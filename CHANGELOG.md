@@ -7,6 +7,8 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 ### Geändert
 - **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
 
+- **Dateiansicht aufgeräumt:** Module links als Liste statt 17 umbrechender Reiter; Dateien mit Typ-Kachel, Größe und Datum; Status nur noch als kurze Pille, wenn er etwas sagt; Ordner mit Symbol und Dateizahl; in der Seitenleiste der Modulansicht zweizeilige Namen.
+
 ### Behoben
 - **BUG-09:** Termine, die sich überschneiden, stehen in der Zeitleiste nebeneinander statt übereinander (`zeitleiste-spalten.ts`, Test TC-U45).
 

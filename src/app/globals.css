@@ -400,16 +400,145 @@ button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
 
 /* --- Dateibaum (US-17) --------------------------------------------------------------- */
 
-.baum { list-style: none; margin: 0; padding-left: 0; }
-.baum .baum { padding-left: 14px; border-left: 1px solid var(--rand); margin-left: 6px; }
-.baum summary { cursor: pointer; padding: 5px 0; font-weight: 600; }
-.baum .datei { display: flex; gap: 8px; align-items: baseline; padding: 3px 0 3px 18px; }
-.baum .datei button { all: unset; cursor: pointer; color: var(--akzent); }
-.baum .datei button:hover { text-decoration: underline; }
-.baum .datei button:focus-visible { box-shadow: var(--ring); }
+.dateibaum { container-type: inline-size; }
+.baum-werkzeuge { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.filterfeld {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-klein);
+  background: var(--flaeche) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a93a0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+.filterfeld:focus { outline: none; border-color: var(--akzent); box-shadow: var(--ring); }
+.baum-zaehler { margin: 0 0 8px; }
+
+.baum { list-style: none; margin: 0; padding: 0; }
+.baum .baum { margin-left: 17px; padding-left: 10px; border-left: 1px solid var(--rand-zart); }
+
+.ordner summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+.ordner summary::-webkit-details-marker { display: none; }
+.ordner summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 6px;
+  border-right: 1.5px solid #8a93a0;
+  border-bottom: 1.5px solid #8a93a0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+.ordner details[open] > summary::before { transform: rotate(45deg); }
+.ordner summary:hover { background: var(--grund); }
+.ordner-symbol { fill: #e6eef0; stroke: var(--akzent); stroke-width: 1.6; stroke-linejoin: round; flex-shrink: 0; }
+.ordner-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ordner-anzahl { font-size: 12px; font-weight: 500; color: var(--nebentext); white-space: nowrap; }
+
+.datei {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 8px 4px 8px;
+  border-radius: 8px;
+}
+.datei:hover { background: var(--grund); }
+.datei-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.datei-name button, .datei-name .nicht-lokal { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.datei-name button { all: unset; cursor: pointer; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.datei-name button:hover { color: var(--akzent); text-decoration: underline; }
+.datei-name button:focus-visible { box-shadow: var(--ring); border-radius: 4px; }
+.datei-name .nicht-lokal { color: var(--nebentext); }
+.datei-meta { display: flex; gap: 14px; font-size: 12px; color: var(--nebentext); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.datei-meta span:first-child { min-width: 52px; text-align: right; }
+.datei-meta span:last-child { min-width: 72px; text-align: right; }
+
+/* Typ-Kachel je Endung */
+.typ {
+  --m: #64748b;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 22px;
+  border-radius: 6px;
+  font: 700 10px/1 var(--schrift);
+  letter-spacing: 0.03em;
+  background: color-mix(in srgb, var(--m) 12%, white);
+  color: color-mix(in srgb, var(--m) 85%, black);
+  flex-shrink: 0;
+}
+.typ-pdf { --m: #dc2626; }
+.typ-pptx, .typ-ppt { --m: #ea580c; }
+.typ-docx, .typ-doc { --m: #2563eb; }
+.typ-xlsx, .typ-xls, .typ-csv { --m: #16a34a; }
+.typ-zip, .typ-rar, .typ-7z { --m: #78716c; }
+.typ-txt, .typ-md { --m: #475569; }
+.typ-png, .typ-jpg, .typ-jpeg, .typ-gif, .typ-svg { --m: #9333ea; }
+.typ-mp4, .typ-mov, .typ-mp3 { --m: #db2777; }
+
+.status-pille { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+.status-pille.neu { background: var(--akzent-hell); color: var(--akzent-tief); }
+.status-pille.warnung { background: #fef3c7; color: var(--signal); }
+.status-pille.grau { background: var(--grund); color: var(--nebentext); font-weight: 500; }
+
+/* In der schmalen Seitenleiste der Modulansicht: Name zweizeilig, Status darunter, ohne Größe und Datum */
+@container (max-width: 480px) {
+  .datei { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding-top: 6px; padding-bottom: 6px; }
+  .datei .typ { margin-top: 1px; }
+  .datei-meta { display: none; }
+  .datei-name { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .datei-name button, .datei-name .nicht-lokal {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.35;
+  }
+  .baum .baum { margin-left: 12px; padding-left: 6px; }
+  .ordner-anzahl { display: none; }
+}
+
+/* Alte Statusklassen (Suche, sonstige Stellen) */
 .status { font-size: 12px; color: var(--nebentext); }
 .status.neu { color: var(--akzent); font-weight: 600; }
 .status.warnung { color: var(--signal); }
+
+/* --- Seite „Dateien“: Modulauswahl links, Baum rechts ---------------------------- */
+
+.dateien-raster { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+.modul-auswahl { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
+.modul-auswahl button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--rund-klein);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: #374151;
+}
+.modul-auswahl button .name { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; font-size: 14px; }
+.modul-auswahl button:hover { background: var(--flaeche); }
+.modul-auswahl button[aria-selected="true"] { background: var(--flaeche); color: var(--text); font-weight: 600; box-shadow: var(--schatten); }
+.modul-auswahl-schmal { display: none; }
+.karte h2.dateien-titel { align-items: center; gap: 10px; font-size: 18px; margin: 0 0 14px; justify-content: flex-start; }
 
 /* --- Anmeldung (US-01) -------------------------------------------------------------- */
 
@@ -429,6 +558,9 @@ button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
 .filter .knopf[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
 
 @media (max-width: 1100px) {
+  .dateien-raster { grid-template-columns: 1fr; }
+  .modul-auswahl { display: none; }
+  .modul-auswahl-schmal { display: block; width: 100%; min-width: 0; min-height: 42px; padding: 0 12px; border: 1px solid var(--rand); border-radius: var(--rund-klein); background: var(--flaeche); }
   .modul-raster { grid-template-columns: 1fr; }
   .raster { grid-template-columns: 1fr; }
   .kennzahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
