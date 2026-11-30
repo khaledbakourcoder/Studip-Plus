@@ -27,7 +27,13 @@ Jeder Eintrag folgt: Wofür wurde KI genutzt, mit welchem Prompt (sinngemäß), 
 - **Prompt (sinngemäß):** „Ich möchte das Projekt ändern … nur eine bessere Seite als Stud.IP bauen mit vielleicht Zusatzfunktionen, denn KI und Uni-Folien ist sehr sensibel“, danach „und ich würde das ganz mit Next.js nutzen“.
 - **Geprüft/verändert:** Git-Historie bewusst nicht zurückgesetzt, nur ergänzt (siehe Commit-Historie). ADR-02/05/07/08 als verworfen/ersetzt stehen gelassen statt gelöscht. Inhaltliche Prüfung der neuen Docs durch den Projektbearbeiter: _offen_.
 
+## 30.11.2026 – Next.js-Implementierung, Tests und restliche Artefakte
+
+- **Wofür:** Aufsetzen des Next.js/TypeScript-Projekts (`package.json`, ESLint, Vitest, Startskript); Portierung der früheren Python-Logik nach TypeScript (Domäne, Infrastruktur, Dienste); neue Umsetzung des Fristen-Trackers (US-12, US-14); Route Handlers und React-Oberfläche; Demo-Stud.IP mit erzeugten PDF-/PPTX-Dateien; 162 automatisierte Tests; Überarbeitung von Architektur- und Entwurfsdokumenten; neue Dokumente Stakeholder, Use Cases, ADR-10 bis ADR-12, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen, Traceability-Matrix, Entwurf der Reflexion; README und CHANGELOG.
+- **Prompt (sinngemäß):** „Mache das Projekt komplett fertig.“
+- **Vorgehen der KI:** Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und vorhandene Anforderungen gelesen; alten Python-Code aus der Git-Historie als Vorlage genutzt; App im Demo-Modus im Browser bedient und dabei gefundene Fehler behoben (BUG-02 bis BUG-06, siehe `docs/testing/issues.md`); Tests, Lint und Produktionsbuild ausgeführt.
+- **Geprüft/verändert:** _offen_ – vom Projektbearbeiter einzutragen: welche Teile gelesen, nachvollzogen, geändert wurden. Besonders zu prüfen: die Annahme in ADR-11 (Abgaben als Kurstermine), die Feldnamen des Stud.IP-Clients gegen das echte Stud.IP (OFF-01), die Inhalte von `docs/change-request.md` (Wortlaut der Änderung vom 13.11.2026) und `docs/reflexion.md` (muss eigene Erfahrungen wiedergeben).
+
 ## Noch offen
 
-- Code-Erstellung mit KI-Unterstützung (Next.js-Projekt ist noch nicht aufgesetzt) wird hier nachgetragen, sobald sie stattfindet.
 - Die „Geprüft/verändert“-Felder oben sind vom Projektbearbeiter noch auszufüllen (konsistent mit dem `_offen_`-Hinweis in den übrigen Dokumenten).

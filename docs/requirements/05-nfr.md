@@ -43,7 +43,7 @@ Jede nichtfunktionale Anforderung ist messbar formuliert und nennt, wie sie gepr
 
 **Anforderung:** Die App sendet keine Kursinhalte und keine Stud.IP-Nachrichten an Hosts außer Stud.IP und `localhost`.
 
-**Messung:** Ein Netzwerkmitschnitt während eines vollständigen Syncs und 20 Suchanfragen zeigt 0 Verbindungen zu anderen Hosts. Automatisch geprüft sind in `tests/akzeptanz/test_nfr.py` nur die 20 Suchanfragen. Ein Mitschnitt des Syncs gegen das echte Stud.IP steht noch aus.
+**Messung:** Ein Netzwerkmitschnitt während eines vollständigen Syncs und 20 Suchanfragen zeigt 0 Verbindungen zu anderen Hosts. Automatisch geprüft sind in `tests/akzeptanz/nfr.test.ts` (AT-N02) die 20 Suchanfragen: Während der Suche wird `fetch` kein einziges Mal aufgerufen. Dass der Stud.IP-Client nur die konfigurierte Stud.IP-Adresse anspricht, prüft TC-I24. Ein Mitschnitt des Syncs gegen das echte Stud.IP steht noch aus.
 
 **Priorität:** Must. **Begründung:** Kursmaterialien sind urheberrechtlich geschützt und dürfen nicht ohne Weiteres an Dritte gehen. Seit dem Wegfall der KI-Funktionen gibt es keinen Anlass mehr, Inhalte an andere Dienste zu senden. Der frühere Zielkonflikt mit einem Cloud-Modell entfällt.
 

@@ -198,7 +198,7 @@ Als Studierende:r möchte ich nach jedem Sync sehen, welche Dateien neu, geände
 
 Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module sehen, um keine Abgabe zu verpassen.
 
-**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist eine der drei namensgebenden Zusatzfunktionen von studip-plus. Die Datenquelle in Stud.IP ist noch ungeklärt (siehe offener Punkt); falls Stud.IP keine Fristen liefert, trägt US-14 das Ziel allein.
+**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist eine der drei namensgebenden Zusatzfunktionen von studip-plus. Als Quelle in Stud.IP dienen Abgabetermine der Kurse (siehe offener Punkt, ADR-11); alle übrigen Fristen trägt US-14.
 
 **Akzeptanzkriterien:**
 - **AK1:** Gegeben ein Modul hat anstehende Fristen, dann zeigt die Chatliste bei diesem Modul die verbleibenden Kalendertage bis zur nächsten Frist (z. B. „T−4“). Eine Frist am nächsten Tag hat 1 verbleibenden Tag.
@@ -209,7 +209,7 @@ Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module sehen,
 - **AK6:** Gegeben eine Frist ist abgelaufen, dann erscheint sie dort ebenfalls nicht mehr.
 - **AK7:** Gegeben ein Modul hat keine anstehenden Fristen, dann zeigt der Bereich „Fristen“ „Keine anstehenden Fristen“.
 
-**Offener Punkt:** Es ist noch zu prüfen, ob und wo die Stud.IP-JSON:API Abgabefristen liefert, z. B. über `GET /courses/{id}/events` oder an Abgabeordnern. Liefert sie keine, gibt es nur selbst eingetragene Fristen (US-14).
+**Offener Punkt (entschieden am 30.11.2026):** Die Stud.IP-JSON:API liefert keine eigenen Abgabefristen. Als Quelle „aus Stud.IP“ dienen Kurstermine, deren Titel oder Art eine Abgabe nennt, z. B. „Abgabe Übungsblatt 5“ ([ADR-11](../architecture/adr/ADR-11-fristenquelle.md)). Alle übrigen Abgaben tragen Studierende selbst ein (US-14). Ob Lehrende der HS Flensburg Abgaben so eintragen, ist mit echten Kursen noch zu prüfen.
 
 ### US-14 Frist selbst eintragen
 
@@ -245,7 +245,7 @@ Als Studierende:r möchte ich beim Öffnen der App sehen, welche Veranstaltungen
 - **AK6:** Gegeben ich habe heute keine Veranstaltungen, dann zeigt der Bereich „Heute“ „Heute keine Veranstaltungen“.
 - **AK7:** Gegeben ich habe heute Veranstaltungen, dann zeigt die Chatliste beim Chat „Mein Tag“ ihre Anzahl (z. B. „3 TERMINE“).
 
-**Offener Punkt:** Es ist noch zu prüfen, welche Felder `GET /users/{id}/schedule` und `GET /courses/{id}/events` liefern, insbesondere Uhrzeit, Raum, Art der Veranstaltung und ausgefallene Termine (AK5).
+**Offener Punkt:** Der Stud.IP-Client liest `GET /courses/{id}/events` und nimmt für Beginn, Ende, Art, Raum, Gruppe und „fällt aus“ jeweils das erste vorhandene von mehreren möglichen Feldern (z. B. `start`/`begin`, `location`/`room`, `is-cancelled`/`cancelled`). Gegen das echte Stud.IP der HS Flensburg ist das noch nicht geprüft (Testbericht, offene Punkte).
 
 ### US-15 Tagesbriefing im Chat „Mein Tag“ lesen
 

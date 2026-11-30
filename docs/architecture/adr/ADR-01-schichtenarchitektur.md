@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
-**Status:** vorgeschlagen · **Datum:** 29.10.2026, überarbeitet 10.11.2026 · **Bezug:** NFR-02, QS-01, QS-05
+**Status:** akzeptiert · **Datum:** 29.10.2026, überarbeitet 10.11.2026 · **Bezug:** NFR-02, QS-01, QS-05
 
 > Geändert am 10.11.2026: Die KI-Funktionen sind entfallen. Ursprünglich war der Grund der Schutz vor manipulierten Anweisungen in Kursdateien, die ein Sprachmodell erreichen könnten. Die Schichten und die Isolation der Suchkomponente bleiben bestehen.
 

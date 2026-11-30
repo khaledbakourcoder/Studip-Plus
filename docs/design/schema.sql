@@ -1,165 +1,176 @@
 -- Datenbankschema des MVP für SQLite (ab 3.35), beschrieben in 07-datenbankschema.md.
 -- Entwurf, erstellt mit KI-Unterstützung (Claude), siehe ki-nutzung.md.
--- Alle Zeitangaben sind ISO-8601-Text in UTC (siehe 03-datenmodell.md).
+-- Kopie der DDL aus src/lib/infrastruktur/schema.ts (Stand 30.11.2026). Alle Zeitangaben sind ISO-8601-Text in UTC.
 
-PRAGMA foreign_keys = ON;
 PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
 
 -- Stud.IP-Struktur ---------------------------------------------------------
 
-CREATE TABLE semester (
-    id          TEXT PRIMARY KEY,                       -- Stud.IP-ID
-    titel       TEXT NOT NULL,                          -- z. B. "WiSe 2026/27"
+CREATE TABLE IF NOT EXISTS semester (
+    id          TEXT PRIMARY KEY,
+    titel       TEXT NOT NULL,
     beginn      TEXT NOT NULL,
     ende        TEXT NOT NULL,
     ist_aktuell INTEGER NOT NULL DEFAULT 0 CHECK (ist_aktuell IN (0, 1)),
     CHECK (ende > beginn)
 );
 
-CREATE TABLE modul (
-    id   TEXT PRIMARY KEY,                              -- im MVP gleich der Kurs-ID (US-08 AK1)
+CREATE TABLE IF NOT EXISTS modul (
+    id   TEXT PRIMARY KEY,
     name TEXT NOT NULL
 );
 
-CREATE TABLE kurs (
-    id                 TEXT PRIMARY KEY,                -- Stud.IP-ID
+CREATE TABLE IF NOT EXISTS kurs (
+    id                 TEXT PRIMARY KEY,
     modul_id           TEXT NOT NULL REFERENCES modul(id),
     semester_id        TEXT NOT NULL REFERENCES semester(id),
-    nummer             TEXT,                            -- Veranstaltungsnummer, z. B. "452520"
+    nummer             TEXT,
     titel              TEXT NOT NULL,
     dateibereich_aktiv INTEGER NOT NULL CHECK (dateibereich_aktiv IN (0, 1))
 );
-CREATE INDEX kurs_modul ON kurs(modul_id);
+CREATE INDEX IF NOT EXISTS kurs_modul ON kurs(modul_id);
 
-CREATE TABLE person (
-    id   TEXT PRIMARY KEY,                              -- Stud.IP-ID
-    name TEXT                                           -- NULL, wenn das Profil nicht sichtbar ist
+CREATE TABLE IF NOT EXISTS person (
+    id   TEXT PRIMARY KEY,
+    name TEXT
 );
 
-CREATE TABLE kurs_lehrende (
+CREATE TABLE IF NOT EXISTS kurs_lehrende (
     kurs_id   TEXT NOT NULL REFERENCES kurs(id) ON DELETE CASCADE,
     person_id TEXT NOT NULL REFERENCES person(id),
     rolle     TEXT NOT NULL CHECK (rolle IN ('dozent', 'tutor')),
     PRIMARY KEY (kurs_id, person_id)
 );
-CREATE INDEX kurs_lehrende_person ON kurs_lehrende(person_id);
+CREATE INDEX IF NOT EXISTS kurs_lehrende_person ON kurs_lehrende(person_id);
 
-CREATE TABLE ordner (
-    id        TEXT PRIMARY KEY,                         -- Stud.IP-ID
+CREATE TABLE IF NOT EXISTS ordner (
+    id        TEXT PRIMARY KEY,
     kurs_id   TEXT NOT NULL REFERENCES kurs(id) ON DELETE CASCADE,
-    eltern_id TEXT REFERENCES ordner(id) ON DELETE CASCADE,  -- NULL beim Wurzelordner
+    eltern_id TEXT,
     name      TEXT NOT NULL,
-    typ       TEXT NOT NULL                             -- folder-type aus Stud.IP, z. B. StandardFolder
+    typ       TEXT NOT NULL
 );
-CREATE INDEX ordner_kurs ON ordner(kurs_id);
-CREATE INDEX ordner_eltern ON ordner(eltern_id);
+CREATE INDEX IF NOT EXISTS ordner_kurs ON ordner(kurs_id);
 
-CREATE TABLE datei (
-    id                TEXT PRIMARY KEY,                 -- file-ref-ID
+CREATE TABLE IF NOT EXISTS datei (
+    id                TEXT PRIMARY KEY,
     ordner_id         TEXT NOT NULL REFERENCES ordner(id) ON DELETE CASCADE,
-    datei_id          TEXT NOT NULL,                    -- files-ID, Teil des Delta-Schlüssels (US-05 AK3)
+    datei_id          TEXT NOT NULL,
     name              TEXT NOT NULL,
     chdate            TEXT NOT NULL,
     groesse           INTEGER NOT NULL CHECK (groesse >= 0),
     mime_typ          TEXT,
-    nutzungsbedingung TEXT,                             -- terms-of-use, z. B. SELFMADE_NONPUB
-    lokaler_pfad      TEXT,                             -- NULL, wenn übersprungen
-    markdown_pfad     TEXT,                             -- NULL, wenn nicht umgewandelt
-    inhalt_hash       TEXT,                             -- SHA-256, gleicher Inhalt wird nur einmal indiziert
+    nutzungsbedingung TEXT,
+    lokaler_pfad      TEXT,
+    markdown_pfad     TEXT,
+    inhalt_hash       TEXT,
     status            TEXT NOT NULL CHECK (status IN ('NEU', 'AKTUELL', 'GEAENDERT', 'ENTFERNT', 'NICHT_LESBAR', 'UEBERSPRUNGEN')),
-    grund             TEXT,                             -- Grund bei UEBERSPRUNGEN oder NICHT_LESBAR (US-04 AK4)
+    grund             TEXT,
     synchronisiert_am TEXT NOT NULL,
-    gelesen_am        TEXT,                             -- nur lokal (US-11 AK5)
+    gelesen_am        TEXT,
     CHECK (status NOT IN ('UEBERSPRUNGEN', 'NICHT_LESBAR') OR grund IS NOT NULL)
 );
-CREATE INDEX datei_ordner ON datei(ordner_id);
-CREATE INDEX datei_hash ON datei(inhalt_hash);
+CREATE INDEX IF NOT EXISTS datei_ordner ON datei(ordner_id);
+CREATE INDEX IF NOT EXISTS datei_hash ON datei(inhalt_hash);
 
-CREATE TABLE termin (
-    id         TEXT PRIMARY KEY,                        -- Stud.IP-ID
+CREATE TABLE IF NOT EXISTS termin (
+    id         TEXT PRIMARY KEY,
     kurs_id    TEXT NOT NULL REFERENCES kurs(id) ON DELETE CASCADE,
     beginn     TEXT NOT NULL,
     ende       TEXT,
     titel      TEXT,
-    art        TEXT,                                    -- z. B. Vorlesung oder Labor
+    art        TEXT,
     raum       TEXT,
+    gruppe     TEXT,
     faellt_aus INTEGER NOT NULL DEFAULT 0 CHECK (faellt_aus IN (0, 1)),
     CHECK (ende IS NULL OR ende >= beginn)
 );
-CREATE INDEX termin_beginn ON termin(beginn);
-CREATE INDEX termin_kurs ON termin(kurs_id);
+CREATE INDEX IF NOT EXISTS termin_beginn ON termin(beginn);
+CREATE INDEX IF NOT EXISTS termin_kurs ON termin(kurs_id);
 
-CREATE TABLE ankuendigung (
-    id              TEXT PRIMARY KEY,                   -- Stud.IP-ID
+CREATE TABLE IF NOT EXISTS ankuendigung (
+    id              TEXT PRIMARY KEY,
     kurs_id         TEXT NOT NULL REFERENCES kurs(id) ON DELETE CASCADE,
     titel           TEXT NOT NULL,
-    inhalt          TEXT NOT NULL DEFAULT '',           -- Text ohne HTML
+    inhalt          TEXT NOT NULL DEFAULT '',
     veroeffentlicht TEXT NOT NULL,
-    gelesen_am      TEXT                                -- nur lokal (US-11 AK5)
+    gelesen_am      TEXT
 );
-CREATE INDEX ankuendigung_kurs ON ankuendigung(kurs_id);
+CREATE INDEX IF NOT EXISTS ankuendigung_kurs ON ankuendigung(kurs_id);
 
-CREATE TABLE nachricht (
-    id          TEXT PRIMARY KEY,                       -- Stud.IP-ID
-    absender_id TEXT REFERENCES person(id),             -- NULL bei Systemnachrichten
+CREATE TABLE IF NOT EXISTS nachricht (
+    id          TEXT PRIMARY KEY,
+    absender_id TEXT REFERENCES person(id),
     betreff     TEXT NOT NULL,
-    inhalt      TEXT NOT NULL DEFAULT '',               -- Text ohne HTML
+    inhalt      TEXT NOT NULL DEFAULT '',
     gesendet    TEXT NOT NULL,
-    gelesen_am  TEXT                                    -- nur lokal (US-16 AK5)
+    gelesen_am  TEXT
 );
-CREATE INDEX nachricht_absender ON nachricht(absender_id);
-CREATE INDEX nachricht_gesendet ON nachricht(gesendet);
+CREATE INDEX IF NOT EXISTS nachricht_absender ON nachricht(absender_id);
 
 -- Zuordnung Nachricht → Modul über die Lehrenden, nicht gespeichert (US-16 AK2, AK3)
-CREATE VIEW nachricht_modul AS
+CREATE VIEW IF NOT EXISTS nachricht_modul AS
 SELECT DISTINCT n.id AS nachricht_id, k.modul_id
 FROM nachricht n
 JOIN kurs_lehrende kl ON kl.person_id = n.absender_id
 JOIN kurs k ON k.id = kl.kurs_id;
 
+-- Fristen-Tracker (US-12, US-14) ------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS frist (
+    id          TEXT PRIMARY KEY,
+    modul_id    TEXT NOT NULL REFERENCES modul(id) ON DELETE CASCADE,
+    titel       TEXT NOT NULL CHECK (length(trim(titel)) > 0),
+    faellig     TEXT NOT NULL,
+    mit_uhrzeit INTEGER NOT NULL CHECK (mit_uhrzeit IN (0, 1)),
+    herkunft    TEXT NOT NULL CHECK (herkunft IN ('STUDIP', 'EIGEN')),
+    erledigt_am TEXT
+);
+CREATE INDEX IF NOT EXISTS frist_modul ON frist(modul_id);
+CREATE INDEX IF NOT EXISTS frist_faellig ON frist(faellig);
+
 -- Suchindex (ADR-06) ------------------------------------------------------------
 
-CREATE TABLE abschnitt (
-    id              INTEGER PRIMARY KEY,                -- rowid, zugleich Schlüssel im FTS5-Index
-    modul_id        TEXT REFERENCES modul(id) ON DELETE CASCADE,  -- NULL bei allgemeinen Nachrichten
+CREATE TABLE IF NOT EXISTS abschnitt (
+    id              INTEGER PRIMARY KEY,
+    modul_id        TEXT REFERENCES modul(id) ON DELETE CASCADE,
     datei_id        TEXT REFERENCES datei(id) ON DELETE CASCADE,
     ankuendigung_id TEXT REFERENCES ankuendigung(id) ON DELETE CASCADE,
     nachricht_id    TEXT REFERENCES nachricht(id) ON DELETE CASCADE,
-    seite           INTEGER CHECK (seite >= 1),         -- Seite oder Folie, nur bei Dateien
+    seite           INTEGER CHECK (seite >= 1),
     tokens          INTEGER NOT NULL CHECK (tokens BETWEEN 1 AND 400),
     inhalt          TEXT NOT NULL,
-    -- genau eine Quelle
     CHECK ((datei_id IS NOT NULL) + (ankuendigung_id IS NOT NULL) + (nachricht_id IS NOT NULL) = 1),
     CHECK (seite IS NULL OR datei_id IS NOT NULL),
     CHECK (modul_id IS NOT NULL OR nachricht_id IS NOT NULL)
 );
-CREATE INDEX abschnitt_modul ON abschnitt(modul_id);
-CREATE INDEX abschnitt_datei ON abschnitt(datei_id);
-CREATE INDEX abschnitt_ankuendigung ON abschnitt(ankuendigung_id);
-CREATE INDEX abschnitt_nachricht ON abschnitt(nachricht_id);
+CREATE INDEX IF NOT EXISTS abschnitt_modul ON abschnitt(modul_id);
+CREATE INDEX IF NOT EXISTS abschnitt_datei ON abschnitt(datei_id);
+CREATE INDEX IF NOT EXISTS abschnitt_ankuendigung ON abschnitt(ankuendigung_id);
+CREATE INDEX IF NOT EXISTS abschnitt_nachricht ON abschnitt(nachricht_id);
 
--- Volltextindex über abschnitt.inhalt ohne zweite Kopie des Textes (external content)
-CREATE VIRTUAL TABLE abschnitt_fts USING fts5(
+CREATE VIRTUAL TABLE IF NOT EXISTS abschnitt_fts USING fts5(
     inhalt,
     content = 'abschnitt',
     content_rowid = 'id',
     tokenize = 'unicode61 remove_diacritics 2'
 );
 
-CREATE TRIGGER abschnitt_ai AFTER INSERT ON abschnitt BEGIN
+CREATE TRIGGER IF NOT EXISTS abschnitt_ai AFTER INSERT ON abschnitt BEGIN
     INSERT INTO abschnitt_fts(rowid, inhalt) VALUES (new.id, new.inhalt);
 END;
-CREATE TRIGGER abschnitt_ad AFTER DELETE ON abschnitt BEGIN
+CREATE TRIGGER IF NOT EXISTS abschnitt_ad AFTER DELETE ON abschnitt BEGIN
     INSERT INTO abschnitt_fts(abschnitt_fts, rowid, inhalt) VALUES ('delete', old.id, old.inhalt);
 END;
-CREATE TRIGGER abschnitt_au AFTER UPDATE OF inhalt ON abschnitt BEGIN
+CREATE TRIGGER IF NOT EXISTS abschnitt_au AFTER UPDATE OF inhalt ON abschnitt BEGIN
     INSERT INTO abschnitt_fts(abschnitt_fts, rowid, inhalt) VALUES ('delete', old.id, old.inhalt);
     INSERT INTO abschnitt_fts(rowid, inhalt) VALUES (new.id, new.inhalt);
 END;
 
 -- Technische Tabellen ----------------------------------------------------------
 
-CREATE TABLE sync_lauf (
+CREATE TABLE IF NOT EXISTS sync_lauf (
     id            INTEGER PRIMARY KEY,
     beginn        TEXT NOT NULL,
     ende          TEXT,
@@ -170,7 +181,7 @@ CREATE TABLE sync_lauf (
     uebersprungen INTEGER NOT NULL DEFAULT 0 CHECK (uebersprungen >= 0)
 );
 
-CREATE TABLE einstellung (
-    schluessel TEXT PRIMARY KEY,                        -- z. B. "benutzer"; keine Geheimnisse (NFR-01)
+CREATE TABLE IF NOT EXISTS einstellung (
+    schluessel TEXT PRIMARY KEY,
     wert       TEXT NOT NULL
 );

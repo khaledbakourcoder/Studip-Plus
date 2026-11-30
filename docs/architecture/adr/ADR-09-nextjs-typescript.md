@@ -2,7 +2,9 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
-**Status:** akzeptiert · **Datum:** 26.11.2026 · **Bezug:** NFR-03, NFR-07, QS-02, ADR-02
+**Status:** akzeptiert · **Datum:** 26.11.2026, umgesetzt 30.11.2026 · **Bezug:** NFR-03, NFR-07, QS-02, ADR-02
+
+> Ergänzt am 30.11.2026: Bei der Umsetzung zeigte sich, dass `officeparser` keine Seitengrenzen liefert. Die Dateiumwandlung nutzt deshalb `unpdf` und `jszip`, siehe [ADR-10](ADR-10-dateiumwandlung-unpdf-jszip.md). Die Steuerung nutzt nur Route Handlers, keine Server Actions. Getestet wird mit Vitest.
 
 > **Ersetzt [ADR-02](ADR-02-lokale-web-app-python.md).** ADR-02 ist damit verworfen. Grund: Projektentscheidung vom 26.11.2026, die App als eigenständige, bessere Stud.IP-Oberfläche mit Next.js statt mit Python/FastAPI umzusetzen.
 

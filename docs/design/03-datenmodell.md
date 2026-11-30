@@ -1,12 +1,12 @@
 # Datenmodell
 
-
-> **Überholt (26.11.2026):** Stack-Wechsel auf Next.js/TypeScript (ADR-09). Inhaltlich noch gültig, Technik-Bezüge (Python-Pakete, Dateinamen) sind zu überarbeiten.
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
 > Geändert am 10.11.2026: `EIGENE_DATEI`, der Arbeitsbereich, die Agenten und das Sprachmodell sind entfallen. Passwörter stehen weiter nur im Schlüsselbund.
+>
+> Geändert am 30.11.2026: Umgesetzt mit Next.js/TypeScript (ADR-09). Die Datei heißt `studip-plus.db`. `FRIST` ist jetzt Teil des MVP (US-12, US-14, [ADR-11](../architecture/adr/ADR-11-fristenquelle.md)) mit `mit_uhrzeit` und `erledigt_am`; `TERMIN` hat zusätzlich `gruppe` (US-13 AK2).
 
-Alle Daten liegen in einer SQLite-Datei `tutor.db` (ADR-03). Die Dateien selbst liegen im Materialordner, die Datenbank speichert nur ihren Pfad. Das Passwort steht **nicht** in der Datenbank, sondern im Schlüsselbund (NFR-01, ADR-04).
+Alle Daten liegen in einer SQLite-Datei `studip-plus.db` (ADR-03). Die Dateien selbst liegen im Materialordner, die Datenbank speichert nur ihren Pfad. Das Passwort steht **nicht** in der Datenbank, sondern im Schlüsselbund (NFR-01, ADR-04).
 
 Dieses Dokument ist das konzeptionelle Modell, einschließlich der Teile nach dem MVP. Die Tabellen des MVP mit Datentypen, Schlüsseln und Integritätsregeln stehen in [07-datenbankschema.md](07-datenbankschema.md).
 
@@ -74,12 +74,13 @@ erDiagram
         text text "FTS5-indiziert"
     }
     FRIST {
-        text id PK
+        text id PK "studip-<Termin-ID> oder eigen-<UUID>"
         text modul_id FK
         text titel
-        text faellig
+        text faellig "ohne Uhrzeit: 23:59 Ortszeit"
+        int mit_uhrzeit
         text herkunft "STUDIP oder EIGEN"
-        int erledigt
+        text erledigt_am "nur lokal, US-12 AK5"
     }
     TERMIN {
         text id PK
@@ -89,6 +90,7 @@ erDiagram
         text titel
         text art
         text raum
+        text gruppe
         int faellt_aus
     }
     ANKUENDIGUNG {
@@ -135,4 +137,5 @@ Dazu kommen zwei Tabellen ohne fachliche Beziehungen:
 | `tokens` und `inhalt_hash` | Halten die Abschnitte klein (höchstens 400 Token geschätzt) und vermeiden doppelte Abschnitte (ADR-06, Regeln 2 und 3). |
 | Zuordnung Nachricht → Modul wird nicht gespeichert | Sie folgt aus `KURS_LEHRENDE` und bleibt richtig, wenn Kurse neu zugeordnet werden (US-08, US-16). |
 | Zeitangaben als ISO-8601-Text in UTC | Einheitliche Zeitzone, damit SQLite Zeitpunkte korrekt als Text vergleicht. Die Oberfläche rechnet in Ortszeit um. |
+| `FRIST` mit `herkunft` statt zwei Tabellen | Fristen aus Stud.IP und eigene Fristen erscheinen in denselben Listen und werden gleich abgehakt. Nur eigene sind änderbar (US-14 AK5, AK6). Beim Sync ersetzt die App nur die Stud.IP-Fristen; `erledigt_am` bleibt erhalten (ADR-11). |
 | Lesestatus als Spalte `gelesen_am`, nur lokal | Der Sync aktualisiert Dateien, Ankündigungen und Nachrichten, lässt `gelesen_am` aber stehen. Nur eine geänderte Datei wird wieder ungelesen. Die App schreibt nichts nach Stud.IP zurück (US-11 AK5, US-16 AK5). |

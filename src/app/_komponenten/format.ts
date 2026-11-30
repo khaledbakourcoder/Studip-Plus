@@ -1,0 +1,55 @@
+/** Anzeigeformate der Oberfläche (deutsche Schreibweise, Ortszeit). */
+
+export function datum(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+export function uhrzeit(iso: string | Date): string {
+  return new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+}
+
+export function datumZeit(iso: string | Date): string {
+  return `${datum(iso)}, ${uhrzeit(iso)}`;
+}
+
+/** Wochentag und Datum, z. B. „Mo, 30.11.“ */
+export function tagKurz(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+}
+
+/** Wochentag mit Datum, z. B. „Do., 03.12.2026“ */
+export function tagDatum(iso: string | Date): string {
+  return new Date(iso).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+/** „vor 5 Min.“, „vor 3 Std.“, sonst Datum */
+export function relativ(iso: string | Date): string {
+  const minuten = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (minuten < 1) return "gerade eben";
+  if (minuten < 60) return `vor ${minuten} Min.`;
+  if (minuten < 24 * 60) return `vor ${Math.round(minuten / 60)} Std.`;
+  return datum(iso);
+}
+
+/** „T−4“ bzw. „heute“ für verbleibende Kalendertage (US-12 AK1). */
+export function tageKurz(tage: number): string {
+  return tage <= 0 ? "heute" : `T−${tage}`;
+}
+
+/** Kürzel eines Moduls aus den Anfangsbuchstaben, z. B. „Software Engineering“ → „SE“. */
+export function kuerzel(name: string): string {
+  const woerter = name.split(/[\s/-]+/).filter((w) => /^[A-Za-zÄÖÜäöü0-9]/.test(w));
+  const k = woerter.length > 1 ? woerter.map((w) => w[0]).join("") : name.slice(0, 3);
+  return k.slice(0, 4).toUpperCase();
+}
+
+/** Gruppe für „Neuigkeiten“: Heute, Gestern, Diese Woche, Älter. */
+export function zeitgruppe(iso: string): string {
+  const d = new Date(iso);
+  const heute = new Date();
+  const beginn = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate()).getTime();
+  if (d.getTime() >= beginn) return "Heute";
+  if (d.getTime() >= beginn - 86_400_000) return "Gestern";
+  if (d.getTime() >= beginn - 6 * 86_400_000) return "Diese Woche";
+  return "Älter";
+}

@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `../ki-nutzung.md`.
 
-Machbarkeitsprüfung für EP-02, EP-09, EP-10 und US-11. Ursprünglich lief diese Prüfung über ein Python-Skript, das die Stud.IP-JSON:API der HS Flensburg live abfragte und als HTML ausgab. Das Skript ist mit dem Stack-Wechsel auf Next.js/TypeScript ([ADR-09](../docs/architecture/adr/ADR-09-nextjs-typescript.md)) entfernt, weil es Python brauchte. Die **Rechercheergebnisse zur API bleiben gültig** und stackunabhängig — sie gelten für den künftigen Stud.IP-Client in `lib/infrastruktur/`.
+Machbarkeitsprüfung für EP-02, EP-09, EP-10 und US-11. Ursprünglich lief diese Prüfung über ein Python-Skript, das die Stud.IP-JSON:API der HS Flensburg live abfragte und als HTML ausgab. Das Skript ist mit dem Stack-Wechsel auf Next.js/TypeScript ([ADR-09](../docs/architecture/adr/ADR-09-nextjs-typescript.md)) entfernt, weil es Python brauchte. Die **Rechercheergebnisse zur API bleiben gültig** und stackunabhängig — sie gelten für den Stud.IP-Client in `src/lib/infrastruktur/studip-client.ts`.
 
 ## Was abgefragt wird
 
@@ -18,6 +18,6 @@ Machbarkeitsprüfung für EP-02, EP-09, EP-10 und US-11. Ursprünglich lief dies
 | Ankündigungen | `GET courses/{id}/news` |
 | Nachrichten mit Text | `GET users/{id}/inbox` seit Semesterbeginn |
 
-Jeder Kurs ist ein eigenes Modul (US-08, AK1). Die Formate von Terminen, Ankündigungen, Nachrichten und Teilnehmenden sind noch nicht geprüft — das steht mit dem neuen Stud.IP-Client in TypeScript aus.
+Jeder Kurs ist ein eigenes Modul (US-08, AK1). Die Formate von Terminen, Ankündigungen, Nachrichten und Teilnehmenden sind gegen das echte Stud.IP noch nicht geprüft; der TypeScript-Client ist gegen einen simulierten Server getestet (TC-I20 bis TC-I25, offener Punkt OFF-01).
 
 **Offener Punkt (übernommen aus US-12, US-13):** ob und wo die API Abgabefristen liefert (z. B. über `GET courses/{id}/events` oder an Abgabeordnern), und welche Felder `GET users/{id}/schedule` für Uhrzeit, Raum, Art und ausgefallene Termine liefert.
