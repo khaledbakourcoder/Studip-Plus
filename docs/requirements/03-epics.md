@@ -104,7 +104,7 @@ Epics beschreiben die großen Funktionsbereiche aus Sicht der Nutzerrolle. Sie w
 
 **Ziele:** G-04.1
 
-**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist neben Dashboard und Suche eine der drei namensgebenden Zusatzfunktionen von studip-plus gegenüber Stud.IP selbst. Ob Stud.IP Abgabefristen über die API liefert, ist noch ungeklärt (siehe US-12, offener Punkt); falls nicht, trägt US-14 (selbst eingetragene Fristen) allein das Ziel G-04.1.
+**Priorität:** Must (seit 26.11.2026; vorher Should). **Begründung:** Der Fristen-Tracker ist neben Dashboard und Suche eine der drei namensgebenden Zusatzfunktionen von studip-plus gegenüber Stud.IP selbst. Stud.IP liefert keine eigenen Abgabefristen über die API; die App erkennt Abgaben an Kursterminen ([ADR-11](../architecture/adr/ADR-11-fristenquelle.md)), alle übrigen Fristen tragen Studierende selbst ein (US-14).
 
 **Akzeptanzkriterien:**
 - US-12 und US-14 sind abgenommen.

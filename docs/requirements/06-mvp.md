@@ -23,16 +23,16 @@ Der MVP ist eine bessere Stud.IP-Oberfläche mit drei Kernfunktionen: einem Dash
 |---|---|---|---|
 | US-01 | Anmelden | ja | Voraussetzung für jeden Zugriff. |
 | US-02 | Zugangsdaten sicher speichern | ja | Voraussetzung für den Sync beim Start. |
-| US-03 | Abmelden | nein | Für den Kernnutzen nicht nötig. |
+| US-03 | Abmelden | nein (umgesetzt) | Für den Kernnutzen nicht nötig. Mit wenig Aufwand trotzdem umgesetzt (Knopf „Abmelden“ in der Navigation, AT-04). |
 | US-04 | Erstsynchronisation | ja | Datengrundlage der Suche. |
 | US-05 | Nur Änderungen nachladen | ja | Ohne Delta dauert jeder Start zu lange (NFR-05). |
-| US-06 | Gelöschte und umbenannte Dateien nachziehen | nein | Risiko: Die Suche kann eine in Stud.IP gelöschte Datei noch finden. |
+| US-06 | Gelöschte und umbenannte Dateien nachziehen | nein (umgesetzt) | Nicht im MVP verlangt, aber umgesetzt: gelöschte Dateien werden als „entfernt“ markiert und nicht mehr gefunden (TC-I10), umbenannte lokal umbenannt ohne neuen Download (TC-I13). |
 | US-07 | Dateien in Markdown umwandeln | ja | Ohne Text findet die Suche nichts. |
 | US-08 | Kurse zu Modulen zusammenfassen | nur AK1 | Jeder Kurs ist ein Modul. Kurse zuordnen wäre Bearbeiten. |
 | US-09 | Inhalte durchsuchen | ja | Kernnutzen, einschließlich AK7 (Suche über alle Module unter „Mein Tag“). |
 | US-10 | Cloud-Sprachmodell nutzen | entfallen | KI-Funktion entfällt (10.11.2026). |
 | US-11 | Änderungen seit dem letzten Sync anzeigen | ja | Anzeige von neuen Dateien und Ankündigungen, als gelesen markieren. |
-| US-12 | Anstehende Fristen sehen | ja | Kernfunktion Fristen-Tracker. Die Datenquelle in Stud.IP ist ungeklärt (siehe offener Punkt bei US-12), notfalls trägt US-14 allein. |
+| US-12 | Anstehende Fristen sehen | ja | Kernfunktion Fristen-Tracker. Quelle in Stud.IP sind Abgabetermine der Kurse (ADR-11), dazu die eigenen Fristen aus US-14. |
 | US-13 | Heutige Veranstaltungen sehen | ja | Reine Anzeige, die Daten liefert Stud.IP. |
 | US-14 | Frist selbst eintragen | ja | Kernfunktion Fristen-Tracker, ggf. einzige Fristenquelle. |
 | US-15 | Tagesbriefing lesen | entfallen | Brauchte ein Sprachmodell (10.11.2026). |
