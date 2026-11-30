@@ -54,7 +54,8 @@ export class DateienService {
   baum(modulId: string, suche = ""): OrdnerKnoten[] {
     const dateien = this.dateien(modulId, suche);
     const knoten = new Map<string, OrdnerKnoten>();
-    const ordner = this.repo.ordnerDesModuls(modulId);
+    // deutsche Sortierung: „Übungen“ steht bei U, nicht hinter Z
+    const ordner = this.repo.ordnerDesModuls(modulId).sort((a, b) => a.name.localeCompare(b.name, "de"));
     for (const o of ordner) knoten.set(o.id, { id: o.id, name: o.name, anzahl: 0, dateien: [], unterordner: [] });
     for (const e of dateien) {
       const k = knoten.get(e.ordnerId);

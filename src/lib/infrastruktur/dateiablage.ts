@@ -37,7 +37,8 @@ export function mitStandardprogrammOeffnen(pfad: string): void {
       : process.platform === "darwin"
         ? ["open", [pfad]]
         : ["xdg-open", [pfad]];
-  spawn(befehl, argumente, { detached: true, stdio: "ignore" }).unref();
+  // Kein Dateizugriff zur Bauzeit: der Befehl öffnet nur den übergebenen Pfad
+  spawn(/*turbopackIgnore: true*/ befehl, argumente, { detached: true, stdio: "ignore" }).unref();
 }
 
 export class LokaleDateiablage implements IFileStore {
