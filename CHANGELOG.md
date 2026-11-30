@@ -1,6 +1,32 @@
 # Changelog
 
-## Unveröffentlicht
+Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der Projektaufgabe: v0.1 Anforderungen, v0.2 Architektur, v0.3 Entwurf, v0.9 Implementierung und Tests, v1.0 Abgabe.
+
+## [0.9.0] – 30.11.2026: Implementierung und Tests (Next.js/TypeScript)
+
+### Neu
+- **Next.js-App** unter `src/` mit Schichten Präsentation, Steuerung, Anwendung, Domäne, Infrastruktur (ADR-01, ADR-09). Start mit `npm start` bzw. `npm run start:demo`, nur auf `127.0.0.1`.
+- **Fristen-Tracker** (US-12, US-14, CR-02): Fristen aus Stud.IP-Abgabeterminen und selbst eingetragene Fristen; Kurzinfo „T−n“ in der Navigation, Karte und Kennzahl auf „Mein Tag“, Reiter in der Modulansicht, Seite „Fristen“; abhaken, eintragen, ändern, löschen (ADR-11).
+- Dashboard „Mein Tag“, Modulansicht mit Volltextsuche und Seitenleiste, Neuigkeiten, Dateibaum, Anmeldung mit automatischem ersten Sync (NFR-07).
+- In Stud.IP umbenannte Dateien werden lokal umbenannt, ohne neuen Download (US-06 AK2); Abmelden (US-03).
+- Lokale API prüft Host und Ursprung jeder Anfrage (ADR-12).
+- Demo-Modus mit erfundenem Stud.IP, das beim zweiten Sync Änderungen liefert.
+- **Tests:** 162 automatisierte Tests mit Vitest (96 Unit, 28 Integration, 7 Architektur, 31 Akzeptanz), Anweisungsüberdeckung 95,5 % von `src/lib`.
+- **Doku:** Stakeholder, Use Cases, ADR-10 bis ADR-12, neues Klassen- und Sequenzdiagramm, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen mit Impact-Analyse, Traceability-Matrix, Reflexion (Entwurf).
+
+### Geändert
+- Dateiumwandlung mit `unpdf` und `jszip` statt `officeparser`, damit Seiten- und Foliengrenzen erhalten bleiben (ADR-10).
+- Schnittstellen (`IStudIP`, `IRepository` …) liegen in der Domäne; Anwendung und Infrastruktur hängen nur noch nach unten ab.
+- Datenbankdatei heißt `studip-plus.db`; neu sind Tabelle `frist` und Spalte `termin.gruppe`.
+- Offener Punkt bei US-12 (Datenquelle der Fristen) entschieden; Testberichte unter `docs/testing/` statt `docs/tests/`.
+
+### Behoben
+- BUG-01 bis BUG-08, siehe `docs/testing/issues.md`.
+
+### Bekannte Einschränkungen
+- Sync gegen das echte Stud.IP, Netzwerkmitschnitt und Bedienbarkeitstest mit 3 Personen stehen aus (OFF-01, OFF-03, OFF-04).
+
+## Unveröffentlicht (vor 0.9.0)
 
 ### Geändert (26.11.2026): Umbenennung zu studip-plus, Stack-Wechsel auf Next.js/TypeScript
 
@@ -18,7 +44,7 @@ Auslöser: Projektentscheidung, das Produkt klar als Nicht-KI-Anwendung zu posit
 **Code**
 - Gelöscht: die komplette Python-Implementierung (`src/`, `tests/`, `pyproject.toml`), die Python-Launch-Konfiguration und die virtuelle Umgebung. Das Next.js-Projekt wird neu aufgesetzt.
 
-**Nicht geprüft:** Next.js-Projekt ist noch nicht aufgesetzt; Design-Dokumente (Klassendiagramm, Sequenzdiagramme, Datenbankschema, Oberfläche) sind noch nicht auf TypeScript/Next.js aktualisiert.
+**Nicht geprüft:** Next.js-Projekt war zu diesem Zeitpunkt noch nicht aufgesetzt (nachgeholt in 0.9.0).
 
 ### Entfernt (10.11.2026): alle KI-Funktionen
 
