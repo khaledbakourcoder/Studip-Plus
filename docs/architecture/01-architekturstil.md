@@ -5,6 +5,8 @@
 > Geändert am 10.11.2026: Die KI-Komponenten (Sprachmodell, Tutor, Briefing, Agenten) sind entfallen. Der Architekturstil bleibt. Aus QS-05 und den Treibern sind die KI-Bezüge entfernt.
 >
 > Geändert am 26.11.2026: Stack-Wechsel von Python/FastAPI auf Next.js/TypeScript ([ADR-09](adr/ADR-09-nextjs-typescript.md)). Schichten und Qualitätsszenarien bleiben, nur die Technik je Schicht ändert sich (siehe Abschnitt 4).
+>
+> Geändert am 30.11.2026: Technik der Infrastruktur nach der Umsetzung angepasst (`unpdf`/`jszip` statt `officeparser`, [ADR-10](adr/ADR-10-dateiumwandlung-unpdf-jszip.md)); QS-06 und Taktik für die lokale API ergänzt ([ADR-12](adr/ADR-12-lokale-api-absichern.md)).
 
 Die Architektur wird nach dem Attribute-Driven Design (ADD) des Kursbuchs (Kapitel 3.6) hergeleitet: von den Qualitätsanforderungen über Szenarien und Taktiken zum Architekturmuster.
 
@@ -33,6 +35,7 @@ Die Treiber sind die nichtfunktionalen Anforderungen aus [05-nfr.md](../requirem
 | QS-03 | Zuverlässigkeit | Die Verbindung bricht nach 20 von 40 Dateien ab. | Der nächste Sync lädt genau die 20 fehlenden Dateien, der lokale Bestand ist konsistent (NFR-06). |
 | QS-04 | Leistung | Sync ohne Änderungen bei 8 Kursen. | Dauer unter 30 Sekunden (NFR-05), höchstens 4 gleichzeitige Anfragen (NFR-08). |
 | QS-05 | Wartbarkeit | Ein weiterer Dateityp soll durchsuchbar werden. | Änderungen nur im Converter der Infrastrukturschicht und in der Liste der unterstützten Typen, keine in Präsentation oder Anwendung. |
+| QS-06 | Sicherheit | Eine fremde Webseite im selben Browser schickt Anfragen an `127.0.0.1:8765`. | 0 beantwortete Anfragen mit fremdem Host oder fremdem Ursprung (ADR-12, Test TC-I38). |
 
 ## 3. Taktiken
 
@@ -43,6 +46,7 @@ Die Treiber sind die nichtfunktionalen Anforderungen aus [05-nfr.md](../requirem
 | QS-03 | Transaktionaler Sync-Zustand: Eine Datei gilt erst als synchronisiert, wenn Download und Datenbankeintrag abgeschlossen sind. |
 | QS-04 | Delta über Metadaten (`chdate`, `filesize`, Datei-ID), begrenzte Parallelität im Stud.IP-Client. |
 | QS-05 | Schnittstellen und Adapter für alle externen Systeme (Stud.IP, Dateiumwandlung, Schlüsselbund). |
+| QS-06 | Host- und Ursprungsprüfung in jedem Route Handler (`behandeln()` in `src/lib/steuerung/api.ts`). |
 
 ## 4. Gewähltes Muster: Schichtenarchitektur als lokaler modularer Monolith
 
@@ -51,10 +55,10 @@ Das System ist **ein** Programm, das lokal auf dem Rechner der Studierenden läu
 | Schicht | Aufgabe | Technik (ADR-09) |
 |---|---|---|
 | Präsentation | Weboberfläche: Dashboard „Mein Tag“, Modulansicht, Suche, Fristen-Tracker | Next.js App Router, React Server/Client Components |
-| Steuerung | Endpunkte, nehmen Anfragen an und rufen Anwendungsdienste auf | Next.js Route Handlers, Server Actions |
+| Steuerung | Endpunkte, nehmen Anfragen an und rufen Anwendungsdienste auf | Next.js Route Handlers (`src/app/api`), gemeinsame Prüfung in `src/lib/steuerung` |
 | Anwendung | Anwendungsfälle: Anmeldung, Sync, Aufbereitung, Inhaltssuche, Übersicht, Nachrichten, Dateien, Fristen | TypeScript, framework-unabhängig |
 | Domäne | Fachobjekte: Modul, Kurs, Datei, Termin, Ankündigung, Nachricht, Treffer, Frist | TypeScript |
-| Infrastruktur | Adapter zu Stud.IP, Schlüsselbund, SQLite, Dateiablage, Dateiumwandlung, Suchindex | `better-sqlite3`, `@napi-rs/keyring`, `officeparser` |
+| Infrastruktur | Adapter zu Stud.IP, Schlüsselbund, SQLite, Dateiablage, Dateiumwandlung, Suchindex | `fetch`, `better-sqlite3` (mit FTS5), `@napi-rs/keyring`, `unpdf`, `jszip` |
 
 Details: [02-komponenten.md](02-komponenten.md), [03-verteilung.md](03-verteilung.md), Begründung: [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-09](adr/ADR-09-nextjs-typescript.md).
 

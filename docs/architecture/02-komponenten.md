@@ -2,21 +2,23 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
-> Geändert am 10.11.2026: TutorService, BriefingService, AgentenService, EinstellungenService und LLMProvider sind entfallen. Neu ist der InhaltsSucheService. Der FristenService ist ein Entwurf nach dem MVP und noch nicht im Code.
+> Geändert am 10.11.2026: TutorService, BriefingService, AgentenService, EinstellungenService und LLMProvider sind entfallen. Neu ist der InhaltsSucheService.
+>
+> Geändert am 30.11.2026: Umsetzung in Next.js/TypeScript (ADR-09). Neu sind der FristenService (US-12, US-14) und der Adapter-Wechsel des Converters (ADR-10). Die Schnittstellen liegen jetzt in der Domäne (`src/lib/domaene/schnittstellen.ts`), damit weder Anwendung noch Infrastruktur von einer höheren Schicht abhängen. Stand: Code vom 30.11.2026.
 
 ## Komponentendiagramm
 
-Kästen sind Komponenten, Pfeile bedeuten „nutzt die Schnittstelle“. Die Beschriftung nennt die Schnittstelle. Jede Schicht nutzt nur Schichten darunter.
+Kästen sind Komponenten, Pfeile bedeuten „nutzt die Schnittstelle“. Die Beschriftung nennt die Schnittstelle. Jede Schicht nutzt nur Schichten darunter. Die Adapter der Infrastruktur setzen Schnittstellen um, die in der Domäne definiert sind (Dependency Inversion); verdrahtet werden sie nur in der Composition Root `src/lib/container.ts`.
 
 ```mermaid
 flowchart TB
-    subgraph P["Präsentation"]
+    subgraph P["Präsentation (src/app, React)"]
         UI["Weboberfläche"]
     end
-    subgraph S["Steuerung"]
-        API["HTTP-API"]
+    subgraph S["Steuerung (src/app/api, src/lib/steuerung)"]
+        API["HTTP-API (Route Handlers)"]
     end
-    subgraph A["Anwendung"]
+    subgraph A["Anwendung (src/lib/anwendung)"]
         AUTH["AnmeldeService"]
         SYNC["SyncService"]
         CONV["AufbereitungService"]
@@ -24,21 +26,22 @@ flowchart TB
         UEB["UebersichtService"]
         MSG["NachrichtenService"]
         DAT["DateienService"]
+        FRI["FristenService"]
     end
-    subgraph D["Domäne"]
-        DOM["Modul · Kurs · Datei · Termin · Ankündigung · Nachricht · Treffer"]
+    subgraph D["Domäne (src/lib/domaene)"]
+        DOM["Modul · Kurs · Datei · Termin · Ankündigung · Nachricht · Treffer · Frist<br/>Fachregeln · Schnittstellen I*"]
     end
-    subgraph I["Infrastruktur"]
+    subgraph I["Infrastruktur (src/lib/infrastruktur)"]
         STUDIP["StudIPClient"]
-        CRED["CredentialStore"]
-        REPO["Repository (SQLite)"]
-        FILES["Dateiablage"]
-        MD["Converter (MarkItDown)"]
-        IDX["Suchindex (FTS5)"]
+        CRED["KeyringStore"]
+        REPO["SqliteRepository"]
+        FILES["LokaleDateiablage"]
+        MD["DateiConverter (unpdf, jszip)"]
+        IDX["Fts5Suchindex"]
     end
 
     UI -- "HTTP/JSON" --> API
-    API --> AUTH & SYNC & SUCHE & UEB & MSG & DAT
+    API --> AUTH & SYNC & SUCHE & UEB & MSG & DAT & FRI
     AUTH -- ICredentials --> CRED
     AUTH -- IStudIP --> STUDIP
     AUTH -- IRepository --> REPO
@@ -49,53 +52,61 @@ flowchart TB
     CONV -- IConverter --> MD
     CONV -- ISearchIndex --> IDX
     SUCHE -- ISearchIndex --> IDX
-    UEB -- IRepository --> REPO
     UEB --> MSG
+    UEB --> FRI
+    UEB -- IRepository --> REPO
     MSG -- IRepository --> REPO
     DAT -- IRepository --> REPO
     DAT -- IFileStore --> FILES
+    FRI -- IRepository --> REPO
     A -. nutzt .-> D
-    REPO -. bildet ab .-> D
+    I -. setzt um .-> D
 ```
 
 ## Verbotene Abhängigkeiten (NFR-02)
 
 | Komponente | darf nicht nutzen | Grund |
 |---|---|---|
-| InhaltsSucheService | StudIPClient, CredentialStore, NachrichtenService | Die Suche braucht nur den lokalen Index. Je weniger Zugriffe, desto kleiner die Angriffsfläche (QS-01). |
+| InhaltsSucheService | StudIPClient, Schlüsselbund, NachrichtenService, Netzwerk | Die Suche braucht nur den lokalen Index. Je weniger Zugriffe, desto kleiner die Angriffsfläche (QS-01). |
+| Anwendung | Infrastruktur | Dienste kennen nur Schnittstellen der Domäne. |
+| Infrastruktur | Anwendung, Steuerung, Präsentation | Adapter kennen nur die Domäne. |
+| Domäne | alles andere, auch npm-Pakete | Fachregeln bleiben ohne Technik testbar. |
+| Präsentation | alles außer HTTP | Die Oberfläche spricht nur über die API mit dem Server. |
 
-Ein automatisierter Architekturtest (`tests/architektur/test_abhaengigkeiten.py`) prüft diese Regel bei jedem Testlauf. Er prüft außerdem, dass Dienste aus der Infrastruktur nur Schnittstellen importieren, dass die Domäne von nichts abhängt und dass die Infrastruktur keine höhere Schicht kennt.
+Der Architekturtest `tests/architektur/abhaengigkeiten.test.ts` (TC-A01 bis TC-A06) liest die `import`-Anweisungen aller Dateien unter `src/` und prüft diese Regeln bei jedem Testlauf.
 
 ## Komponenten und Verantwortung
 
-| Komponente | Schicht | Verantwortung | User Stories |
-|---|---|---|---|
-| Weboberfläche | Präsentation | Übersicht „Mein Tag“, Neuigkeiten, Dateien, Modulansicht mit Suche; Desktop-first | alle sichtbaren |
-| HTTP-API | Steuerung | nimmt Anfragen der Oberfläche an, ruft Dienste auf, liefert JSON | – |
-| AnmeldeService | Anwendung | Anmelden, Zugangsdaten sichern, Status | US-01, US-02 |
-| SyncService | Anwendung | Kurse, Ordner, Dateien, Termine, Ankündigungen und Nachrichten abgleichen; Delta; Löschen und Umbenennen | US-04, US-05, US-06, US-11, US-13, US-16 |
-| AufbereitungService | Anwendung | Dateien in Markdown mit Seitenmarken umwandeln und indizieren, Texte von Ankündigungen und Nachrichten in Abschnitte teilen und indizieren, Abschnitte entfernter Dateien aus dem Index löschen | US-07, US-09, US-16 |
-| InhaltsSucheService | Anwendung | Volltextsuche je Modul oder über alle Module; liefert Treffer mit Quelle | US-08, US-09 |
-| UebersichtService | Anwendung | „Mein Tag“: Termine, Kennzahlen, Module mit nächstem Termin, Neues | US-13 |
-| NachrichtenService | Anwendung | Nachrichten Modulen zuordnen, „Allgemein“; Lesestatus für Nachrichten, Ankündigungen und neue Dateien, nur lokal | US-11, US-16 |
-| DateienService | Anwendung | Ordnerliste und Dateisuche nach Namen je Modul; Dateien öffnen | US-17 |
-| StudIPClient | Infrastruktur | JSON:API über HTTPS mit Basic Auth, Paginierung, höchstens 4 parallele Anfragen | – |
-| CredentialStore | Infrastruktur | Zugriff auf den Schlüsselbund des Betriebssystems | – |
-| Repository | Infrastruktur | SQLite-Datenbank für Metadaten und Sync-Zustand | – |
-| Dateiablage | Infrastruktur | Originaldateien und Markdown-Fassungen im lokalen Ordner | – |
-| Converter | Infrastruktur | Kapselt MarkItDown | – |
-| Suchindex | Infrastruktur | SQLite FTS5 über Abschnitte aus Dateien, Ankündigungen und Nachrichten, je mit Quelle | – |
+| Komponente | Datei | Schicht | Verantwortung | User Stories |
+|---|---|---|---|---|
+| Weboberfläche | `src/app/**/page.tsx`, `src/app/_komponenten/` | Präsentation | „Mein Tag“, Modulansicht mit Suche und Seitenleiste, Fristen, Neuigkeiten, Dateien, Anmeldung | alle sichtbaren |
+| HTTP-API | `src/app/api/**/route.ts`, `src/lib/steuerung/` | Steuerung | nimmt Anfragen an, prüft Host und Ursprung (ADR-12), ruft Dienste auf, liefert JSON | – |
+| AnmeldeService | `anwendung/anmeldung.ts` | Anwendung | Anmelden, Zugangsdaten sichern, Status, Abmelden | US-01, US-02, US-03 |
+| SyncService | `anwendung/sync.ts` | Anwendung | Kurse, Ordner, Dateien, Termine, Ankündigungen, Nachrichten abgleichen; Delta; Entfernen; Fristen aus Abgabeterminen | US-04, US-05, US-06 (AK1), US-11, US-12, US-13, US-16 |
+| AufbereitungService | `anwendung/aufbereitung.ts` | Anwendung | Dateien in Markdown mit Seitenmarken umwandeln, in Abschnitte teilen und indizieren | US-07, US-09, US-16 AK6 |
+| InhaltsSucheService | `anwendung/inhaltssuche.ts` | Anwendung | Volltextsuche je Modul oder über alle Module, höchstens 20 Treffer | US-08 AK1, US-09 |
+| UebersichtService | `anwendung/uebersicht.ts` | Anwendung | „Mein Tag“: Termine, Kennzahlen, Fristen, Neues, Module mit Kurzinfos | US-12 AK1/AK3, US-13 |
+| NachrichtenService | `anwendung/nachrichten.ts` | Anwendung | Neuigkeiten, Nachrichten je Modul und „Allgemein“, Lesestatus nur lokal | US-11, US-16 |
+| DateienService | `anwendung/dateien.ts` | Anwendung | Ordnerbaum, Namensfilter, Dateien und Ordner öffnen | US-17 |
+| FristenService | `anwendung/fristen.ts` | Anwendung | anstehende Fristen, eintragen, ändern, löschen, abhaken | US-12, US-14 |
+| StudIPClient | `infrastruktur/studip-client.ts` | Infrastruktur | JSON:API über HTTPS mit Basic Auth, nur GET, Paginierung, höchstens 4 parallele Anfragen | – |
+| KeyringStore | `infrastruktur/credentials.ts` | Infrastruktur | Schlüsselbund des Betriebssystems (`@napi-rs/keyring`) | – |
+| SqliteRepository | `infrastruktur/repository.ts` | Infrastruktur | SQLite-Datenbank (`better-sqlite3`) für Fachobjekte und Sync-Zustand | – |
+| LokaleDateiablage | `infrastruktur/dateiablage.ts` | Infrastruktur | Originaldateien und Markdown im lokalen Ordner, Öffnen mit dem Standardprogramm | – |
+| DateiConverter | `infrastruktur/converter.ts` | Infrastruktur | Text je Seite/Folie aus PDF, PPTX, DOCX, XLSX, CSV, TXT (ADR-10) | – |
+| Fts5Suchindex | `infrastruktur/suchindex.ts` | Infrastruktur | SQLite FTS5 mit BM25 über Abschnitte aus Dateien, Ankündigungen und Nachrichten | – |
+| Demo-Stud.IP | `src/lib/demo/` | (Testhilfe) | erfundenes Stud.IP für Demo-Modus und Tests, erfüllt `IStudIP` | – |
 
 ## Schnittstellen
 
 | Schnittstelle | Angeboten von | Operationen |
 |---|---|---|
-| HTTP/JSON | HTTP-API | `GET /api/status`, `POST /api/anmelden`, `POST /api/sync`, `GET /api/sync/fortschritt`, `GET /api/mein-tag`, `GET /api/module`, `GET /api/module/{id}`, `GET /api/neuigkeiten`, `POST /api/gelesen`, `POST /api/gelesen/alle`, `GET /api/module/{id}/dateien`, `GET /api/suche?q=` (Dateinamen), `GET /api/inhaltssuche?q=&modul=` (Volltext), `POST /api/dateien/{id}/oeffnen`, `POST /api/module/{id}/ordner-oeffnen` |
-| IStudIP | StudIPClient | `nutzer()`, `semester()`, `kurse(nutzer_id)`, `ordner(kurs_id)`, `dateien(ordner_id)`, `herunterladen(datei_ref_id)`, `termine(kurs_id)`, `ankuendigungen(kurs_id)`, `nachrichten(nutzer_id, seit)`, `lehrende(kurs_id)` |
-| ICredentials | CredentialStore | `lesen(konto)`, `speichern(konto, geheimnis)`, `loeschen(konto)` |
-| IRepository | Repository | Lesen und Schreiben der Fachobjekte und des Sync-Zustands, jeweils in einer Transaktion |
-| IFileStore | Dateiablage | `datei_speichern(kurs, ordner, name, inhalt)`, `markdown_speichern(original, text)`, `kursordner(kurs)`, `oeffnen(pfad)` |
-| IConverter | Converter | `zu_seiten(pfad)` liefert Text mit Seiten- bzw. Folienmarken |
-| ISearchIndex | Suchindex | `datei_indizieren(...)`, `text_indizieren(...)`, `entfernen(typ, objekt)`, `suchen(anfrage, modul, anzahl)` liefert höchstens `anzahl` Abschnitte mit Quelle, nach BM25 geordnet; ohne `modul` über alle Module (US-09 AK7) |
+| HTTP/JSON | HTTP-API | `GET /api/status`, `POST /api/anmelden`, `POST /api/abmelden`, `GET/POST /api/sync`, `GET /api/navigation`, `GET /api/mein-tag`, `GET /api/module/{id}`, `GET /api/module/{id}/dateien?q=`, `POST /api/module/{id}/ordner-oeffnen`, `GET /api/neuigkeiten?modul=&typ=&ungelesen=&allgemein=`, `POST /api/gelesen`, `POST /api/gelesen/alle`, `GET /api/suche?q=&modul=`, `POST /api/dateien/{id}/oeffnen`, `GET/POST /api/fristen`, `PUT/DELETE /api/fristen/{id}`, `POST /api/fristen/{id}/abhaken` |
+| IStudIP | StudIPClient | `nutzer()`, `semester()`, `kurse(nutzerId)`, `ordner(kursId)`, `dateien(ordnerId)`, `herunterladen(dateiRefId)`, `termine(kursId)`, `ankuendigungen(kursId)`, `nachrichten(nutzerId, seit)`, `lehrende(kursId)`, `person(personId)` – alle asynchron |
+| ICredentials | KeyringStore | `lesen(konto)`, `speichern(konto, geheimnis)`, `loeschen(konto)` |
+| IRepository | SqliteRepository | Lesen und Schreiben der Fachobjekte, Fristen und des Sync-Zustands; `transaktion(arbeit)` |
+| IFileStore | LokaleDateiablage | `dateiSpeichern(kurs, ordner, name, inhalt)`, `markdownSpeichern(original, text)`, `kursordner(kurs)`, `existiert(pfad)`, `oeffnen(pfad)` |
+| IConverter | DateiConverter | `zuSeiten(pfad)` liefert Text je Seite bzw. Folie |
+| ISearchIndex | Fts5Suchindex | `dateiIndizieren(...)`, `textIndizieren(...)`, `entfernen(typ, objekt)`, `suchen(anfrage, modul, anzahl)` – höchstens `anzahl` Abschnitte mit Quelle, nach BM25 geordnet; ohne `modul` über alle Module (US-09 AK7) |
 
-Die Schnittstellen stammen aus dem Code (Stand 10.11.2026). Der frühere Entwurf nannte zusätzlich Operationen für Arbeitsbereich, Agenten und Sprachmodell. Sie sind entfallen.
+Die Signaturen stehen vollständig in `src/lib/domaene/schnittstellen.ts`.

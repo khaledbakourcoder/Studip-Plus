@@ -4,7 +4,7 @@
 >
 > Geändert am 10.11.2026: Die KI-Funktionen sind entfallen. Die Entscheidung für FTS5 bleibt. Die Token-Regeln für das Sprachmodell (Budget pro Frage, Verlauf, Treffer pro Frage, Nachrichten nur lokal) sind entfernt. Die Suche liefert jetzt selbst die Antwort: eine Trefferliste mit Quelle.
 
-**Status:** vorgeschlagen · **Datum:** 29.10.2026, überarbeitet 10.11.2026 · **Bezug:** NFR-03, NFR-04, US-09, US-11, US-16
+**Status:** akzeptiert · **Datum:** 29.10.2026, überarbeitet 10.11.2026 · **Bezug:** NFR-03, NFR-04, US-09, US-11, US-16
 
 ## Kontext
 
@@ -24,7 +24,7 @@ Die Markdown-Fassungen werden an den Seiten- bzw. Foliengrenzen in Abschnitte ge
 4. **Nicht indizieren, was nicht lesbar ist.** Videos, Archive, Dateien über 50 MB und nicht unterstützte Typen kommen nicht in den Index (US-04 AK4).
 5. **Alles lokal.** Index und Suche laufen im selben Prozess und in derselben SQLite-Datei. Nachrichten gehen an keinen anderen Dienst (NFR-03, US-16 AK6).
 
-**Prüfung:** Ein Test führt 20 Suchanfragen aus. Er prüft, dass jeder Treffer eine Quelle nennt und dass die Stelle existiert (NFR-04), und dass kein Abschnitt mehr als 400 Token hat (`tests/akzeptanz/test_nfr.py`).
+**Prüfung:** Ein Test führt 20 Suchanfragen aus. Er prüft, dass jeder Treffer eine Quelle nennt und dass die Stelle existiert (NFR-04), und dass kein Abschnitt mehr als 400 Token hat (`tests/akzeptanz/nfr.test.ts`, AT-N03; Abschnittsgröße in `tests/unit/suche-und-aufbereitung.test.ts`, TC-U32).
 
 ## Betrachtete Alternativen
 

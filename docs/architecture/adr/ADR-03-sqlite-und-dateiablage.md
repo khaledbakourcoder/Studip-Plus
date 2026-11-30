@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 
-**Status:** vorgeschlagen · **Datum:** 29.10.2026 · **Bezug:** NFR-05, NFR-06, QS-03, QS-04
+**Status:** akzeptiert · **Datum:** 29.10.2026 · **Bezug:** NFR-05, NFR-06, QS-03, QS-04
 
 ## Kontext
 
