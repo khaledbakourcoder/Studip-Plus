@@ -114,6 +114,19 @@ describe("Delta-Sync (US-05, US-11)", () => {
     expect(u.d.sync.fortschritt().ergebnis?.entfernt).toBe(1);
   });
 
+  it("TC-I13 zieht eine in Stud.IP umbenannte Datei lokal nach, ohne sie neu zu laden (US-06 AK2)", async () => {
+    u.welt.runde = -10;
+    u.welt.umbenannt.set("f-wire", "Labor 3 – Wireshark (neu).pdf");
+    await u.d.sync.synchronisieren(u.d.anmeldung.client()!);
+    expect(u.clients.at(-1)!.heruntergeladen).toEqual([]);
+    const datei = u.d.dateien.dateien("k-cn").find((e) => e.datei.id === "f-wire")!.datei;
+    expect(datei.name).toBe("Labor 3 – Wireshark (neu).pdf");
+    expect(path.basename(datei.lokalerPfad!)).toBe("Labor 3 – Wireshark (neu).pdf");
+    expect(fs.existsSync(datei.lokalerPfad!)).toBe(true);
+    expect(fs.existsSync(datei.markdownPfad!)).toBe(true);
+    expect(u.d.inhaltssuche.suchen("Wireshark", "k-cn")[0].titel).toBe("Labor 3 – Wireshark (neu).pdf");
+  });
+
   it("TC-I11 lehnt einen zweiten gleichzeitigen Sync ab", async () => {
     const erster = u.d.sync.synchronisieren(u.d.anmeldung.client()!);
     await expect(u.d.sync.synchronisieren(u.d.anmeldung.client()!)).rejects.toBeInstanceOf(SyncLaeuftBereits);

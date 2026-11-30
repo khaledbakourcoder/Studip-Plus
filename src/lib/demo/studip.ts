@@ -128,6 +128,8 @@ interface DemoDatei {
   alterTage: number;
   /** nur für Dateien ohne Inhalt, z. B. Videos */
   groesse?: number;
+  /** ursprünglicher Name, wenn die Datei „in Stud.IP umbenannt“ wurde */
+  inhaltName?: string;
 }
 
 interface DemoKurs {
@@ -151,6 +153,8 @@ export class DemoWelt {
   runde = 0;
   /** Datei-IDs, die „in Stud.IP gelöscht“ wurden */
   readonly entfernt = new Set<string>();
+  /** Datei-ID → neuer Name, „in Stud.IP umbenannt“ (US-06 AK2) */
+  readonly umbenannt = new Map<string, string>();
   private readonly inhalte = new Map<string, Promise<Uint8Array>>();
   /** feste Zeitstempel, sonst wäre jede Datei bei jedem Sync „geändert“ */
   private readonly basis: Date;
@@ -246,7 +250,11 @@ export class DemoWelt {
     );
     if (this.zweiteRunde) db.dateien.push({ id: "f-b6", ordnerId: "db-ueb", name: "Blatt 6 – Transaktionen.pdf", mime: PDF, alterTage: 0.05 });
     const kurse = [db, cn, m2, se, wm];
-    for (const k of kurse) k.dateien = k.dateien.filter((d) => !this.entfernt.has(d.id));
+    for (const k of kurse) {
+      k.dateien = k.dateien
+        .filter((d) => !this.entfernt.has(d.id))
+        .map((d) => (this.umbenannt.has(d.id) ? { ...d, name: this.umbenannt.get(d.id)!, inhaltName: d.name } : d));
+    }
     return kurse;
   }
 }
@@ -266,7 +274,7 @@ export class DemoStudIP implements IStudIP {
     if (d.id === "f-cn06" && this.welt.zweiteRunde) {
       return pdfAusSeiten([...SEITEN["CN-06 Routing.pdf"], ["Nachtrag: Distanzvektor- und Link-State-Verfahren im Vergleich."]]);
     }
-    return this.welt.inhalt(d.name);
+    return this.welt.inhalt(d.inhaltName ?? d.name);
   }
 
   async nutzer(): Promise<Person> {

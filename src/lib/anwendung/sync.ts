@@ -235,7 +235,20 @@ export class SyncService {
       alt.status !== DateiStatus.ENTFERNT &&
       alt.lokalerPfad !== null &&
       this.ablage.existiert(alt.lokalerPfad);
-    if (unveraendert) return; // US-05 AK1: nichts herunterladen
+    if (unveraendert) {
+      // US-05 AK1: nichts herunterladen. Nur umbenannt oder verschoben? Dann lokal nachziehen (US-06 AK2).
+      if (alt.name !== datei.name || alt.ordnerId !== datei.ordnerId) {
+        const pfadNeu = this.ablage.verschieben(alt.lokalerPfad!, kurs.titel, pfad, datei.name);
+        this.repo.dateiSpeichern({
+          ...alt,
+          name: datei.name,
+          ordnerId: datei.ordnerId,
+          lokalerPfad: pfadNeu,
+          markdownPfad: alt.markdownPfad ? `${pfadNeu}.md` : null,
+        });
+      }
+      return;
+    }
 
     const inhalt = await studip.herunterladen(datei.id);
     this.melden({ dateienGeladen: this.stand.dateienGeladen + 1 });

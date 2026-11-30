@@ -56,6 +56,8 @@ export interface ICredentials {
 export interface IFileStore {
   dateiSpeichern(kurs: string, ordner: string[], name: string, inhalt: Uint8Array): string;
   markdownSpeichern(original: string, text: string): string;
+  /** Verschiebt eine Datei samt Markdown-Fassung an einen neuen Namen oder Ordner (US-06 AK2). */
+  verschieben(alt: string, kurs: string, ordner: string[], name: string): string;
   kursordner(kurs: string): string;
   existiert(pfad: string): boolean;
   oeffnen(pfad: string): void;

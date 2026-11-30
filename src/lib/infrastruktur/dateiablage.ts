@@ -73,6 +73,16 @@ export class LokaleDateiablage implements IFileStore {
     return ziel;
   }
 
+  verschieben(alt: string, kurs: string, ordner: string[], name: string): string {
+    const von = this.innerhalb(alt);
+    const ziel = this.innerhalb(path.join(this.kursordner(kurs), ...ordner.map(bereinigterName), bereinigterName(name)));
+    if (von === ziel) return ziel;
+    fs.mkdirSync(path.dirname(ziel), { recursive: true });
+    fs.renameSync(von, ziel);
+    if (fs.existsSync(`${von}.md`)) fs.renameSync(`${von}.md`, `${ziel}.md`);
+    return ziel;
+  }
+
   markdownSpeichern(original: string, text: string): string {
     const ziel = this.innerhalb(`${original}.md`);
     fs.writeFileSync(ziel, text, "utf-8");
