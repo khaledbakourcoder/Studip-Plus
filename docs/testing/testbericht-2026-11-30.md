@@ -1,0 +1,71 @@
+# Testbericht 30.11.2026
+
+> Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: _offen_.
+>
+> Erster Testbericht für die Next.js/TypeScript-Umsetzung (ADR-09). Der Bericht vom [02.11.2026](testbericht-2026-11-02.md) betrifft die gelöschte Python-Implementierung und bleibt als Verlauf stehen.
+
+## Testobjekt
+
+| Angabe | Wert |
+|---|---|
+| Version | 0.9.0 (Branch `feature/nextjs-mvp`) |
+| Laufzeit | Node.js 24.14.0, Windows 11 |
+| Werkzeuge | Vitest 3.2.7, @vitest/coverage-v8, ESLint 9 mit `eslint-config-next` 16, TypeScript 6 |
+| Testdaten | Demo-Stud.IP mit erfundenen Kursen (siehe [Testkonzept](01-testkonzept.md)) |
+
+## Ergebnisse
+
+### Statische Prüfung
+
+| Prüfung | Befehl | Ergebnis |
+|---|---|---|
+| Typprüfung | `npm run typecheck` | 0 Fehler |
+| Coding-Standard | `npm run lint` | 0 Fehler, 0 Warnungen |
+| Architektur (Abhängigkeiten) | Teil von `npm test` | 7 von 7 bestanden |
+| Produktionsbuild | `npm run build` | erfolgreich, 0 Warnungen (nach Behebung von BUG-08) |
+
+### Automatisierte Tests (`npm test`)
+
+| Stufe | Dateien | Tests | bestanden |
+|---|---|---|---|
+| Unit | 4 | 96 | 96 |
+| Integration | 3 | 28 | 28 |
+| Architektur | 1 | 7 | 7 |
+| Akzeptanz | 2 | 31 | 31 |
+| **Summe** | **10** | **162** | **162** |
+
+Laufzeit etwa 7 Sekunden.
+
+### Testabdeckung (`npm run test:coverage`, nur `src/lib`)
+
+| Maß | Wert |
+|---|---|
+| Anweisungen | 95,5 % (2.420 von 2.534) |
+| Zweige | 86,1 % |
+| Funktionen | 92,9 % |
+
+Nicht abgedeckt sind vor allem `KeyringStore` (echter Schlüsselbund, 58 %), der Standard-Öffner (`explorer.exe`) und einzelne Fehlerzweige des Stud.IP-Clients. Die Oberfläche (`src/app`) ist nicht in der Messung; sie ist über die API-Tests und die manuellen Akzeptanztests geprüft.
+
+### Manuelle Akzeptanztests und Systemtest
+
+- Demo-Modus im Browser: AT-M01 bis AT-M09 bestanden, AT-M04 teilweise, AT-M10 und AT-M11 offen (siehe [03-akzeptanztests.md](03-akzeptanztests.md)).
+- Rauchtest Produktionsbuild: `npm run start:demo` startet in unter 1 s; Anmeldung über die API liefert den Namen, die Suche nach „Kettenregel“ liefert Treffer aus Mathematik 2 mit Seitenangabe; eine Anfrage mit `Host: evil.example` wird mit 403 abgewiesen.
+
+### Abdeckung der Anforderungen
+
+| Anforderung | Abdeckung |
+|---|---|
+| Must-Stories des MVP (US-01, US-02, US-04, US-05, US-07, US-09, US-12, US-14) | jedes Akzeptanzkriterium automatisiert (siehe [Traceability](../traceability.md)) |
+| Should-Stories des MVP (US-11, US-13, US-16, US-17), US-08 AK1 | automatisiert; visuelle Teile von US-12 AK4 und US-13 AK1/AK3/AK4 manuell |
+| Nicht im MVP, trotzdem umgesetzt: US-03, US-06 | automatisiert (AT-04, TC-I10, TC-I13) |
+| NFR-01 bis NFR-04 (Abnahme) | automatisiert (AT-N01 bis AT-N03, TC-A06, TC-I24) |
+| NFR-05, NFR-06, NFR-08 | automatisiert mit Demo-Daten (AT-N04, TC-I12, TC-I25) |
+| NFR-07 | eigener Durchlauf bestanden (AT-M02); Test mit 3 Personen offen |
+
+## Gefundene Fehler
+
+Acht Fehler beim Umsetzen und Testen gefunden und behoben (BUG-01 bis BUG-08), sieben bekannte Einschränkungen offen (OFF-01 bis OFF-07). Liste mit Ursache und Behebung: [issues.md](issues.md).
+
+## Bewertung
+
+Alle automatisierten Tests bestehen; die Abnahmekriterien des MVP ([06-mvp.md](../requirements/06-mvp.md)) sind mit Demo-Daten erfüllt. Für die Abnahme fehlen noch: Sync gegen das echte Stud.IP mit Netzwerkmitschnitt (OFF-01, OFF-04) und der Bedienbarkeitstest mit 3 Personen (OFF-03).

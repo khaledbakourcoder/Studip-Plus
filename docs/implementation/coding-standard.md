@@ -1,0 +1,59 @@
+# Coding-Standard
+
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+>
+> Angelegt am 30.11.2026 mit dem Next.js-Code (ADR-09). Kursbuch Kapitel 5 (Implementierung): Namenskonventionen, Kommentare, Code-Smells.
+
+Der Standard gilt für alles unter `src/`, `tests/` und `scripts/`. Was ein Werkzeug prüfen kann, prüft ESLint (`npm run lint`, Konfiguration `eslint.config.mjs`) bzw. der TypeScript-Compiler (`npm run typecheck`). Beide laufen ohne Fehler; das ist Voraussetzung für jeden Commit auf `master`.
+
+## 1. Sprache und Typen
+
+| Regel | Prüfung |
+|---|---|
+| TypeScript im strikten Modus (`strict`, `noImplicitOverride`) | `tsc --noEmit` |
+| Kein `any`; unbekannte Daten (JSON von Stud.IP) als `unknown` oder eigener Typ einlesen | ESLint `@typescript-eslint/no-explicit-any` |
+| Typ-Importe mit `import type` | ESLint `@typescript-eslint/consistent-type-imports` |
+| Vergleiche nur mit `===` / `!==` | ESLint `eqeqeq` |
+| `const` statt `let`, wo nichts neu zugewiesen wird | ESLint `prefer-const` |
+| Keine ungenutzten Variablen (absichtlich ungenutzte Parameter beginnen mit `_`) | ESLint `@typescript-eslint/no-unused-vars` |
+| React-Regeln (Hooks, keine `setState`-Aufrufe direkt im Effect, Barrierefreiheit) | `eslint-config-next` (core-web-vitals) |
+| Kein `console.log` im Produktivcode; `console.error` nur für unerwartete Serverfehler | ESLint `no-console` |
+
+## 2. Namen
+
+- **Fachsprache Deutsch**, wie in Anforderungen und Entwurf: `Frist`, `verbleibendeTage`, `SyncService`, `istAbgabetermin`. Umlaute in Bezeichnern werden umschrieben (`ae`, `oe`, `ue`, `ss`), in Texten der Oberfläche nicht.
+- Technische Begriffe bleiben englisch, wenn sie feste Namen sind (`Route Handler`, `fetch`, `Promise`, Interfaces mit Präfix `I` wie `IRepository`).
+- Klassen und Typen in `PascalCase`, Funktionen und Variablen in `camelCase`, Konstanten in `GROSSBUCHSTABEN` (`MAX_TREFFER`, `SIGNAL_TAGE`).
+- Wahrheitswerte und Prüfungen beginnen mit `ist`/`hat` (`istAnstehend`, `dateiHatSichGeaendert`).
+- Dateien in `kebab-case` (`studip-client.ts`, `neuigkeiten-liste.tsx`); Next.js-Konventionen (`page.tsx`, `route.ts`) bleiben.
+
+## 3. Struktur
+
+- **Schichten** wie in [02-komponenten.md](../architecture/02-komponenten.md). Erlaubte Importe prüft `tests/architektur/abhaengigkeiten.test.ts` bei jedem Testlauf.
+- Eine Datei je Dienst bzw. Adapter. Fachregeln als reine Funktionen in `src/lib/domaene/`, damit sie ohne Datenbank testbar sind.
+- Konkrete Klassen werden nur in `src/lib/container.ts` erzeugt (Composition Root).
+- SQL steht nur in `src/lib/infrastruktur/` (Repository, Suchindex, Schema), immer mit Platzhaltern (`?` oder `@name`), nie mit eingesetzten Werten.
+- Die Oberfläche spricht nur über `fetch` mit `/api/…` (Hilfen in `src/app/_komponenten/api.ts`).
+
+## 4. Kommentare und Dokumentation
+
+- Jede Datei beginnt mit einem Kommentarblock: Zweck und Bezug zu Anforderungen/ADRs (z. B. „US-12, US-14“).
+- Jede exportierte Klasse, Funktion und Schnittstelle hat einen JSDoc-Kommentar (`/** … */`), der sagt, **was** sie leistet und welche Anforderung sie umsetzt. Das **Wie** steht im Code; Kommentare im Rumpf nur, wo der Grund nicht offensichtlich ist (z. B. „erst umbenennen, dann löschen: …“).
+- Anforderungs-IDs in Kommentaren und Testnamen (`US-xx AKy`, `NFR-xx`, `TC-…`, `AT-…`) machen die Traceability im Code sichtbar ([traceability.md](../traceability.md)).
+
+## 5. Fehlerbehandlung
+
+- Fachliche Fehler sind eigene Klassen in `src/lib/domaene/fehler.ts` (z. B. `AnmeldungFehlgeschlagen`, `EingabeUngueltig`). Die Steuerung übersetzt sie in HTTP-Codes und deutsche Meldungen (`src/lib/steuerung/api.ts`).
+- Kein stilles Verschlucken: Ein `catch` ohne Weitergabe braucht einen Kommentar, warum der Fehler erwartet ist (z. B. abgeschaltete Ankündigungen, HTTP 403).
+- Geheimnisse (Passwort) erscheinen nie in Fehlermeldungen, Logs oder Antworten (NFR-01).
+
+## 6. Formatierung
+
+- 2 Leerzeichen Einrückung, doppelte Anführungszeichen, Semikolon am Zeilenende, Zeilen bis etwa 140 Zeichen.
+- Zeilenenden in Git als LF (Git wandelt unter Windows um).
+
+## 7. Tests
+
+- Vitest (`npm test`). Testdateien unter `tests/<stufe>/*.test.ts`; Stufen: `unit`, `integration`, `architektur`, `akzeptanz` ([Testkonzept](../testing/01-testkonzept.md)).
+- Jeder Test trägt im Namen seine ID (`TC-U20`, `AT-12`) und, wo möglich, das Akzeptanzkriterium.
+- Tests nutzen nie das echte Stud.IP und nie den echten Schlüsselbund; dafür gibt es `DemoStudIP`, einen simulierten HTTP-Server und `SpeicherCredentials`.
