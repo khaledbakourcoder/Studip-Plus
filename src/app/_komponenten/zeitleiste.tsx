@@ -39,7 +39,11 @@ export function Zeitleiste({ termine }: { termine: (Termin & { modulName: string
           <div className="linie-stunde" style={{ top: y(h) }} />
         </div>
       ))}
-      {jetztH >= von && jetztH <= bis && <div className="jetzt" style={{ top: y(jetztH) }} aria-label={`Jetzt ${uhrzeit(jetzt)}`} />}
+      {jetztH >= von && jetztH <= bis && (
+        <div className="jetzt" style={{ top: y(jetztH) }} aria-label={`Jetzt ${uhrzeit(jetzt)}`}>
+          <span className="jetzt-zeit">{uhrzeit(jetzt)}</span>
+        </div>
+      )}
       {termine.map((t) => {
         const beginn = new Date(t.beginn);
         const ende = t.ende ? new Date(t.ende) : new Date(beginn.getTime() + 3_600_000);

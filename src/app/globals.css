@@ -177,6 +177,7 @@ button, input, select { font: inherit; color: inherit; }
 .zeitleiste .termin.laeuft { border-left-color: var(--ok); background: #e9f7ef; }
 .zeitleiste .jetzt { position: absolute; left: -4px; right: 0; border-top: 2px solid var(--signal); z-index: 2; }
 .zeitleiste .jetzt::before { content: ""; position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.zeitleiste .jetzt-zeit { position: absolute; right: 0; top: -18px; font: 11px var(--mono); color: var(--signal); background: var(--flaeche); padding: 0 4px; }
 .hinweis-laeuft { color: var(--ok); font-weight: 600; }
 
 /* --- Modulansicht mit Seitenleiste -------------------------------------------------- */

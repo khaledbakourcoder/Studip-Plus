@@ -1,95 +1,140 @@
-# Sequenzdiagramme
+# Sequenz- und Aktivitätsdiagramme
 
-
-> **Überholt (26.11.2026):** Stack-Wechsel auf Next.js/TypeScript (ADR-09). Inhaltlich noch gültig, Technik-Bezüge (Python-Pakete, Dateinamen) sind zu überarbeiten.
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
-> Geändert am 10.11.2026: Der Ablauf „Frage an den Modul-Tutor“ mit Sprachmodell ist durch „Inhalte durchsuchen“ ersetzt. Im Sync entfällt der Arbeitsbereich.
+> Neu gefasst am 30.11.2026 für die Umsetzung in Next.js/TypeScript. Neu ist „Frist eintragen“ (US-14). Die Namen entsprechen dem Code unter `src/`.
 
-Die zwei zentralen Abläufe der App: der Abgleich mit Stud.IP und die Suche in den Inhalten. Die Teilnehmer sind die Klassen aus [01-klassendiagramm.md](01-klassendiagramm.md).
+Drei zentrale Anwendungsfälle (siehe [Use Cases](../requirements/08-use-cases.md)): UC-02 Synchronisieren, UC-03 Inhalte durchsuchen, UC-04 Frist eintragen.
 
-## Sync (US-04, US-05, US-06, US-07, US-11, US-13, US-16)
+## SD-01 Synchronisieren (UC-02; US-04, US-05, US-07, US-12, NFR-06, NFR-08)
 
 ```mermaid
 sequenceDiagram
     actor S as Studierende:r
     participant UI as Weboberfläche
-    participant API as api.py
-    participant Sync as SyncService
-    participant Client as StudIPClient
-    participant Repo as SqliteRepository
-    participant Ablage as LokaleDateiablage
-    participant Aufb as AufbereitungService
+    participant R as Route Handler POST /api/sync
+    participant A as AnmeldeService
+    participant Y as SyncService
+    participant C as StudIPClient
+    participant Rep as SqliteRepository
+    participant F as LokaleDateiablage
+    participant Auf as AufbereitungService
 
-    S->>UI: App starten oder „Synchronisieren“
-    UI->>API: POST /sync
-    API->>Sync: synchronisieren()
-    Sync->>Client: kurse(aktuelles Semester)
-    Client-->>Sync: Kurse
-    loop für jeden Kurs mit Dateibereich
-        Sync->>Client: ordner(kurs) und dateien(ordner)
-        Note right of Client: höchstens 4 parallele Anfragen (NFR-08),<br/>Abgabeordner übersprungen
-        Client-->>Sync: Dateien laut Stud.IP
-        Sync->>Repo: lokale Dateien des Kurses
-        Repo-->>Sync: Dateien laut lokalem Stand
-        loop für jede Datei laut Stud.IP
-            alt nicht unterstützt (Typ, über 50 MB, nicht herunterladbar)
-                Sync->>Repo: als übersprungen vermerken
-            else neu oder hat_sich_geaendert()
-                Sync->>Client: herunterladen(datei)
-                Client-->>Sync: Inhalt
-                Sync->>Ablage: speichern(datei, inhalt)
-                Sync->>Repo: Datei speichern (eine Transaktion, NFR-06)
-                Sync->>Aufb: aufbereiten(datei)
-            else gleiche ID, anderer Name (US-06 AK2)
-                Sync->>Ablage: umbenennen(datei, neuer Name)
-                Sync->>Repo: Namen aktualisieren
-            else unverändert
-                Note over Sync: nichts zu tun (US-05 AK1)
+    S->>UI: „Jetzt synchronisieren“
+    UI->>R: POST /api/sync
+    R->>A: client()
+    A-->>R: IStudIP (Passwort aus dem Schlüsselbund)
+    R-)Y: synchronisieren(client) (im Hintergrund)
+    R-->>UI: 202 Fortschritt
+    loop jede Sekunde
+        UI->>R: GET /api/status
+        R-->>UI: Phase, Kurs i von n, geladene Dateien
+    end
+    Y->>C: nutzer(), semester(), kurse(nutzerId)
+    C-->>Y: Kurse des aktuellen Semesters
+    loop je Kurs
+        Y->>C: lehrende, ordner (GET, höchstens 4 gleichzeitig)
+        Y->>C: dateien(ordnerId) je Ordner ohne Abgabeordner
+        loop je Datei
+            alt übersprungen (Typ, > 50 MB, nicht ladbar)
+                Y->>Rep: dateiSpeichern(Status UEBERSPRUNGEN, Grund)
+            else unverändert (chdate, Größe, Datei-ID gleich)
+                Note over Y: nichts laden (US-05 AK1)
+            else neu oder geändert
+                Y->>C: herunterladen(id)
+                Y->>Rep: transaktion(…)
+                Y->>F: dateiSpeichern(kurs, ordner, name)
+                Y->>Rep: dateiSpeichern(NEU / GEAENDERT)
+                Y->>Auf: aufbereiten(datei, modulId)
+                Auf->>Auf: Converter.zuSeiten, Markdown mit Seitenmarken, Abschnitte ≤ 400 Token
             end
         end
-        Sync->>Repo: fehlende Dateien als ENTFERNT markieren (US-06)
+        Y->>C: termine(kursId)
+        Y->>Rep: termineErsetzen, fristenStudipErsetzen(Abgabetermine)
+        Y->>C: ankuendigungen(kursId)
+        Y->>Auf: textAufbereiten(Ankündigung)
     end
-    Sync->>Client: termine(heute), ankuendigungen(kurs), nachrichten(seit Semesterbeginn)
-    Client-->>Sync: Termine, Ankündigungen, Nachrichten
-    Sync->>Repo: Termine, Ankündigungen und Nachrichten speichern
-    Sync->>Aufb: text_aufbereiten(...) für neue Ankündigungen und Nachrichten
-    Note right of Aufb: Abschnitte mit höchstens 400 Token,<br/>Nachrichten je Modul des Absenders (ADR-06)
-    Sync-->>API: SyncErgebnis (neu, geändert, entfernt, übersprungen)
-    API-->>UI: JSON
-    UI-->>S: Zahlen in der Navigation aktualisiert (US-11)
+    Y->>C: nachrichten(nutzerId, Semesterbeginn)
+    Y->>Rep: nachrichtSpeichern, moduleFuerPerson
+    Y->>Auf: textAufbereiten(Nachricht, Module der Lehrenden oder „Allgemein“)
+    Y->>Rep: syncBeenden(FERTIG)
+    UI->>UI: alle Ansichten neu laden
 ```
 
-**Abbruch (NFR-06):** Bricht die Verbindung ab, ist jede bereits gespeicherte Datei vollständig in Ablage und Datenbank. Der nächste Sync findet die fehlenden Dateien über den Vergleich mit dem lokalen Stand und lädt nur diese.
+Bei einem Fehler (z. B. `StudIPNichtErreichbar`) beendet der SyncService den Lauf mit `ABGEBROCHEN`. Bereits geladene Dateien bleiben gültig, weil Datei und Datenbankeintrag gemeinsam geschrieben werden; der nächste Lauf lädt nur den Rest (NFR-06, Test TC-I12).
 
-## Inhalte durchsuchen (US-09)
+## SD-02 Inhalte durchsuchen (UC-03; US-09, NFR-02, NFR-04)
 
 ```mermaid
 sequenceDiagram
     actor S as Studierende:r
-    participant UI as Weboberfläche
-    participant API as api.py
-    participant Suche as InhaltsSucheService
-    participant Index as Fts5Suchindex
+    participant UI as Suche (React)
+    participant R as GET /api/suche
+    participant Q as InhaltsSucheService
+    participant X as Fts5Suchindex
+    participant D as DateienService
 
-    S->>UI: Suchbegriff in der Modulansicht eingeben
-    UI->>API: GET /api/inhaltssuche?q=...&modul={id}
-    API->>Suche: suchen(anfrage, modul_id)
-    alt Anfrage leer
-        Suche-->>API: keine Treffer, kein Zugriff auf den Index
-    else Anfrage vorhanden
-        Suche->>Index: suchen(anfrage, modul_id, 20)
-        Note right of Index: Material, Ankündigungen und Nachrichten (US-09 AK2),<br/>BM25-Rangfolge, entfernte und nicht lesbare Dateien ausgeschlossen
-        Index-->>Suche: Treffer mit Datei und Seite
-        Suche-->>API: Treffer
+    S->>UI: Suchbegriff, Enter
+    UI->>R: GET /api/suche?q=…&modul=k-db
+    R->>Q: suchen(q, modulId)
+    Q->>X: suchen(q, modulId, 20)
+    X->>X: suchanfrage(): Stoppwörter weg, Wortstamm, Präfix
+    X->>X: FTS5 MATCH, Modulfilter, ohne ENTFERNT/NICHT_LESBAR, ORDER BY bm25
+    X-->>Q: Treffer mit Quelle und Seite
+    Q-->>R: höchstens 20 Treffer
+    opt ohne Modul („Mein Tag“, US-09 AK7)
+        R->>D: suchen(q) nach Dateinamen
     end
-    API->>API: je Treffer Quelle und Ausschnitt (höchstens 300 Zeichen) bilden
-    API-->>UI: JSON
-    alt keine Treffer
-        UI-->>S: „Keine Treffer in Dateien, Ankündigungen und Nachrichten“ (US-09 AK4)
-    else Treffer vorhanden
-        UI-->>S: Trefferliste mit Quelle, Datei per Klick öffnen (US-09 AK3)
+    R-->>UI: Quelle (quelleBeschreiben) und Ausschnitt ≤ 300 Zeichen
+    UI-->>S: Trefferliste oder „Keine Treffer in Dateien, Ankündigungen und Nachrichten“
+```
+
+Der InhaltsSucheService kennt nur `ISearchIndex`. Es gibt keinen Pfad zu Stud.IP, Schlüsselbund oder Netz (NFR-02, Architekturtest TC-A06, Akzeptanztest AT-N02).
+
+## SD-03 Frist eintragen (UC-04; US-14 AK1–AK4)
+
+```mermaid
+sequenceDiagram
+    actor S as Studierende:r
+    participant UI as FristFormular
+    participant R as POST /api/fristen
+    participant FS as FristenService
+    participant Reg as fristPruefen (Domäne)
+    participant Rep as SqliteRepository
+
+    S->>UI: Titel, Datum, optional Uhrzeit, „Frist speichern“
+    UI->>R: POST {modulId, titel, datum, uhrzeit}
+    R->>FS: eintragen(eingabe)
+    FS->>Reg: fristPruefen(eingabe, jetzt)
+    alt Pflichtfeld fehlt oder Datum vergangen
+        Reg-->>FS: fehler {titel: "Pflichtfeld", datum: …}
+        FS-->>R: EingabeUngueltig
+        R-->>UI: 422 mit Feldern
+        UI-->>S: „Pflichtfeld“ bzw. „Das Datum liegt in der Vergangenheit“ am Feld
+    else gültig
+        Reg-->>FS: faellig (ohne Uhrzeit 23:59), mitUhrzeit
+        FS->>Rep: fristSpeichern(Herkunft EIGEN)
+        FS-->>R: Frist
+        R-->>UI: 201
+        UI->>UI: allesAktualisieren(): Navigation „T−n“, Seitenleiste, Mein Tag
     end
 ```
 
-**Isolation (NFR-02):** In diesem Ablauf gibt es keinen Aufruf an `StudIPClient` oder `KeyringStore`, und es entsteht keine Netzwerkverbindung (NFR-03). Die Quelle jedes Treffers stammt aus dem Suchindex, nicht aus einer Zusammenfassung (NFR-04). Ohne `modul` durchsucht die Suche alle Module (US-09 AK7).
+## AD-01 Aktivitätsdiagramm: Datei beim Sync (US-04 AK4, US-05, US-07 AK4)
+
+```mermaid
+flowchart TD
+    A([Datei aus Stud.IP]) --> B{ausschlussgrund?}
+    B -- "Typ nicht unterstützt / > 50 MB / nicht ladbar" --> C[Status UEBERSPRUNGEN mit Grund] --> Z([fertig])
+    B -- nein --> D{lokal vorhanden und<br/>chdate, Größe, Datei-ID gleich?}
+    D -- ja --> Z
+    D -- nein --> E[herunterladen]
+    E --> F[[Transaktion: Datei speichern + Eintrag NEU/GEAENDERT<br/>erster Sync: AKTUELL]]
+    F --> G[in Seiten umwandeln]
+    G --> H{Text vorhanden?}
+    H -- nein --> I[Status NICHT_LESBAR, aus dem Index] --> Z
+    H -- ja --> J[Markdown mit Seitenmarken speichern]
+    J --> K{gleicher Inhalt im Modul<br/>schon indiziert?}
+    K -- ja --> Z
+    K -- nein --> L[Abschnitte ≤ 400 Token indizieren] --> Z
+```

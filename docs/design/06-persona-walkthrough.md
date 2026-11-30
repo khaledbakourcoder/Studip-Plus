@@ -7,6 +7,8 @@
 > **Wichtig:** Die Personas und ihre Reaktionen sind **simuliert**. Sie ersetzen keinen Test mit echten Studierenden. Sie helfen, offensichtliche Stolperstellen vor dem echten Test zu finden (NFR-07 verlangt einen Test mit 3 Personen).
 
 > **Überholt (26.11.2026):** Zusätzlich zum KI-Hinweis oben: Stack-Wechsel auf Next.js/TypeScript (ADR-09) und Fristen-Tracker jetzt im MVP (vorher nach dem MVP). Gültig bleiben die UI-Konzepte; ein neuer Walkthrough mit dem Fristen-Tracker im MVP steht aus.
+>
+> **Nachtrag (30.11.2026):** Aufgabe A6 („eigene Frist eintragen“) ist jetzt umgesetzt: „+ Frist eintragen“ im Reiter „Fristen“ der Modulansicht, auf „Mein Tag“ und auf der Seite „Fristen“ (siehe [05-oberflaeche.md](05-oberflaeche.md)). Problem 10 (Jetzt-Linie ohne Beschriftung) ist ebenfalls umgesetzt: die Linie trägt die Uhrzeit. Der Test mit 3 echten Studierenden nach NFR-07 steht weiter aus (Testbericht, offene Punkte).
 
 **Gegenstand:** die Screens „Hell – Mein Tag“ und „Hell – Modul Datenbanken“ im Design-Canvas, Stand 29.10.2026.
 
