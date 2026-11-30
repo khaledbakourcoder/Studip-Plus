@@ -2,6 +2,14 @@
 
 Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der Projektaufgabe: v0.1 Anforderungen, v0.2 Architektur, v0.3 Entwurf, v0.9 Implementierung und Tests, v1.0 Abgabe.
 
+## [Unreleased]
+
+### Geändert
+- **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
+
+### Behoben
+- **BUG-09:** Termine, die sich überschneiden, stehen in der Zeitleiste nebeneinander statt übereinander (`zeitleiste-spalten.ts`, Test TC-U45).
+
 ## [0.9.0] – 30.11.2026: Implementierung und Tests (Next.js/TypeScript)
 
 ### Neu

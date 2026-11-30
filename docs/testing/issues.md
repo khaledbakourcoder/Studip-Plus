@@ -16,6 +16,7 @@
 | BUG-06 | Jetzt-Linie der Zeitleiste ohne Uhrzeit (Problem 10 aus dem Persona-Walkthrough) | Review gegen den Walkthrough | – | Uhrzeit an der Linie (`zeitleiste.tsx`) |
 | BUG-07 | Eine in Stud.IP umbenannte Datei behielt lokal den alten Namen | Review gegen US-06 AK2 | Sync verglich nur Delta-Schlüssel ohne Namen | `SyncService` verschiebt Datei und Markdown (`IFileStore.verschieben`), Test TC-I13 |
 | BUG-08 | Produktionsbuild warnte, dass der ganze Projektordner in die Ausgabe kopiert wird | `next build` | `spawn` mit variablem Pfad wird von Turbopack verfolgt | `turbopackIgnore`-Kommentar in `dateiablage.ts` |
+| BUG-09 | Termine, die sich überschneiden, lagen in der Zeitleiste übereinander und waren unlesbar (z. B. Labor 08:15–11:30 und Vorlesung 08:30–11:45) | manueller Test im Browser mit echten Kursdaten (30.11.2026) | Jeder Termin nahm die volle Breite | Spaltenberechnung `spalten()` in `zeitleiste-spalten.ts`, Test TC-U45 |
 
 ## Offen (bekannte Einschränkungen)
 

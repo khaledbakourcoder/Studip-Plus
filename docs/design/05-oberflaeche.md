@@ -4,6 +4,8 @@
 >
 > Geändert am 10.11.2026: Der Tutor-Chat ist durch eine Suche im Modul ersetzt. Alle Hinweise auf Sprachmodell, Ollama, Tagesbriefing, Arbeitsbereich und Agenten sind entfernt.
 >
+> Geändert am 30.11.2026: Gestaltung „Modern hell“ (Modulfarben, Symbole, weiche Flächen) ersetzt die Farben von „Arbeitsplatz hell“; Aufbau unverändert.
+>
 > Geändert am 30.11.2026: Umgesetzt in Next.js/React (`src/app/`). Der Fristen-Tracker ist jetzt Teil des MVP: Kurzinfo „T−n“ in der Navigation, Karte auf „Mein Tag“, Reiter „Fristen“ in der Modulansicht und eine eigene Seite „Fristen“. Maßgeblich ist die Umsetzung unter `src/app/`.
 
 ## Entscheidung
@@ -40,12 +42,13 @@ Umgesetzt ist die Variante **„Arbeitsplatz hell“**. Links steht die Navigati
 
 | Element | Festlegung |
 |---|---|
-| Grund | hellgrau `#ECEFF3`, Navigation, Inhalt und Karten weiß `#FFFFFF` mit Rand `#D8DDE4` |
-| Text | `#14171C`, Nebentext `#5A6270` (Kontrast auf Weiß etwa 6:1) |
-| Akzent | Blau `#2E3FD9` für die aktive Ansicht, Zahlen zu Ungelesenem, Quellenangaben, Links und Hauptknöpfe |
-| Signalfarbe | `#C2410C` für Fristen in höchstens 4 Tagen (US-12 AK4) und Hinweise, `#B42318` für Fehlermeldungen |
-| Schrift | Systemschrift (Segoe UI, system-ui) für Text, Cascadia Mono oder Consolas für Uhrzeiten, Kürzel und „T−n“. Die App lädt keine Schriften aus dem Internet (NFR-03). |
-| Formen | Karten mit 10 px Rundung, keine Verläufe; Treffer und Einträge als Liste, getrennt durch Linien |
+| Leitidee | „Modern hell“: helle Flächen, weiche Rundungen, Symbole in der Navigation; jedes Modul hat eine feste Farbe (aus dem Namen berechnet), die an der Kürzel-Kachel und an seinen Terminen in der Zeitleiste erscheint |
+| Grund | `#F4F6F8`, Navigation, Inhalt und Karten weiß `#FFFFFF` mit Rand `#E3E8EC`, 14 px Rundung und leichtem Schatten |
+| Text | `#111827`, Nebentext `#5B6472` (Kontrast auf Weiß etwa 6:1) |
+| Akzent | Petrol `#0F6B78` für die aktive Ansicht, Links, Ungelesen-Punkt, Hauptknöpfe und Sync-Fortschritt |
+| Signal | gelbe Pille `#FDE68A` mit Schrift `#713F12` für Fristen in höchstens 4 Tagen (US-12 AK4) und „fällt aus“; Rot `#E11D48` für die Jetzt-Linie; `#B42318` für Fehlermeldungen |
+| Schrift | Segoe UI Variable (Display für Überschriften und Zahlen, Text für Fließtext), Ziffern in Tabellenbreite. Die App lädt keine Schriften aus dem Internet (NFR-03). |
+| „Mein Tag“ | Datum als Überschrift; die fünf Kennzahlen als eine Leiste, Werte 0 abgeschwächt; sich überschneidende Termine stehen in der Zeitleiste nebeneinander |
 | Bedienbarkeit | Einträge der Navigation mindestens 44 px hoch, übrige Knöpfe 40 px; sichtbarer Fokusrahmen; echte Buttons, Links und beschriftete Formularfelder; Sync-Fortschritt und Suchergebnisse werden über `aria-live` angesagt; Reiter mit `role="tab"`; Fehlermeldungen am Feld mit `aria-invalid` |
 
 ## Später (nach v1.0)

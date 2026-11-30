@@ -38,14 +38,12 @@ export function Anmeldung({ demo, angemeldet }: { demo: boolean; angemeldet: () 
   return (
     <main className="anmeldung">
       <form className="karte" onSubmit={absenden} noValidate>
-        <h1>
-          studip<span style={{ color: "var(--akzent)" }}>-plus</span>
-        </h1>
+        <h1>studip-plus</h1>
         <p className="nebentext" style={{ margin: 0 }}>
           Melde dich mit deinem Stud.IP-Konto der HS Flensburg an. Danach lädt die App deine Kurse des aktuellen Semesters.
         </p>
         {demo && (
-          <p className="klein" style={{ margin: 0, color: "var(--signal)" }}>
+          <p className="klein demo-hinweis">
             Demo-Modus: erfundene Daten, Anmeldung mit <b>demo</b> / <b>demo</b>.
           </p>
         )}

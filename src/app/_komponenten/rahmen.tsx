@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AKTUALISIEREN, allesAktualisieren, holen, senden } from "./api";
 import type { ModulKurz, Status } from "./api";
-import { kuerzel, relativ, tageKurz } from "./format";
+import { kuerzel, modulFarbe, relativ, tageKurz } from "./format";
 import { Anmeldung } from "./anmeldung";
 
 interface NavDaten {
@@ -49,6 +49,22 @@ function Marke({ text, art = "", titel }: { text: string; art?: string; titel: s
     <span className={`marke-klein ${art}`} title={titel}>
       {text}
     </span>
+  );
+}
+
+const ICONS = {
+  tag: "M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+  fristen: "M5 21V4M5 4h11l-2 4 2 4H5",
+  neu: "M4 13h4l2 3h4l2-3h4M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z",
+  dateien: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+};
+
+/** Einfaches Strich-Symbol für die Navigation. */
+function Icon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICONS[name]} />
+    </svg>
   );
 }
 
@@ -125,11 +141,13 @@ export function Rahmen({ children }: { children: ReactNode }) {
       <div className="rahmen">
         <aside className="navigation">
           <div className="marke">
-            studip<span>-plus</span>
-            {status.demo && <span className="marke-klein signal" style={{ marginLeft: 8 }}>DEMO</span>}
+            <span className="logo" aria-hidden="true">s+</span>
+            studip-plus
+            {status.demo && <span className="marke-klein signal">DEMO</span>}
           </div>
           <nav aria-label="Hauptnavigation">
             <Link className={aktiv("/")} href="/" aria-current={pfad === "/" ? "page" : undefined}>
+              <Icon name="tag" />
               <span className="name">Mein Tag</span>
               <span className="marken">
                 {nav && nav.meinTag.termine > 0 && <Marke text={`${nav.meinTag.termine} TERMINE`} titel="Veranstaltungen heute" />}
@@ -137,21 +155,24 @@ export function Rahmen({ children }: { children: ReactNode }) {
               </span>
             </Link>
             <Link className={aktiv("/fristen")} href="/fristen">
+              <Icon name="fristen" />
               <span className="name">Fristen</span>
               {nav && nav.fristen > 0 && <Marke text={String(nav.fristen)} art="grau" titel="Anstehende Fristen" />}
             </Link>
             <Link className={aktiv("/neuigkeiten")} href="/neuigkeiten">
+              <Icon name="neu" />
               <span className="name">Neuigkeiten</span>
               {nav && nav.neuigkeiten > 0 && <Marke text={`${nav.neuigkeiten} NEU`} titel="Ungelesene Einträge" />}
             </Link>
             <Link className={aktiv("/dateien")} href="/dateien">
+              <Icon name="dateien" />
               <span className="name">Dateien</span>
             </Link>
             <h2>Module</h2>
             {nav?.module.length === 0 && <p className="leer klein" style={{ padding: "0 10px" }}>Noch keine Module – Sync abwarten.</p>}
             {nav?.module.map((m) => (
               <Link key={m.id} className={aktiv(`/modul/${m.id}`)} href={`/modul/${m.id}`} title={m.name}>
-                <span className="mono klein nebentext" style={{ width: 34, flexShrink: 0 }}>{kuerzel(m.name)}</span>
+                <span className="linie-schild" style={modulFarbe(m.name)} aria-hidden="true">{kuerzel(m.name)}</span>
                 <span className="name zweizeilig">{m.name}</span>
                 <span className="marken spalte">
                   {m.naechsteFristTage !== null && (

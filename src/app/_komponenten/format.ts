@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /** Anzeigeformate der Oberfläche (deutsche Schreibweise, Ortszeit). */
 
 export function datum(iso: string | Date): string {
@@ -52,4 +54,14 @@ export function zeitgruppe(iso: string): string {
   if (d.getTime() >= beginn - 86_400_000) return "Gestern";
   if (d.getTime() >= beginn - 6 * 86_400_000) return "Diese Woche";
   return "Älter";
+}
+
+/** Feste Farben für Module; jedes Modul bekommt anhand seines Namens immer dieselbe. */
+const MODULFARBEN = ["#2563eb", "#0d9488", "#7c3aed", "#db2777", "#ea580c", "#16a34a", "#0891b2", "#9333ea", "#475569"];
+
+/** Farbe eines Moduls als CSS-Variable `--m`, z. B. für Kürzel-Kachel und Termine. */
+export function modulFarbe(name: string): CSSProperties {
+  let h = 0;
+  for (const z of name) h = (h * 31 + z.charCodeAt(0)) >>> 0;
+  return { "--m": MODULFARBEN[h % MODULFARBEN.length] } as CSSProperties;
 }

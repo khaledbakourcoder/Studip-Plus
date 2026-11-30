@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { Frist, Neuigkeit, Termin } from "./_komponenten/api";
 import { FristenListe } from "./_komponenten/fristen";
-import { datumZeit, kuerzel, tagKurz, tageKurz, uhrzeit } from "./_komponenten/format";
+import { datumZeit, kuerzel, modulFarbe, tagKurz, tageKurz, uhrzeit } from "./_komponenten/format";
 import { NeuigkeitenListe } from "./_komponenten/neuigkeiten-liste";
 import { useApi } from "./_komponenten/rahmen";
 import { Suche } from "./_komponenten/suche";
@@ -21,6 +21,11 @@ interface MeinTagDaten {
   letzterSync: string | null;
 }
 
+/** Kennzahl; null wird abgeschwächt, damit Werte über null auffallen. */
+function Zahl({ wert }: { wert: number }) {
+  return <b className={wert === 0 ? "null" : undefined}>{wert}</b>;
+}
+
 /** Startansicht „Mein Tag“ (US-09 AK5, AK7, US-11, US-12 AK3, US-13, US-16 AK7). */
 export default function MeinTag() {
   const { daten } = useApi<MeinTagDaten>("/api/mein-tag");
@@ -30,10 +35,13 @@ export default function MeinTag() {
     <>
       <div className="kopf">
         <div>
-          <h1>Mein Tag</h1>
-          <p className="nebentext">
+          <h1 className="tag">
+            <span className="sr-only">Mein Tag: </span>
             {heute}
-            {daten?.semester && ` · ${daten.semester}`}
+          </h1>
+          <p className="nebentext">
+            Mein Tag
+            {daten?.semester && ` im ${daten.semester}`}
           </p>
         </div>
       </div>
@@ -44,23 +52,23 @@ export default function MeinTag() {
         <>
           <div className="kennzahlen">
             <a className="kennzahl" href="#heute">
-              <b>{daten.kennzahlen.termine}</b>
+              <Zahl wert={daten.kennzahlen.termine} />
               <span>Termine heute</span>
             </a>
             <Link className="kennzahl" href="/fristen">
-              <b>{daten.kennzahlen.fristen}</b>
+              <Zahl wert={daten.kennzahlen.fristen} />
               <span>Anstehende Fristen</span>
             </Link>
             <Link className="kennzahl" href="/neuigkeiten?typ=DATEI">
-              <b>{daten.kennzahlen.dateien}</b>
+              <Zahl wert={daten.kennzahlen.dateien} />
               <span>Neue Dateien</span>
             </Link>
             <Link className="kennzahl" href="/neuigkeiten?typ=ANKUENDIGUNG">
-              <b>{daten.kennzahlen.ankuendigungen}</b>
+              <Zahl wert={daten.kennzahlen.ankuendigungen} />
               <span>Ankündigungen</span>
             </Link>
             <Link className="kennzahl" href="/neuigkeiten?typ=NACHRICHT">
-              <b>{daten.kennzahlen.nachrichten}</b>
+              <Zahl wert={daten.kennzahlen.nachrichten} />
               <span>Nachrichten</span>
             </Link>
           </div>
@@ -92,19 +100,19 @@ export default function MeinTag() {
               ) : (
                 <ul className="liste">
                   {daten.module.map((m) => (
-                    <li key={m.id} style={{ display: "flex", gap: 12, alignItems: "baseline", flexWrap: "wrap" }}>
-                      <span className="mono nebentext" style={{ width: 44 }}>{kuerzel(m.name)}</span>
-                      <Link href={`/modul/${m.id}`} style={{ fontWeight: 600, flex: "1 1 220px" }}>
-                        {m.name}
-                      </Link>
-                      <span className="klein nebentext" style={{ flex: "1 1 220px" }}>
+                    <li key={m.id} className="modul-zeile">
+                      <span className="linie-schild" style={modulFarbe(m.name)} aria-hidden="true">{kuerzel(m.name)}</span>
+                      <Link href={`/modul/${m.id}`}>{m.name}</Link>
+                      <span className="klein nebentext termin-info">
                         {m.naechsterTermin
                           ? `nächster Termin ${tagKurz(m.naechsterTermin.beginn)}, ${uhrzeit(m.naechsterTermin.beginn)}`
                           : "kein Termin"}
                       </span>
-                      <span className="klein" style={{ minWidth: 120, textAlign: "right" }}>
+                      <span className="klein stand">
                         {m.naechsteFristTage !== null && (
-                          <span className={m.naechsteFristTage <= 4 ? "signal" : "nebentext"}>Frist {tageKurz(m.naechsteFristTage)} · </span>
+                          <>
+                            <span className={m.naechsteFristTage <= 4 ? "signal" : "nebentext"}>Frist {tageKurz(m.naechsteFristTage)}</span>{" "}
+                          </>
                         )}
                         <span className="nebentext">{m.ungelesen > 0 ? `${m.ungelesen} neu` : "nichts Neues"}</span>
                       </span>
@@ -114,7 +122,7 @@ export default function MeinTag() {
               )}
             </section>
           </div>
-          <p className="klein nebentext" style={{ marginTop: 16 }}>
+          <p className="klein nebentext fussnote">
             {daten.letzterSync ? `Letzter Sync: ${datumZeit(daten.letzterSync)}. ` : ""}
             „Gelesen“ gilt nur in dieser App, in Stud.IP ändert sich nichts.
           </p>

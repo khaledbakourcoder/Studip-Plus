@@ -4,7 +4,7 @@ import { use, useState } from "react";
 import { allesAktualisieren, senden } from "../../_komponenten/api";
 import type { Frist, Neuigkeit, Termin } from "../../_komponenten/api";
 import { DateiBaum } from "../../_komponenten/datei-baum";
-import { tagKurz, uhrzeit } from "../../_komponenten/format";
+import { kuerzel, modulFarbe, tagKurz, uhrzeit } from "../../_komponenten/format";
 import { FristenListe } from "../../_komponenten/fristen";
 import { NeuigkeitenListe } from "../../_komponenten/neuigkeiten-liste";
 import { useApi } from "../../_komponenten/rahmen";
@@ -39,7 +39,10 @@ export default function ModulSeite({ params }: { params: Promise<{ id: string }>
     <>
       <div className="kopf">
         <div>
-          <h1>{daten.name}</h1>
+          <h1 className="modul-titel">
+            <span className="linie-schild" style={modulFarbe(daten.name)} aria-hidden="true">{kuerzel(daten.name)}</span>
+            {daten.name}
+          </h1>
           <p className="nebentext klein">
             {[
               d.nummern.length ? `Nr. ${d.nummern.join(", ")}` : null,

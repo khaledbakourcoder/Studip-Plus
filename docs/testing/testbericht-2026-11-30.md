@@ -36,6 +36,8 @@
 
 Laufzeit etwa 7 Sekunden.
 
+**Nachtrag (Branch `feature/oberflaeche-modern`, nach v0.9):** Beim Umbau der Oberfläche fiel mit echten Kursdaten BUG-09 auf (überschneidende Termine in der Zeitleiste übereinander). Die Spaltenberechnung ist als reine Funktion ausgelagert und mit TC-U45 (6 Tests) geprüft. Stand danach: Unit 5 Dateien / 102 Tests, Summe 11 Dateien / 168 Tests, alle bestanden; Typprüfung und Lint ohne Fehler. Die Abdeckungszahlen unten betreffen nur `src/lib` und ändern sich dadurch nicht.
+
 ### Testabdeckung (`npm run test:coverage`, nur `src/lib`)
 
 | Maß | Wert |

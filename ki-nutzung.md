@@ -34,6 +34,13 @@ Jeder Eintrag folgt: Wofür wurde KI genutzt, mit welchem Prompt (sinngemäß), 
 - **Vorgehen der KI:** Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und vorhandene Anforderungen gelesen; alten Python-Code aus der Git-Historie als Vorlage genutzt; App im Demo-Modus im Browser bedient und dabei gefundene Fehler behoben (BUG-02 bis BUG-06, siehe `docs/testing/issues.md`); Tests, Lint und Produktionsbuild ausgeführt.
 - **Geprüft/verändert:** _offen_ – vom Projektbearbeiter einzutragen: welche Teile gelesen, nachvollzogen, geändert wurden. Besonders zu prüfen: die Annahme in ADR-11 (Abgaben als Kurstermine), die Feldnamen des Stud.IP-Clients gegen das echte Stud.IP (OFF-01), die Inhalte von `docs/change-request.md` (Wortlaut der Änderung vom 13.11.2026) und `docs/reflexion.md` (muss eigene Erfahrungen wiedergeben).
 
+## 30.11.2026 – Neugestaltung der Oberfläche („Modern hell“), BUG-09
+
+- **Wofür:** Überarbeitung des Aussehens (`src/app/globals.css` und Oberflächenkomponenten): zuerst eine Variante „Leitsystem“ (Petrol-Navigation, Bahnschrift), auf Wunsch dann „Modern hell“ (helle Navigation mit Symbolen, Modulfarben, weiche Karten). Dabei im Browser mit den eigenen Kursdaten BUG-09 gefunden und behoben (überschneidende Termine); Spaltenberechnung als reine Funktion ausgelagert und mit TC-U45 getestet; `05-oberflaeche.md`, Fehlerliste, Testfälle, Traceability, Testbericht (Nachtrag) und CHANGELOG ergänzt. Arbeit auf dem Branch `feature/oberflaeche-modern`.
+- **Prompt (sinngemäß):** „Design die Seite besser“, danach „Design soll modern ausschauen“; anschließend „hast du den Code nach den Angaben vom Prof geschrieben?“ und „Ja, schließen“ (fehlende KI-Offenlegung, CHANGELOG, Branch und Test nachziehen).
+- **Vorgehen der KI:** Oberfläche im Browser angesehen, Designplan erstellt, umgesetzt, per Screenshot auf Desktop- und Handybreite geprüft; Lint, Typprüfung und alle Tests ausgeführt; Änderungen gegen Projektaufgabe und Coding-Standard geprüft.
+- **Geprüft/verändert:** _offen_ – vom Projektbearbeiter einzutragen.
+
 ## Noch offen
 
 - Die „Geprüft/verändert“-Felder oben sind vom Projektbearbeiter noch auszufüllen (konsistent mit dem `_offen_`-Hinweis in den übrigen Dokumenten).

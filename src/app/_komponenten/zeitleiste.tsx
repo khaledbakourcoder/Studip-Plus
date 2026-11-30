@@ -2,14 +2,10 @@
 
 import { useEffect, useState } from "react";
 import type { Termin } from "./api";
-import { uhrzeit } from "./format";
+import { modulFarbe, uhrzeit } from "./format";
+import { spalten, stunden } from "./zeitleiste-spalten";
 
 const PIXEL_PRO_STUNDE = 44;
-
-function stunden(iso: string): number {
-  const d = new Date(iso);
-  return d.getHours() + d.getMinutes() / 60;
-}
 
 /**
  * Heutige Veranstaltungen auf einer Zeitleiste (US-13 AK1–AK6).
@@ -28,6 +24,7 @@ export function Zeitleiste({ termine }: { termine: (Termin & { modulName: string
   const bis = Math.max(18, ...termine.map((t) => Math.ceil(t.ende ? stunden(t.ende) : stunden(t.beginn) + 1)));
   const y = (h: number) => (h - von) * PIXEL_PRO_STUNDE;
   const jetztH = jetzt.getHours() + jetzt.getMinutes() / 60;
+  const lage = spalten(termine);
 
   return (
     <div className="zeitleiste" style={{ height: y(bis) + 8 }} role="list" aria-label="Veranstaltungen heute">
@@ -52,14 +49,21 @@ export function Zeitleiste({ termine }: { termine: (Termin & { modulName: string
         const klasse = ["termin", t.faelltAus && "faellt-aus", laeuft && "laeuft", vorbei && !laeuft && "vorbei"].filter(Boolean).join(" ");
         const oben = y(stunden(t.beginn));
         const hoehe = Math.max(30, y(stunden(ende.toISOString())) - oben - 2);
+        const { spalte, anzahl } = lage.get(t.id) ?? { spalte: 0, anzahl: 1 };
+        const breite = `(100% - 12px) / ${anzahl}`;
         return (
-          <div key={t.id} className={klasse} style={{ top: oben, height: hoehe }} role="listitem">
+          <div
+            key={t.id}
+            className={klasse}
+            style={{ ...modulFarbe(t.modulName), top: oben, height: hoehe, left: `calc(8px + ${breite} * ${spalte})`, width: `calc(${breite} - 4px)` }}
+            role="listitem"
+          >
             <b className="mono">
               {uhrzeit(beginn)}–{uhrzeit(ende)}
             </b>{" "}
-            {t.modulName}
+            <span className="titel">{t.modulName}</span>
             {laeuft && <span className="hinweis-laeuft"> · läuft</span>}
-            {t.faelltAus && <span className="signal" style={{ textDecoration: "none" }}> · fällt aus</span>}
+            {t.faelltAus && <> <span className="signal">fällt aus</span></>}
             <div className="klein nebentext">
               {[t.art, t.gruppe, t.raum].filter(Boolean).join(" · ")}
             </div>

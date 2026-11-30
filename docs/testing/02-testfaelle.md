@@ -30,6 +30,7 @@
 | TC-U42 | `infrastruktur.test.ts` | Converter: PDF je Seite mit Umlauten, Scan ohne Text, PPTX mit 11 Folien in Reihenfolge, DOCX, XLSX, TXT | Äquivalenzklassen | US-07 AK2, AK4, ADR-10 |
 | TC-U43 | `infrastruktur.test.ts` | HTML aus Stud.IP zu Text | – | US-11 AK4, US-16 |
 | TC-U44 | `infrastruktur.test.ts` | Begrenzer: höchstens 4 gleichzeitig | Grenzwert | NFR-08 |
+| TC-U45 | `zeitleiste.test.ts` | Überschneidende Termine stehen in der Zeitleiste nebeneinander; Berührung an der Grenze ist keine Überschneidung; frei gewordene Spalten werden wiederverwendet | Äquivalenzklassen, Grenzwert | US-13 AK1, BUG-09 |
 
 ## Integrationstests (`tests/integration/`)
 
