@@ -57,7 +57,11 @@ export function Suche({ modulId, platzhalter }: { modulId?: string; platzhalter:
           aria-label={platzhalter}
           placeholder={platzhalter}
           value={eingabe}
-          onChange={(e) => setEingabe(e.target.value)}
+          onChange={(e) => {
+            setEingabe(e.target.value);
+            // Feld geleert (z. B. mit ✕): alte Treffer ausblenden (BUG-11)
+            if (!e.target.value) setErgebnis(null);
+          }}
         />
         <button className="knopf haupt" type="submit">
           Suchen
