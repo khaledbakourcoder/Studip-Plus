@@ -8,9 +8,12 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 - **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
 
 - **Dateiansicht aufgeräumt:** Module links als Liste statt 17 umbrechender Reiter; Dateien mit Typ-Kachel, Größe und Datum; Status nur noch als kurze Pille, wenn er etwas sagt; Ordner mit Symbol und Dateizahl; in der Seitenleiste der Modulansicht zweizeilige Namen.
+- **Neuigkeiten aufgeräumt:** eine Liste mit Zwischenüberschriften statt einer Karte je Zeitgruppe; Einträge mit Symbol der Art in der Modulfarbe, Titel ohne Linkfarbe, kurzer Detailzeile ohne Wiederholungen (z. B. kein „Ankündigung im Kurs …“ mehr) und Datum rechts; Filter als Umschalter. Standardmäßig nach Modul aufgeteilt (aufklappbare Blöcke, offen nur mit Ungelesenem), wahlweise nach Zeit. Die neue Darstellung der Einträge gilt auch für „Mein Tag“ und die Seitenleiste der Modulansicht.
 
 ### Behoben
 - **BUG-09:** Termine, die sich überschneiden, stehen in der Zeitleiste nebeneinander statt übereinander (`zeitleiste-spalten.ts`, Test TC-U45).
+- **BUG-10 bis BUG-13** (exploratives Testen): Modulblock der Neuigkeiten klappte nach dem Lesen zu; alte Suchtreffer blieben nach Leeren des Felds stehen; Modulname im Gruppenkopf auf dem Handy verdrängt; Abstand im Formular „Frist ändern“.
+- **BUG-14** (Test mit echten Daten): Eine Mail eines Lehrenden mit mehreren Modulen erscheint in der Gesamtliste beim Modul aus dem Betreff, nicht beim alphabetisch ersten (`modulFuerNachricht`, Test TC-U46).
 
 ## [0.9.0] – 30.11.2026: Implementierung und Tests (Next.js/TypeScript)
 

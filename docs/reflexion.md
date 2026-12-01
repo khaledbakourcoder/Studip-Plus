@@ -6,6 +6,16 @@
 
 Das Projekt begann am 29.10.2026 als „StudIP-Tutor“: eine lokale App, die Stud.IP-Material synchronisiert und mit einem Sprachmodell Fragen dazu beantwortet. Am 10.11.2026 fiel die Entscheidung, alle KI-Funktionen zu entfernen und durch eine Volltextsuche zu ersetzen (CR-01). Am 26.11.2026 folgten die Umbenennung zu „studip-plus“, der Fristen-Tracker als dritte Kernfunktion (CR-02) und der Wechsel von Python/FastAPI zu Next.js/TypeScript (CR-03, ADR-09). Die Implementierung in TypeScript entstand danach neu; Stand 0.9.0 am 30.11.2026 mit 162 automatisierten Tests.
 
+## Entscheidung gegen KI-Funktionen
+
+Als Erstes habe ich das Projekt mit KI gebaut: Als „StudIP-Tutor“ sollte die App das Material aus Stud.IP synchronisieren und mit einem Sprachmodell Fragen dazu beantworten. Anforderungen, Architektur, Entwurf und eine erste Implementierung waren darauf ausgelegt.
+
+Danach habe ich mich wegen der KI-Richtlinie dagegen entschieden. Die App hätte Lehrmaterial wie Vorlesungsfolien und Skripte sowie Ankündigungen und Nachrichten der Lehrenden durch ein Sprachmodell verarbeitet; das wollte ich mit Blick auf die Richtlinie nicht. Am 10.11.2026 habe ich deshalb alle KI-Funktionen aus der App entfernt (Sprachmodell, Tutor-Chat, Bedeutungssuche, Agenten) und durch eine lokale Volltextsuche ersetzt (CR-01). Am 26.11.2026 habe ich das Projekt in „studip-plus“ umbenannt, damit Name und Produktbeschreibung nicht mehr nach einer KI-Anwendung klingen, und den Fristen-Tracker als dritte Kernfunktion aufgenommen (CR-02).
+
+Die Entscheidung betrifft nur das Produkt. Beim Erstellen der Dokumente und des Codes habe ich weiterhin KI (Claude) genutzt; das ist in `ki-nutzung.md` offengelegt.
+
+**[eigene Sicht: welche Regel der KI-Richtlinie genau den Ausschlag gab und was ich daraus für künftige Projekte mitnehme]**
+
 ## Was gut lief
 
 - **Schichten und Schnittstellen zahlten sich aus.** Beim Wegfall der KI (CR-01) und beim Stack-Wechsel (CR-03) blieben Anforderungen, Komponentenschnitt und Fachregeln fast unverändert; ersetzt wurden vor allem Adapter und Technik. Der Architekturtest machte sichtbar, ob die Schichtenregeln nach dem Umbau noch gelten.
