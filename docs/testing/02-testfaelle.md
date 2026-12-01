@@ -31,6 +31,7 @@
 | TC-U43 | `infrastruktur.test.ts` | HTML aus Stud.IP zu Text | – | US-11 AK4, US-16 |
 | TC-U44 | `infrastruktur.test.ts` | Begrenzer: höchstens 4 gleichzeitig | Grenzwert | NFR-08 |
 | TC-U45 | `zeitleiste.test.ts` | Überschneidende Termine stehen in der Zeitleiste nebeneinander; Berührung an der Grenze ist keine Überschneidung; frei gewordene Spalten werden wiederverwendet | Äquivalenzklassen, Grenzwert | US-13 AK1, BUG-09 |
+| TC-U46 | `domaene.test.ts` | Modul einer Mail in der Gesamtliste: Modulname im Betreff gewinnt (unabhängig von Groß-/Kleinschreibung, bei mehreren der längste), sonst erster Kandidat, ohne Kandidaten kein Modul | Äquivalenzklassen | US-16 AK3, AK7, BUG-14 |
 
 ## Integrationstests (`tests/integration/`)
 

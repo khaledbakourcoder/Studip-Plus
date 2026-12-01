@@ -23,7 +23,7 @@ Abkürzungen: **K** = Komponente in [02-komponenten.md](architecture/02-komponen
 | US-12 Anstehende Fristen sehen | UC-05, UC-06 | K FristenService, SyncService, UebersichtService; ADR-11 | KD Frist; DM frist; UI Fristen | `lib/domaene/fristen.ts`, `lib/anwendung/fristen.ts`, `sync.ts` (Abgabetermine), `app/_komponenten/fristen.tsx`, `rahmen.tsx` (T−n) | TC-U20–U22, TC-U24, TC-U25, TC-I07, TC-I34, TC-I36, AT-12–AT-16, AT-M05 |
 | US-13 Heutige Veranstaltungen | UC-06 | K UebersichtService | UI Zeitleiste | `lib/anwendung/uebersicht.ts`, `app/_komponenten/zeitleiste.tsx`, `app/_komponenten/zeitleiste-spalten.ts`, `app/page.tsx` | TC-U07, TC-U45, TC-I23, TC-I34, AT-22, AT-M04 |
 | US-14 Frist selbst eintragen | UC-04 | K FristenService; ADR-11 | SD-03; DM frist | `fristen.ts` (Domäne: `fristPruefen`; Anwendung: `eintragen`, `aendern`, `loeschen`), `app/api/fristen/**`, `app/_komponenten/fristen.tsx` | TC-U23, TC-I36, AT-17–AT-21, AT-M06, AT-M07 |
-| US-16 Nachrichten beim Modul | UC-07 | K NachrichtenService, SyncService | DM nachricht, Sicht `nachricht_modul` | `nachrichten.ts`, `sync.ts`, `repository.ts` | TC-I06, TC-U43, AT-23, AT-24 |
+| US-16 Nachrichten beim Modul | UC-07 | K NachrichtenService, SyncService | DM nachricht, Sicht `nachricht_modul` | `nachrichten.ts`, `sync.ts`, `repository.ts`, `modelle.ts` (`modulFuerNachricht`) | TC-I06, TC-U43, TC-U46, AT-23, AT-24 |
 | US-17 Dateien als Ordnerstruktur | UC-08 | K DateienService, LokaleDateiablage | UI Dateibaum | `lib/anwendung/dateien.ts`, `app/api/module/[id]/dateien/route.ts`, `app/_komponenten/datei-baum.tsx` | TC-I37, AT-25, AT-26, AT-M09 |
 | US-10, US-15, US-18, US-19 | – | entfallen (CR-01) | – | – | – |
 | US-08 AK2 | – | nach v1.0 | – | – | – (OFF-07) |
