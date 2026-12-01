@@ -4,7 +4,24 @@
     {
       "name": "studip-plus-demo",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["scripts/start.mjs", "--dev", "--demo", "--neu", "--kein-browser"],
+      "runtimeArgs": [
+        "scripts/start.mjs",
+        "--dev",
+        "--demo",
+        "--neu",
+        "--kein-browser"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "studip-plus-demo-build",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/start.mjs",
+        "--demo",
+        "--neu",
+        "--kein-browser"
+      ],
       "port": 8766
     }
   ]
