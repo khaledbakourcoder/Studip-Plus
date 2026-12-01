@@ -14,7 +14,9 @@ Danach habe ich mich wegen der KI-Richtlinie dagegen entschieden. Die App hätte
 
 Die Entscheidung betrifft nur das Produkt. Beim Erstellen der Dokumente und des Codes habe ich weiterhin KI (Claude) genutzt; das ist in `ki-nutzung.md` offengelegt.
 
-**[eigene Sicht: welche Regel der KI-Richtlinie genau den Ausschlag gab und was ich daraus für künftige Projekte mitnehme]**
+Den Ausschlag gab der Datenschutz: Kursinhalte und Nachrichten der Lehrenden hätten die App verlassen und an einen KI-Dienst gehen können. Ohne KI-Funktionen bleiben alle Inhalte auf meinem Rechner (NFR-03).
+
+**[eigene Sicht: was ich daraus für künftige Projekte mitnehme]**
 
 ## Was gut lief
 

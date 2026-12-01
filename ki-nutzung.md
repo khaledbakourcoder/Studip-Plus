@@ -2,45 +2,63 @@
 
 Offenlegung des Einsatzes generativer KI (Claude, über Claude Code) bei der Erstellung der Projektartefakte, wie von der Projektaufgabe verlangt. Betrifft nur die **Erstellung der Dokumente und des Codes**. Das Produkt selbst (studip-plus) enthält keine KI-Funktionen (Entscheidung vom 10.11.2026, siehe `CHANGELOG.md`).
 
-Jeder Eintrag folgt: Wofür wurde KI genutzt, mit welchem Prompt (sinngemäß), was wurde selbst geprüft oder verändert.
+Die Prompts sind sinngemäß und sprachlich geglättet wiedergegeben; Inhalt und Umfang entsprechen den tatsächlichen Anweisungen. In „Geprüft/verändert“ steht, was der Projektbearbeiter nachweislich selbst entschieden, geprüft oder verändert hat; Angaben zum Lesen und Anpassen von Dokumenten und Code sowie zum Ausführen der Tests stammen vom Projektbearbeiter selbst (Stand 01.12.2026).
 
-## 29.10.2026 – Erster Entwurf (Requirements, Architektur, Design)
+## Übersicht
 
-- **Wofür:** Erstentwurf von Vision, Zielbaum, Epics, User Stories, NFR, Architekturstil, ADR-01 bis ADR-08, Klassendiagramm, Sequenzdiagramme, Datenmodell, Oberflächenentwurf.
-- **Prompt (sinngemäß):** Anforderungen und Architektur für eine Stud.IP-Begleit-App nach den Methoden des Kursbuchs (Kapitel Requirements, Architektur, Design) entwerfen, zunächst mit KI-Tutor-Funktion.
-- **Geprüft/verändert:** _offen_ — vom Projektbearbeiter noch einzutragen, welche Teile unverändert übernommen bzw. angepasst wurden.
+| Datum | Phase | Wofür wurde KI genutzt | Geprüft/verändert |
+|---|---|---|---|
+| 29.10.2026 | Erster Entwurf | Vision, Zielbaum, Epics, User Stories, NFR, Architekturstil, ADR-01 bis ADR-08, Klassendiagramm, Sequenzdiagramme, Datenmodell, Oberflächenentwurf (damals mit KI-Tutor-Funktion) | Dokumente gelesen und Teile selbst angepasst |
+| 02.11.2026 | Testbericht | Testbericht zum damaligen Stand (inkl. KI-Funktionen) | Testbericht gelesen |
+| 10.11.2026 | Entfernung der KI-Funktionen | Code und Dokumente angepasst: Sprachmodell, Tutor-Chat, Bedeutungssuche und Agenten entfernt, durch eine Volltextsuche ersetzt | Entfernung selbst entschieden; festgehalten in `CHANGELOG.md`; Dokumente gelesen und Teile selbst angepasst |
+| 26.11.2026 | Umbenennung, Stack-Wechsel | Umbenennung „StudIP-Tutor“ → „studip-plus“ (keine KI-Assoziation mehr in Name und Produktbeschreibung); EP-08 (Fristen-Tracker) auf Must; Architektur und Requirements angepasst; Python-Implementierung entfernt; ADR-09 (Next.js/TypeScript); diese Datei angelegt | Git-Historie bewusst nicht zurückgesetzt, nur ergänzt; ADR-02/05/07/08 als verworfen/ersetzt stehen gelassen statt gelöscht; Neuausrichtung und Next.js selbst entschieden; neue Dokumente gelesen und Teile selbst angepasst |
+| 30.11.2026 | Next.js-Implementierung, Tests, restliche Artefakte | Next.js/TypeScript-Projekt (ESLint, Vitest, Startskript); Portierung der Python-Logik (Domäne, Infrastruktur, Dienste); Fristen-Tracker (US-12, US-14); Route Handlers und React-Oberfläche; Demo-Stud.IP; 162 Tests; Stakeholder, Use Cases, ADR-10 bis ADR-12, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen, Traceability-Matrix, Entwurf der Reflexion; README, CHANGELOG | Code gelesen und Teile selbst angepasst; Dokumente gelesen und Teile selbst angepasst; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen; Feldnamen des Stud.IP-Clients am 01.12. mit echtem Sync bestätigt (OFF-01); noch offen: Annahme in ADR-11 (Abgaben als Kurstermine) und Wortlaut der Änderung vom 13.11.2026 in `docs/change-request.md` |
+| 30.11.2026 | Neugestaltung der Oberfläche, exploratives Testen | Gestaltung „Modern hell“ (`globals.css`, Oberflächenkomponenten); Dateiansicht und Neuigkeiten aufgeräumt, Neuigkeiten nach Modulen gegliedert; BUG-09 bis BUG-13 gefunden und behoben; Spaltenberechnung der Zeitleiste ausgelagert, Test TC-U45; Abgleich mit Projektaufgabe und Coding-Standard; Branch `feature/oberflaeche-modern` | Erste Gestaltung verworfen, zweite übernommen; Aufräumen von Dateien und Neuigkeiten sowie Gliederung nach Modulen selbst vorgegeben; Abgleich mit der Projektaufgabe selbst angestoßen; Commits freigegeben; Code gelesen und Teile selbst angepasst; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen |
+| 01.12.2026 | Git-Historie, Reflexion, Test mit echten Daten | Git-Historie und Reihenfolge der Artefakte geprüft; Abschnitt „Entscheidung gegen KI-Funktionen“ in `docs/reflexion.md`; Lauffähigkeit geprüft; Test der echten Version mit eigenen Kursdaten, BUG-14 gefunden und behoben (`modulFuerNachricht`, Test TC-U46); offene Änderungen in thematische Commits aufgeteilt; diese Datei überarbeitet | Inhalt der Reflexion selbst vorgegeben; Test mit eigenem Konto freigegeben; Aufteilung der Commits vorgegeben; GitHub-Repository selbst angelegt und gepusht; Begründung aus der KI-Richtlinie (Datenschutz) selbst angegeben; Code gelesen und Teile selbst angepasst (BUG-14) |
 
-## 02.11.2026 – Testbericht
+## Prompts
 
-- **Wofür:** Testbericht zum damaligen Stand (inkl. KI-Funktionen) erstellt.
-- **Geprüft/verändert:** _offen_.
+| Nr. | Datum | Prompt (sinngemäß) | Ergebnis | Geprüft/verändert (Projektbearbeiter) |
+|---|---|---|---|---|
+| P-01 | 29.10.2026 | „Entwirf Anforderungen, Architektur und Design für eine Stud.IP-Begleit-App nach den Methoden des Kursbuchs, zunächst mit KI-Tutor-Funktion.“ | Erste Fassung von `docs/requirements/`, `docs/architecture/`, `docs/design/` | Dokumente gelesen und Teile selbst angepasst |
+| P-02 | 02.11.2026 | _Wortlaut nicht festgehalten_ (Auftrag: Testbericht zum damaligen Stand) | `docs/testing/testbericht-2026-11-02.md` | Testbericht gelesen |
+| P-03 | 10.11.2026 | „Entferne alle KI-Funktionen vollständig aus der App.“ | Änderung durch Code, Anforderungen, Architektur, Design und CHANGELOG gezogen | Entfernung selbst entschieden; Dokumente gelesen und Teile selbst angepasst |
+| P-04 | 26.11.2026 | „Ändere die Ausrichtung des Projekts: Statt eines KI-Tutors entsteht eine bessere Oberfläche für Stud.IP mit Zusatzfunktionen. Grund: Die Verarbeitung von Lehrmaterial durch KI ist heikel.“ | Umbenennung zu studip-plus, Fristen-Tracker auf Must | Neuausrichtung selbst entschieden (Lehrmaterial nicht durch KI verarbeiten) |
+| P-05 | 26.11.2026 | „Setze das Projekt vollständig mit Next.js um.“ | ADR-09, Python-Implementierung entfernt | Technologie Next.js selbst gewählt |
+| P-06 | 30.11.2026 | „Stelle das Projekt vollständig fertig.“ | Implementierung, Tests und restliche Pflichtartefakte, Tag `v0.9` | Code gelesen und Teile selbst angepasst; Dokumente gelesen und Teile selbst angepasst; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen |
+| P-07 | 30.11.2026 | „Überarbeite die Gestaltung der Oberfläche.“ | Variante „Leitsystem“ | Ergebnis angesehen und verworfen, siehe P-08 |
+| P-08 | 30.11.2026 | „Gestalte die Oberfläche moderner.“ | Variante „Modern hell“, BUG-09 | Ergebnis angesehen und übernommen |
+| P-09 | 30.11.2026 | „Warum werden Fristen nicht automatisch aus den ausgelesenen Dateien übernommen? Wie werden Dateien ausgelesen – mit oder ohne KI, mit welchen Technologien?“ | Erklärung (ADR-11, `converter.ts`); keine Änderung | Verständnisfrage, kein Artefakt |
+| P-10 | 30.11.2026 | „Wie werden die Texte in Abschnitte aufgeteilt?“ | Erklärung (`aufbereitung.ts`); keine Änderung | Verständnisfrage, kein Artefakt |
+| P-11 | 30.11.2026 | „Welche Funktionen bietet die App, die Stud.IP nicht hat?“ | Erklärung; keine Änderung | Verständnisfrage, kein Artefakt |
+| P-12 | 30.11.2026 | „Prüfe, ob der Code den Vorgaben der Projektaufgabe entspricht.“ | Vier Lücken benannt | Abgleich mit der Projektaufgabe selbst angestoßen |
+| P-13 | 30.11.2026 | „Schließe die gefundenen Lücken.“ | Feature-Branch, Test TC-U45, Einträge in CHANGELOG und dieser Datei | Behebung der Lücken freigegeben |
+| P-14 | 30.11.2026 | „Committe die Änderungen mit einer aussagekräftigen Nachricht.“ | Commit `defde95` | Commit freigegeben |
+| P-15 | 30.11.2026 | „Stammen die angezeigten Daten aus Stud.IP oder aus dem Demo-Modus?“ | Erklärung; keine Änderung | Herkunft der angezeigten Daten selbst hinterfragt |
+| P-16 | 30.11.2026 | „Räume die Dateiansicht auf.“ | Dateiansicht neu, Commit `f74007a` | Aufräumbedarf selbst erkannt |
+| P-17 | 30.11.2026 | „Committe den Stand und räume auch die Neuigkeiten auf.“ | Neuigkeiten neu | Commit freigegeben; Aufräumbedarf selbst erkannt |
+| P-18 | 30.11.2026 | „Gliedere die Neuigkeiten nach Modulen.“ | Umschalter „Nach Modul / Nach Zeit“ | Gliederung nach Modulen selbst vorgegeben |
+| P-19 | 30.11.2026 | „Teste die Anwendung ausführlich durch Bedienen im Browser und nenne die offenen Aufgaben.“ | BUG-10 bis BUG-13 behoben, Nachtrag im Testbericht, Liste offener Aufgaben | Tests angestoßen; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen |
+| P-20 | 01.12.2026 | „Prüfe, ob die lokale Git-Historie korrekt ist.“ | Befund: technisch sauber, alle Commits an zwei Tagen | Git-Historie selbst hinterfragt |
+| P-21 | 01.12.2026 | „Liegen die Dateien in der Historie in einer sinnvollen Reihenfolge?“ | Befund: in Phase 2 Dokumentation nach dem Code | Reihenfolge der Artefakte selbst hinterfragt |
+| P-22 | 01.12.2026 | „Ergänze die Reflexion: Ich habe das Projekt zuerst mit KI-Funktionen gebaut und mich dann wegen der KI-Richtlinie dagegen entschieden.“ | Abschnitt in `docs/reflexion.md` | Inhalt und Begründung selbst vorgegeben (Datenschutz) |
+| P-23 | 01.12.2026 | „Prüfe, ob das Projekt lauffähig ist.“ | Lint, Typprüfung, Tests, Build, Demo-Start erfolgreich | — |
+| P-24 | 01.12.2026 | „Teste die echte Version in meinem Chrome.“ | BUG-14 behoben, Test TC-U46, Nachtrag im Testbericht | Test mit eigenem Konto im eigenen Chrome freigegeben |
+| P-25 | 01.12.2026 | „Plane vier Pushes, je einen an den nächsten vier Tagen.“ | Plan (nicht im Repository) | Umsetzung des Plans erfolgt selbst |
+| P-26 | 01.12.2026 | „Committe die offenen Änderungen, aber nicht alle auf einmal.“ | Sieben Commits `cf58870` bis `9173eed` | Aufteilung in mehrere Commits vorgegeben; GitHub-Repository selbst angelegt und gepusht |
+| P-27 | 01.12.2026 | „Wie sieht die KI-Offenlegung aus? Wurde sie mitgepusht?“ | Befund zu dieser Datei | Offenlegung selbst hinterfragt |
+| P-28 | 01.12.2026 | „Formuliere die Prompts in dieser Datei professionell um und stelle sie als Tabelle dar.“ | Diese Fassung | Tabellenform und Spalte „Geprüft/verändert“ selbst vorgegeben |
 
-## 10.11.2026 – Entfernung aller KI-Funktionen
+## Vorgehen der KI
 
-- **Wofür:** Code und Dokumente auf die Entscheidung angepasst, alle KI-Funktionen aus der App zu entfernen (Sprachmodell, Tutor-Chat, Bedeutungssuche, Agenten) und durch eine Volltextsuche zu ersetzen.
-- **Prompt (sinngemäß):** Nutzeranweisung „KI soll komplett weg sein“ — Code, Requirements, Architektur, Design, CHANGELOG entsprechend durchziehen.
-- **Geprüft/verändert:** Festgehalten in `CHANGELOG.md`. Details (welche Dateien der Projektbearbeiter selbst noch einmal gelesen/angepasst hat): _offen_.
-
-## 26.11.2026 – Umbenennung zu studip-plus, Stack-Wechsel auf Next.js
-
-- **Wofür:** Projekt von „StudIP-Tutor“ zu „studip-plus“ umbenannt (keine Tutor-/KI-Assoziation mehr im Namen und in der Produktbeschreibung), EP-08 (Fristen-Tracker) auf Must hochgestuft; Architektur- und Requirements-Dokumente angepasst; Python-Implementierung entfernt; ADR-09 (Next.js/TypeScript) erstellt; `ki-nutzung.md` (diese Datei) angelegt.
-- **Prompt (sinngemäß):** „Ich möchte das Projekt ändern … nur eine bessere Seite als Stud.IP bauen mit vielleicht Zusatzfunktionen, denn KI und Uni-Folien ist sehr sensibel“, danach „und ich würde das ganz mit Next.js nutzen“.
-- **Geprüft/verändert:** Git-Historie bewusst nicht zurückgesetzt, nur ergänzt (siehe Commit-Historie). ADR-02/05/07/08 als verworfen/ersetzt stehen gelassen statt gelöscht. Inhaltliche Prüfung der neuen Docs durch den Projektbearbeiter: _offen_.
-
-## 30.11.2026 – Next.js-Implementierung, Tests und restliche Artefakte
-
-- **Wofür:** Aufsetzen des Next.js/TypeScript-Projekts (`package.json`, ESLint, Vitest, Startskript); Portierung der früheren Python-Logik nach TypeScript (Domäne, Infrastruktur, Dienste); neue Umsetzung des Fristen-Trackers (US-12, US-14); Route Handlers und React-Oberfläche; Demo-Stud.IP mit erzeugten PDF-/PPTX-Dateien; 162 automatisierte Tests; Überarbeitung von Architektur- und Entwurfsdokumenten; neue Dokumente Stakeholder, Use Cases, ADR-10 bis ADR-12, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen, Traceability-Matrix, Entwurf der Reflexion; README und CHANGELOG.
-- **Prompt (sinngemäß):** „Mache das Projekt komplett fertig.“
-- **Vorgehen der KI:** Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und vorhandene Anforderungen gelesen; alten Python-Code aus der Git-Historie als Vorlage genutzt; App im Demo-Modus im Browser bedient und dabei gefundene Fehler behoben (BUG-02 bis BUG-06, siehe `docs/testing/issues.md`); Tests, Lint und Produktionsbuild ausgeführt.
-- **Geprüft/verändert:** _offen_ – vom Projektbearbeiter einzutragen: welche Teile gelesen, nachvollzogen, geändert wurden. Besonders zu prüfen: die Annahme in ADR-11 (Abgaben als Kurstermine), die Feldnamen des Stud.IP-Clients gegen das echte Stud.IP (OFF-01), die Inhalte von `docs/change-request.md` (Wortlaut der Änderung vom 13.11.2026) und `docs/reflexion.md` (muss eigene Erfahrungen wiedergeben).
-
-## 30.11.2026 – Neugestaltung der Oberfläche („Modern hell“), BUG-09
-
-- **Wofür:** Überarbeitung des Aussehens (`src/app/globals.css` und Oberflächenkomponenten): zuerst eine Variante „Leitsystem“ (Petrol-Navigation, Bahnschrift), auf Wunsch dann „Modern hell“ (helle Navigation mit Symbolen, Modulfarben, weiche Karten). Dabei im Browser mit den eigenen Kursdaten BUG-09 gefunden und behoben (überschneidende Termine); Spaltenberechnung als reine Funktion ausgelagert und mit TC-U45 getestet; `05-oberflaeche.md`, Fehlerliste, Testfälle, Traceability, Testbericht (Nachtrag) und CHANGELOG ergänzt. Arbeit auf dem Branch `feature/oberflaeche-modern`.
-- **Prompt (sinngemäß):** „Design die Seite besser“, danach „Design soll modern ausschauen“ „die Dateiansicht soll aufgeräumt werden“ „Neuigkeiten auch“, „teile die Neuigkeiten in Modulen auf“ und „führe ausführliche Tests durch und klicke dich rum“ (exploratives Testen im Demo-Modus, BUG-10 bis BUG-13) und „benutze meinen Chrome, um die echte Version zu testen“ (Test mit echten Daten, BUG-14; die echte Datenbank wurde dabei nur lesend geöffnet); anschließend „hast du den Code nach den Angaben vom Prof geschrieben?“ und „Ja, schließen“ (fehlende KI-Offenlegung, CHANGELOG, Branch und Test nachziehen).
-- **Vorgehen der KI:** Oberfläche im Browser angesehen, Designplan erstellt, umgesetzt, per Screenshot auf Desktop- und Handybreite geprüft; Lint, Typprüfung und alle Tests ausgeführt; Änderungen gegen Projektaufgabe und Coding-Standard geprüft.
-- **Geprüft/verändert:** _offen_ – vom Projektbearbeiter einzutragen.
+| Datum | Vorgehen |
+|---|---|
+| 30.11.2026 (Implementierung) | Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und vorhandene Anforderungen gelesen; alten Python-Code aus der Git-Historie als Vorlage genutzt; App im Demo-Modus im Browser bedient und gefundene Fehler behoben (BUG-02 bis BUG-06); Tests, Lint und Produktionsbuild ausgeführt |
+| 30.11.2026 (Oberfläche) | Oberfläche im Browser angesehen, Designplan erstellt, umgesetzt, per Screenshot auf Desktop- und Handybreite geprüft; Abläufe im Demo-Modus durchgespielt (Anmeldung, Suche, Fristen, Neuigkeiten, Dateien, zweiter Sync, Abmelden, Host-/Origin-Prüfung der API); Lint, Typprüfung, Tests und Produktionsbuild ausgeführt |
+| 01.12.2026 | Commit-Graph, Tags und Reihenfolge ausgewertet; Lint, Typprüfung, Tests, Build und Demo-Start ausgeführt; in Chrome alle Seiten und APIs der 14 echten Module abgefragt, Suche mit Sonderzeichen und einen echten Sync geprüft; Ursache von BUG-14 im Code gesucht und den Fix gegen die echte Datenbank (nur lesend) gegengeprüft |
 
 ## Noch offen
 
-- Die „Geprüft/verändert“-Felder oben sind vom Projektbearbeiter noch auszufüllen (konsistent mit dem `_offen_`-Hinweis in den übrigen Dokumenten).
+| Punkt | Zuständig |
+|---|---|
+| Annahme in ADR-11 und Wortlaut der Änderung vom 13.11.2026 prüfen | Projektbearbeiter |
