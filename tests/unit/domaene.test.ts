@@ -14,6 +14,7 @@ import {
   dateiHatSichGeaendert,
   endung,
   kursLiegtIn,
+  modulFuerNachricht,
   quelleBeschreiben,
   terminLaeuft,
   tokensSchaetzen,
@@ -119,5 +120,32 @@ describe("TC-U07 weitere Regeln", () => {
     expect(terminLaeuft(termin, new Date(2026, 0, 1, 10))).toBe(true);
     expect(terminLaeuft(termin, new Date(2026, 0, 1, 11, 30))).toBe(true);
     expect(terminLaeuft(termin, new Date(2026, 0, 1, 11, 31))).toBe(false);
+  });
+});
+
+describe("TC-U46 Modul einer Nachricht in der Gesamtliste (US-16 AK3, BUG-14)", () => {
+  const ki = { id: "ki", name: "Einführung in die künstliche Intelligenz" };
+  const se = { id: "se", name: "Software Engineering" };
+
+  it("Modulname im Betreff gewinnt, auch wenn ein anderes Modul alphabetisch vorne liegt", () => {
+    expect(modulFuerNachricht("[Software Engineering] - Änderungsanforderungen", [ki, se])).toBe(se);
+  });
+
+  it("Groß-/Kleinschreibung spielt keine Rolle", () => {
+    expect(modulFuerNachricht("frage zu software engineering", [ki, se])).toBe(se);
+  });
+
+  it("ohne Modulnamen im Betreff: erster Kandidat", () => {
+    expect(modulFuerNachricht("Sprechstunde fällt aus", [ki, se])).toBe(ki);
+  });
+
+  it("mehrere Namen im Betreff: der längste", () => {
+    const db = { id: "db", name: "Datenbanksysteme" };
+    const db2 = { id: "db2", name: "Datenbanksysteme 2" };
+    expect(modulFuerNachricht("[Datenbanksysteme 2] Blatt 3", [db, db2])).toBe(db2);
+  });
+
+  it("ohne Kandidaten (Absender lehrt in keinem Modul): kein Modul (US-16 AK7)", () => {
+    expect(modulFuerNachricht("Prüfungsanmeldung", [])).toBeNull();
   });
 });

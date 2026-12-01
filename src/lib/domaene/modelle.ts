@@ -283,3 +283,16 @@ export function ausschnitt(inhalt: string, laenge = 300): string {
   const text = inhalt.split(/\s+/).filter(Boolean).join(" ");
   return text.length <= laenge ? text : text.slice(0, laenge - 1).trimEnd() + "…";
 }
+
+/**
+ * Ein Modul für eine Nachricht, deren Absender in mehreren Modulen lehrt (US-16 AK3, BUG-14).
+ * In Listen über alle Module erscheint die Nachricht nur einmal: bei dem Modul, dessen Name im
+ * Betreff steht (z. B. „[Software Engineering] …“), sonst beim ersten Kandidaten.
+ */
+export function modulFuerNachricht<T extends { name: string }>(betreff: string, kandidaten: T[]): T | null {
+  const klein = betreff.toLocaleLowerCase("de");
+  const passend = kandidaten.filter((m) => klein.includes(m.name.toLocaleLowerCase("de")));
+  // Bei mehreren Treffern der längste Name, damit „Datenbanksysteme 2“ vor „Datenbanksysteme“ gewinnt
+  passend.sort((a, b) => b.name.length - a.name.length);
+  return passend[0] ?? kandidaten[0] ?? null;
+}

@@ -5,7 +5,7 @@
  */
 
 import type { Frist, FristHerkunft } from "../domaene/fristen";
-import { QuellenTyp, endung } from "../domaene/modelle";
+import { QuellenTyp, endung, modulFuerNachricht } from "../domaene/modelle";
 import type { DateiStatus } from "../domaene/modelle";
 import type {
   Ankuendigung,
@@ -494,7 +494,8 @@ export class SqliteRepository implements IRepository {
       });
     }
     const filterNachricht = modulId === null ? "" : "WHERE nm.modul_id = @modul";
-    const gesehen = new Set<string>();
+    // Eine Nachricht kann über mehrere Module laufen (US-16 AK3); hier nur einmal, beim passendsten Modul (BUG-14)
+    const nachrichten = new Map<string, { zeile: Zeile; module: { id: string; name: string }[] }>();
     for (const z of this.db.alle<Zeile>(
       `SELECT n.id, n.betreff, n.inhalt, n.gesendet, n.gelesen_am, p.name AS absender, nm.modul_id, m.name AS modul_name
        FROM nachricht n
@@ -506,8 +507,12 @@ export class SqliteRepository implements IRepository {
       { modul: modulId },
     )) {
       const id = String(z.id);
-      if (gesehen.has(id)) continue; // bei mehreren Modulen nur einmal anzeigen
-      gesehen.add(id);
+      if (!nachrichten.has(id)) nachrichten.set(id, { zeile: z, module: [] });
+      const modulIdText = text(z.modul_id);
+      if (modulIdText) nachrichten.get(id)!.module.push({ id: modulIdText, name: String(z.modul_name) });
+    }
+    for (const [id, { zeile: z, module }] of nachrichten) {
+      const modul = modulFuerNachricht(String(z.betreff), module);
       eintraege.push({
         typ: QuellenTyp.NACHRICHT,
         id,
@@ -515,8 +520,8 @@ export class SqliteRepository implements IRepository {
         unterzeile: text(z.absender) ?? "Stud.IP",
         datum: ausText(text(z.gesendet)) as Date,
         gelesen: z.gelesen_am !== null,
-        modulId: text(z.modul_id),
-        modulName: text(z.modul_name),
+        modulId: modul?.id ?? null,
+        modulName: modul?.name ?? null,
         text: String(z.inhalt),
       });
     }
