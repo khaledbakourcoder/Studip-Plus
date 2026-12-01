@@ -379,15 +379,125 @@ h1, h2, h3 { font-family: var(--anzeige); font-weight: 600; letter-spacing: -0.0
 .reiter button:hover { color: var(--text); }
 .reiter button[aria-selected="true"] { background: var(--flaeche); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1); }
 
-.eintrag { display: flex; gap: 10px; align-items: flex-start; }
+/* Einträge aus „Neuigkeiten“ (US-11, US-16) */
+.eintrag { display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; gap: 12px; align-items: start; position: relative; }
+.liste.neuigkeiten > li { padding: 12px 0 12px 14px; }
+.eintrag.ungelesen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.eintrag-symbol {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--m) 11%, white);
+  color: color-mix(in srgb, var(--m) 80%, black);
+  margin-top: 1px;
+}
+.eintrag.gelesen .eintrag-symbol { opacity: 0.6; }
+.eintrag-text { min-width: 0; }
+.eintrag-titel {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  font-weight: 500;
+}
+.eintrag.gelesen .eintrag-titel { color: #374151; font-weight: 400; }
 .eintrag.ungelesen .eintrag-titel { font-weight: 650; }
-.eintrag.ungelesen::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--akzent); margin-top: 8px; flex-shrink: 0; }
-.eintrag.gelesen::before { content: ""; width: 8px; flex-shrink: 0; }
-.eintrag-text { flex: 1; min-width: 0; }
-.eintrag-titel { background: none; border: none; padding: 0; text-align: left; cursor: pointer; font-size: 15px; color: var(--text); }
 button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
-.eintrag details summary { cursor: pointer; color: var(--akzent); font-size: 13px; }
-.eintrag pre { white-space: pre-wrap; font: inherit; margin: 6px 0 0; max-width: 78ch; }
+.eintrag details summary { cursor: pointer; list-style: none; }
+.eintrag details summary::-webkit-details-marker { display: none; }
+.eintrag details summary:hover .eintrag-titel { color: var(--akzent); }
+.eintrag details summary::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 8px;
+  border-right: 1.5px solid #8a93a0;
+  border-bottom: 1.5px solid #8a93a0;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.eintrag details[open] summary::after { transform: rotate(-135deg); margin-bottom: 0; }
+.eintrag pre {
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: 14px;
+  margin: 8px 0 4px;
+  padding: 12px 14px;
+  max-width: 78ch;
+  background: var(--grund);
+  border-radius: var(--rund-klein);
+  color: #374151;
+}
+.eintrag-details { font-size: 13px; color: var(--nebentext); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eintrag-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.eintrag-rechts time { font-size: 12px; color: var(--nebentext); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
+.eintrag-rechts .knopf.link { min-height: 24px; font-size: 12px; padding: 0; color: var(--nebentext); }
+.eintrag-rechts .knopf.link:hover { color: var(--akzent); }
+
+/* Seite „Neuigkeiten“ */
+.filter-leiste { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.segmente { display: inline-flex; gap: 2px; padding: 3px; background: #e9edf1; border-radius: var(--rund-klein); }
+.segmente button {
+  border: none;
+  background: none;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--nebentext);
+  font-weight: 500;
+}
+.segmente button:hover { color: var(--text); }
+.segmente button[aria-pressed="true"] { background: var(--flaeche); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1); }
+.auswahl {
+  min-height: 40px;
+  max-width: 260px;
+  padding: 0 12px;
+  border: 1px solid var(--rand);
+  border-radius: var(--rund-klein);
+  background: var(--flaeche);
+  cursor: pointer;
+}
+.schalter { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; margin-left: auto; }
+.schalter input { width: 18px; height: 18px; accent-color: var(--akzent); }
+.neuigkeiten-karte { padding-top: 6px; }
+.zeitgruppe + .zeitgruppe { margin-top: 6px; border-top: 1px solid var(--rand); }
+.zeitgruppe h2 { font-size: 14px; margin: 14px 0 2px; justify-content: flex-start; color: var(--nebentext); }
+.modulgruppe summary { list-style: none; cursor: pointer; border-radius: var(--rund-klein); margin: 6px -8px 0; padding: 0 8px; }
+.modulgruppe summary::-webkit-details-marker { display: none; }
+.modulgruppe summary:hover { background: var(--grund); }
+.karte .modulgruppe h2 { align-items: center; gap: 10px; margin: 0; min-height: 48px; font-size: 15px; color: var(--text); }
+.modulgruppe h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 0 2px;
+  border-right: 1.5px solid #8a93a0;
+  border-bottom: 1.5px solid #8a93a0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+.modulgruppe details[open] h2::before { transform: rotate(45deg); }
+.modulgruppe .gruppen-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modulgruppe .gruppen-zahl { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.modulgruppe .liste.neuigkeiten { margin-left: 18px; }
 
 /* --- Fristen (US-12, US-14) ---------------------------------------------------------- */
 
@@ -396,6 +506,8 @@ button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
 .frist .tage { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
 .frist-formular { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--rand-zart); }
 .frist-formular .breit { grid-column: 1 / -1; }
+/* Beim Ändern ersetzt das Formular die Zeile: ohne eigene Trennlinie */
+.liste > li > .frist-formular { margin-top: 0; padding-top: 0; border-top: none; }
 .frist-formular .aktionen { grid-column: 1 / -1; display: flex; gap: 8px; }
 
 /* --- Dateibaum (US-17) --------------------------------------------------------------- */
@@ -569,6 +681,12 @@ button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
 }
 
 @media (max-width: 760px) {
+  .schalter { margin-left: 0; }
+  .modulgruppe .gruppen-zahl .nebentext { display: none; }
+  .modulgruppe .liste.neuigkeiten { margin-left: 0; }
+  .segmente { display: flex; width: 100%; }
+  .segmente button { flex: 1 1 auto; padding: 0 8px; font-size: 13px; }
+  .auswahl { max-width: 100%; flex: 1 1 100%; }
   .rahmen { grid-template-columns: 1fr; }
   .navigation { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rand); }
   .navigation nav { max-height: 46vh; }
