@@ -105,6 +105,7 @@ classDiagram
         +verbleibendeTage(jetzt) number
         +istDringend(jetzt) boolean
         +istAnstehend(jetzt) boolean
+        +istWiederherstellbar(jetzt) boolean
         +istAenderbar() boolean
     }
     class FristHerkunft {
@@ -230,6 +231,7 @@ classDiagram
     }
     class FristenService {
         +anstehende(modulId) FristMitModul[]
+        +erledigte(modulId) FristMitModul[]
         +naechsteJeModul() Map
         +eintragen(eingabe) Frist
         +aendern(id, eingabe) Frist
