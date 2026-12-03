@@ -124,6 +124,18 @@ describe("Ansichten und Aktionen nach dem Sync", () => {
     expect(offen.map((f: { titel: string }) => f.titel)).toEqual(["Abgabe Projekt-Meilenstein v0.9"]);
   });
 
+  it("TC-I39 Abhaken zurücknehmen: erledigte Frist erscheint unter ?erledigt=1 und nach dem Zurückholen wieder als anstehend (US-12 AK8)", async () => {
+    const id = "studip-k-db-abgabe5";
+    await fristAbhaken.POST(anfrage(`/api/fristen/${id}/abhaken`, "POST", {}), params(id));
+    const erledigt = await (await fristen.GET(anfrage("/api/fristen?erledigt=1"))).json();
+    expect(erledigt.map((f: { id: string }) => f.id)).toEqual([id]);
+    expect(erledigt[0]).toMatchObject({ modulName: "Datenbanken", verbleibendeTage: 3 });
+    await fristAbhaken.POST(anfrage(`/api/fristen/${id}/abhaken`, "POST", { erledigt: false }), params(id));
+    expect(await (await fristen.GET(anfrage("/api/fristen?erledigt=1"))).json()).toEqual([]);
+    const offen = await (await fristen.GET(anfrage("/api/fristen?modul=k-db"))).json();
+    expect(offen.map((f: { id: string }) => f.id)).toEqual([id]);
+  });
+
   it("TC-I37 Datei öffnen, gelesen markieren, Ordnerbaum filtern (US-11 AK5, US-17 AK3, AK4)", async () => {
     expect((await dateiOeffnen.POST(anfrage("/api/dateien/f-b5/oeffnen", "POST"), params("f-b5"))).status).toBe(200);
     expect(u.geoeffnet[0]).toMatch(/Blatt 5 – Normalformen\.pdf$/);

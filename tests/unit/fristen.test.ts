@@ -1,5 +1,5 @@
 /**
- * Unit-Tests der Fristen-Regeln (US-12, US-14), TC-U20 bis TC-U27.
+ * Unit-Tests der Fristen-Regeln (US-12, US-14), TC-U20 bis TC-U27 und TC-U47.
  * Grenzwerte: 0/1 verbleibende Tage, 4/5 Tage Signalfarbe, Fälligkeit genau jetzt.
  */
 
@@ -15,6 +15,7 @@ import {
   istAenderbar,
   istAnstehend,
   istDringend,
+  istWiederherstellbar,
   nachFaelligkeit,
   tageKurz,
   verbleibendeTage,
@@ -113,4 +114,13 @@ describe("TC-U25 Sortierung (US-12 AK2)", () => {
     const c = frist(new Date(2026, 11, 5), { titel: "A" });
     expect([a, b, c].sort(nachFaelligkeit).map((f) => f.titel)).toEqual(["Z", "A", "B"]);
   });
+});
+
+describe("TC-U47 wiederherstellbar (US-12 AK8)", () => {
+  it("abgehakt und noch nicht fällig", () => expect(istWiederherstellbar(frist(new Date(2026, 11, 1), { erledigtAm: JETZT }), JETZT)).toBe(true));
+  it("abgehakt und genau jetzt fällig (Grenzwert)", () => expect(istWiederherstellbar(frist(JETZT, { erledigtAm: JETZT }), JETZT)).toBe(true));
+  it("abgehakt und eine Minute abgelaufen (Grenzwert)", () => {
+    expect(istWiederherstellbar(frist(new Date(2026, 10, 30, 14, 59), { erledigtAm: JETZT }), JETZT)).toBe(false);
+  });
+  it("nicht abgehakt", () => expect(istWiederherstellbar(frist(new Date(2026, 11, 1)), JETZT)).toBe(false));
 });
