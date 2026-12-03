@@ -189,6 +189,7 @@ Als Studierende:r möchte ich nach jedem Sync sehen, welche Dateien neu, geände
 - **AK3:** Gegeben der Sync hat in einem Modul keine Änderungen gefunden, dann zeigt der Bereich „Neuigkeiten“ „Nichts Neues“.
 - **AK4:** Gegeben ein Kurs des Moduls hat seit dem letzten Sync eine neue Ankündigung, dann erscheint sie im Bereich „Neuigkeiten“ mit Titel und Datum und zählt in der Chatliste mit. Ihr Text lässt sich aufklappen.
 - **AK5:** Gegeben ich markiere einen Eintrag in „Neuigkeiten“ als gelesen oder wähle „Alle als gelesen markieren“, dann ist er nicht mehr hervorgehoben und zählt nicht mehr in der Chatliste. In Stud.IP ändert sich dadurch nichts.
+- **AK6:** Gegeben ich wähle „Alle als gelesen markieren“, dann fragt die App vorher nach und nennt die Zahl der betroffenen ungelesenen Einträge und den Bereich (alle Module, ein Modul oder „Allgemein“). Bei „Abbrechen“ ändert sich nichts. Gibt es keine ungelesenen Einträge, ist der Knopf deaktiviert. _(ergänzt am 03.12.2026, Issue #27)_
 
 ---
 
