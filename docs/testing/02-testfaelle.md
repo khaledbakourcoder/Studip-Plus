@@ -32,6 +32,7 @@
 | TC-U44 | `infrastruktur.test.ts` | Begrenzer: höchstens 4 gleichzeitig | Grenzwert | NFR-08 |
 | TC-U45 | `zeitleiste.test.ts` | Überschneidende Termine stehen in der Zeitleiste nebeneinander; Berührung an der Grenze ist keine Überschneidung; frei gewordene Spalten werden wiederverwendet | Äquivalenzklassen, Grenzwert | US-13 AK1, BUG-09 |
 | TC-U46 | `domaene.test.ts` | Modul einer Mail in der Gesamtliste: Modulname im Betreff gewinnt (unabhängig von Groß-/Kleinschreibung, bei mehreren der längste), sonst erster Kandidat, ohne Kandidaten kein Modul | Äquivalenzklassen | US-16 AK3, AK7, BUG-14 |
+| TC-U47 | `fristen.test.ts` | Frist wiederherstellbar: abgehakt und noch nicht abgelaufen; genau jetzt fällig noch ja, eine Minute danach nein; nicht abgehakt nein | Äquivalenzklassen, Grenzwert | US-12 AK8 |
 | TC-U48 | `oberflaeche-texte.test.ts` | Text der Rückfrage vor „Alle als gelesen markieren“: Einzahl/Mehrzahl, Bereich (alle Module, Modul, „Allgemein“), Art-Filter, Rückfall auf „Einträge“, Hinweis auf Stud.IP | Äquivalenzklassen, Grenzwert | US-11 AK6 |
 
 ## Integrationstests (`tests/integration/`)
@@ -63,6 +64,7 @@
 | TC-I36 | `api.test.ts` | Fristen eintragen, ändern, Stud.IP-Frist nicht löschbar (403), abhaken, löschen | US-12 AK5, US-14 |
 | TC-I37 | `api.test.ts` | Datei öffnen (und 404 ohne Kopie), gelesen markieren, Baum filtern | US-11 AK5, US-17 |
 | TC-I38 | `api.test.ts` | fremder Host und fremder Ursprung abgewiesen | ADR-12, NFR-03 |
+| TC-I39 | `api.test.ts` | Abhaken zurücknehmen: abgehakte Frist erscheint unter `GET /api/fristen?erledigt=1` mit Modul und Tagen, nach `erledigt: false` wieder unter den anstehenden | US-12 AK8 |
 
 ## Architekturtests (`tests/architektur/abhaengigkeiten.test.ts`)
 

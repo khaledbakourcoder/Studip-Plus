@@ -5,6 +5,7 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 ## [Unreleased]
 
 ### Neu
+- **Fristen wiederherstellen** (US-12 AK8, #25): Nach dem Abhaken zeigt jede Fristenliste „Rückgängig“; die Seite „Fristen“ blendet erledigte, noch nicht abgelaufene Fristen ein und holt sie mit „Wiederherstellen“ zurück (`GET /api/fristen?erledigt=1`, Tests TC-U47, TC-I39, AT-27).
 - **Rückfrage vor „Alle als gelesen markieren“** (US-11 AK6, #27): nennt Zahl, Art und Bereich der betroffenen Einträge; „Abbrechen“ ändert nichts; ohne Ungelesenes ist der Knopf deaktiviert (Test TC-U48, AT-M13).
 
 ### Geändert

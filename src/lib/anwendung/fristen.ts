@@ -7,7 +7,7 @@
 
 import { randomUUID } from "node:crypto";
 import { EingabeUngueltig, NichtErlaubt, NichtGefunden } from "../domaene/fehler";
-import { FristHerkunft, fristPruefen, istAenderbar, istAnstehend, nachFaelligkeit, verbleibendeTage } from "../domaene/fristen";
+import { FristHerkunft, fristPruefen, istAenderbar, istAnstehend, istWiederherstellbar, nachFaelligkeit, verbleibendeTage } from "../domaene/fristen";
 import type { Frist, FristEingabe } from "../domaene/fristen";
 import type { IRepository } from "../domaene/schnittstellen";
 import type { Uhr } from "./sync";
@@ -26,12 +26,21 @@ export class FristenService {
   /** Anstehende Fristen, aufsteigend nach Fälligkeit; ohne `modulId` aller Module (US-12 AK2, AK3, AK5, AK6). */
   anstehende(modulId: string | null = null): FristMitModul[] {
     const jetzt = this.uhr();
+    return this.mitModul(this.repo.fristen(modulId).filter((f) => istAnstehend(f, jetzt)));
+  }
+
+  /** Sortiert nach Fälligkeit und ergänzt Modulname und verbleibende Tage. */
+  private mitModul(fristen: Frist[]): FristMitModul[] {
+    const jetzt = this.uhr();
     const namen = new Map(this.repo.module().map((m) => [m.id, m.name]));
-    return this.repo
-      .fristen(modulId)
-      .filter((f) => istAnstehend(f, jetzt))
+    return [...fristen]
       .sort(nachFaelligkeit)
       .map((f) => ({ ...f, modulName: namen.get(f.modulId) ?? "", verbleibendeTage: verbleibendeTage(f.faellig, jetzt) }));
+  }
+
+  /** Abgehakte, noch nicht abgelaufene Fristen, aufsteigend nach Fälligkeit; zum Wiederherstellen (US-12 AK8). */
+  erledigte(modulId: string | null = null): FristMitModul[] {
+    return this.mitModul(this.repo.fristen(modulId).filter((f) => istWiederherstellbar(f, this.uhr())));
   }
 
   /** Verbleibende Tage bis zur nächsten Frist je Modul, für die Navigation (US-12 AK1). */

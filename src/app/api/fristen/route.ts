@@ -4,9 +4,13 @@ import { behandeln, koerper } from "@/lib/steuerung/api";
 
 export const dynamic = "force-dynamic";
 
-/** GET /api/fristen?modul=: anstehende Fristen (US-12 AK2, AK3). */
+/** GET /api/fristen?modul=&erledigt=1: anstehende Fristen (US-12 AK2, AK3) bzw. wiederherstellbare erledigte (AK8). */
 export async function GET(anfrage: Request) {
-  return behandeln(anfrage, () => dienste().fristen.anstehende(new URL(anfrage.url).searchParams.get("modul") || null));
+  return behandeln(anfrage, () => {
+    const parameter = new URL(anfrage.url).searchParams;
+    const modulId = parameter.get("modul") || null;
+    return parameter.get("erledigt") === "1" ? dienste().fristen.erledigte(modulId) : dienste().fristen.anstehende(modulId);
+  });
 }
 
 /** POST /api/fristen {modulId, titel, datum, uhrzeit?}: eigene Frist eintragen (US-14 AK1–AK4). */
