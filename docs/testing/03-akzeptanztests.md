@@ -66,3 +66,4 @@ Vorbereitung: `npm run dev:demo -- --neu`, Browser auf `http://127.0.0.1:8766`, 
 | AT-M09 | US-17 AK1, AK2 | „Dateien“ → Datenbanken | Baum mit Anzahl je Ordner; Scan „nicht lesbar (kein Text)“ in Signalfarbe | bestanden |
 | AT-M10 | US-13 AK5 | Woche mit ausgefallenem CN-Labor (Demo: nächste Woche) | Termin durchgestrichen mit „fällt aus“ | offen (Demo-Termin liegt nicht auf „heute“; Logik durch AT-22/TC-I23 abgedeckt) |
 | AT-M11 | NFR-07 | Test mit 3 Personen ohne Vorkenntnisse | alle starten den ersten Sync ohne Hilfe in ≤ 3 Schritten | offen |
+| AT-M13 | US-11 AK6 | „Neuigkeiten“ nach dem zweiten Sync: „Alle als gelesen markieren“, abbrechen; Filter „Nachrichten“, bestätigen; Filter „Alle“, bestätigen | Rückfrage nennt Zahl und Art („7 ungelesene Einträge“, „4 ungelesene Nachrichten“); Abbrechen ändert nichts; danach Knopf deaktiviert | bestanden (03.12., Demo-Modus, Produktionsbuild) |

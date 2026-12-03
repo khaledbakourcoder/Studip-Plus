@@ -4,6 +4,9 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 
 ## [Unreleased]
 
+### Neu
+- **Rückfrage vor „Alle als gelesen markieren“** (US-11 AK6, #27): nennt Zahl, Art und Bereich der betroffenen Einträge; „Abbrechen“ ändert nichts; ohne Ungelesenes ist der Knopf deaktiviert (Test TC-U48, AT-M13).
+
 ### Geändert
 - **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
 
