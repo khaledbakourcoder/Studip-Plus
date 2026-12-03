@@ -208,6 +208,7 @@ Als Studierende:r möchte ich die anstehenden Abgabefristen meiner Module sehen,
 - **AK5:** Gegeben ich hake eine Frist als erledigt ab, dann erscheint sie nicht mehr in Navigation, Seitenleiste und Übersicht.
 - **AK6:** Gegeben eine Frist ist abgelaufen, dann erscheint sie dort ebenfalls nicht mehr.
 - **AK7:** Gegeben ein Modul hat keine anstehenden Fristen, dann zeigt der Bereich „Fristen“ „Keine anstehenden Fristen“.
+- **AK8:** Gegeben ich habe eine Frist abgehakt, dann kann ich das direkt danach mit „Rückgängig“ zurücknehmen. Auf der Seite „Fristen“ kann ich die erledigten Fristen einblenden, die noch nicht abgelaufen sind, und jede mit „Wiederherstellen“ zurückholen; sie erscheint dann wieder als anstehend. _(ergänzt am 03.12.2026, Issue #25)_
 
 **Offener Punkt (entschieden am 30.11.2026):** Die Stud.IP-JSON:API liefert keine eigenen Abgabefristen. Als Quelle „aus Stud.IP“ dienen Kurstermine, deren Titel oder Art eine Abgabe nennt, z. B. „Abgabe Übungsblatt 5“ ([ADR-11](../architecture/adr/ADR-11-fristenquelle.md)). Alle übrigen Abgaben tragen Studierende selbst ein (US-14). Ob Lehrende der HS Flensburg Abgaben so eintragen, ist mit echten Kursen noch zu prüfen.
 
