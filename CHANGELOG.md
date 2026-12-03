@@ -4,6 +4,9 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 
 ## [Unreleased]
 
+### Neu
+- **Fristen wiederherstellen** (US-12 AK8, #25): Nach dem Abhaken zeigt jede Fristenliste „Rückgängig“; die Seite „Fristen“ blendet erledigte, noch nicht abgelaufene Fristen ein und holt sie mit „Wiederherstellen“ zurück (`GET /api/fristen?erledigt=1`, Tests TC-U47, TC-I39, AT-27).
+
 ### Geändert
 - **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
 

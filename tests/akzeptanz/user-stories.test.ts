@@ -118,6 +118,17 @@ describe("Nach dem ersten Sync", () => {
     expect(u.d.fristen.anstehende("k-m2")).toEqual([]);
   });
 
+  it("AT-27 (US-12 AK8) abgehakte Frist lässt sich wiederherstellen; abgelaufene erscheint nicht unter „Erledigt“", () => {
+    u.d.fristen.abhaken("studip-k-db-abgabe5");
+    expect(u.d.fristen.erledigte().map((f) => f.titel)).toEqual(["Abgabe Übungsblatt 5"]);
+    u.d.fristen.abhaken("studip-k-db-abgabe5", false);
+    expect(u.d.fristen.anstehende("k-db").map((f) => f.id)).toEqual(["studip-k-db-abgabe5"]);
+    expect(u.d.fristen.naechsteJeModul().get("k-db")).toBe(3);
+    u.d.fristen.abhaken("studip-k-db-abgabe5");
+    u.uhr.vorstellen(4 * 24 * 60); // vier Tage später: abgelaufen
+    expect(u.d.fristen.erledigte()).toEqual([]);
+  });
+
   it("AT-16 (US-12) erledigte Stud.IP-Frist bleibt nach dem nächsten Sync erledigt", async () => {
     u.d.fristen.abhaken("studip-k-db-abgabe5");
     await u.d.sync.synchronisieren(u.d.anmeldung.client()!);

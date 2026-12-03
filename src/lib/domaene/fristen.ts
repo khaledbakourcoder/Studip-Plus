@@ -61,6 +61,14 @@ export function istAnstehend(frist: Frist, jetzt: Date): boolean {
   return frist.erledigtAm === null && frist.faellig.getTime() >= jetzt.getTime();
 }
 
+/**
+ * Wiederherstellbar: abgehakt, aber noch nicht abgelaufen (US-12 AK8).
+ * Eine abgelaufene Frist würde nach dem Zurückholen ohnehin nicht mehr erscheinen (AK6).
+ */
+export function istWiederherstellbar(frist: Frist, jetzt: Date): boolean {
+  return frist.erledigtAm !== null && frist.faellig.getTime() >= jetzt.getTime();
+}
+
 /** Aufsteigend nach Fälligkeit (US-12 AK2). */
 export function nachFaelligkeit(a: Frist, b: Frist): number {
   return a.faellig.getTime() - b.faellig.getTime() || a.titel.localeCompare(b.titel, "de");

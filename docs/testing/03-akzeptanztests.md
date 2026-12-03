@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
-> Stand 30.11.2026. Abgeleitet aus den Akzeptanzkriterien in [04-user-stories.md](../requirements/04-user-stories.md) und den Messungen in [05-nfr.md](../requirements/05-nfr.md). Automatisierte Tests: `tests/akzeptanz/user-stories.test.ts` (AT-01 bis AT-26) und `tests/akzeptanz/nfr.test.ts` (AT-N01 bis AT-N05). Manuelle Tests (AT-M…) laufen im Demo-Modus.
+> Stand 30.11.2026. Abgeleitet aus den Akzeptanzkriterien in [04-user-stories.md](../requirements/04-user-stories.md) und den Messungen in [05-nfr.md](../requirements/05-nfr.md). Automatisierte Tests: `tests/akzeptanz/user-stories.test.ts` (AT-01 bis AT-27) und `tests/akzeptanz/nfr.test.ts` (AT-N01 bis AT-N05). Manuelle Tests (AT-M…) laufen im Demo-Modus.
 
 Testdaten: Demo-Stud.IP (siehe [Testkonzept](01-testkonzept.md), Abschnitt 4), Anmeldung `demo` / `demo`, Uhrzeit in automatisierten Tests Mo 30.11.2026, 15:00.
 
@@ -36,6 +36,7 @@ Testdaten: Demo-Stud.IP (siehe [Testkonzept](01-testkonzept.md), Abschnitt 4), A
 | AT-24 | US-16 AK7 | Nachricht der Studiengangskoordination | Mein Tag | unter „Allgemein“, 1 ungelesen | bestanden |
 | AT-25 | US-17 AK1–AK3 | Modul Datenbanken | Baum, Filter „sql“ | Labor (2), Übungsblätter (2), Vorlesungsfolien (3); gefiltert nur Labor 3 | bestanden |
 | AT-26 | US-17 AK4, AK5 | Datei Blatt 5 | öffnen; „Ordner öffnen“ | Standardprogramm mit Datei bzw. `Kurse/Datenbanken` | bestanden |
+| AT-27 | US-12 AK8 | Frist Blatt 5 abgehakt | wiederherstellen; erneut abhaken und vier Tage vorstellen | erscheint wieder als anstehend mit T−3; abgelaufen nicht mehr unter „Erledigt“ | bestanden (03.12.) |
 
 ## Automatisiert (nichtfunktional)
 
@@ -66,3 +67,4 @@ Vorbereitung: `npm run dev:demo -- --neu`, Browser auf `http://127.0.0.1:8766`, 
 | AT-M09 | US-17 AK1, AK2 | „Dateien“ → Datenbanken | Baum mit Anzahl je Ordner; Scan „nicht lesbar (kein Text)“ in Signalfarbe | bestanden |
 | AT-M10 | US-13 AK5 | Woche mit ausgefallenem CN-Labor (Demo: nächste Woche) | Termin durchgestrichen mit „fällt aus“ | offen (Demo-Termin liegt nicht auf „heute“; Logik durch AT-22/TC-I23 abgedeckt) |
 | AT-M11 | NFR-07 | Test mit 3 Personen ohne Vorkenntnisse | alle starten den ersten Sync ohne Hilfe in ≤ 3 Schritten | offen |
+| AT-M12 | US-12 AK8 | Seite „Fristen“: Frist abhaken, „Rückgängig“; erneut abhaken, „Erledigte anzeigen“, „Wiederherstellen“ | Frist ist nach beiden Wegen wieder anstehend, Zähler in der Navigation stimmt | bestanden (03.12., Demo-Modus, Produktionsbuild) |

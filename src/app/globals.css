@@ -504,6 +504,23 @@ button.eintrag-titel:hover { color: var(--akzent); text-decoration: underline; }
 .frist { display: flex; gap: 12px; align-items: flex-start; }
 .frist input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--akzent); }
 .frist .tage { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
+/* Rückgängig nach dem Abhaken und erledigte Fristen (US-12 AK8) */
+.hinweis-leiste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--rund-klein);
+  background: var(--akzent-hell);
+  font-size: 14px;
+}
+.hinweis-leiste span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.erledigte { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rand-zart); }
+.erledigte .knopf.link { padding-left: 0; }
+.frist.erledigt { align-items: center; color: var(--nebentext); }
+.frist.erledigt > div > div:first-child { text-decoration: line-through; }
 .frist-formular { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--rand-zart); }
 .frist-formular .breit { grid-column: 1 / -1; }
 /* Beim Ändern ersetzt das Formular die Zeile: ohne eigene Trennlinie */
