@@ -4,7 +4,7 @@ import { use, useState } from "react";
 import { allesAktualisieren, senden } from "../../_komponenten/api";
 import type { Frist, Neuigkeit, Termin } from "../../_komponenten/api";
 import { DateiBaum } from "../../_komponenten/datei-baum";
-import { kuerzel, modulFarbe, tagKurz, uhrzeit } from "../../_komponenten/format";
+import { gelesenRueckfrage, kuerzel, modulFarbe, tagKurz, uhrzeit } from "../../_komponenten/format";
 import { FristenListe } from "../../_komponenten/fristen";
 import { NeuigkeitenListe } from "../../_komponenten/neuigkeiten-liste";
 import { useApi } from "../../_komponenten/rahmen";
@@ -84,7 +84,7 @@ export default function ModulSeite({ params }: { params: Promise<{ id: string }>
                 {ungelesen > 0 && (
                   <button
                     className="knopf klein"
-                    onClick={() => senden("/api/gelesen/alle", { modul: id }).then(allesAktualisieren)}
+                    onClick={() => window.confirm(gelesenRueckfrage(ungelesen, daten.name)) && senden("/api/gelesen/alle", { modul: id }).then(allesAktualisieren)}
                     style={{ marginBottom: 8 }}
                   >
                     Alle als gelesen markieren

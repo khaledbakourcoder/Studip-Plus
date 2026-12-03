@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { allesAktualisieren, senden } from "../_komponenten/api";
 import type { Neuigkeit, QuellenTyp } from "../_komponenten/api";
-import { kuerzel, modulFarbe, tagKurz, zeitgruppe } from "../_komponenten/format";
+import { gelesenRueckfrage, kuerzel, modulFarbe, tagKurz, zeitgruppe } from "../_komponenten/format";
 import { NeuigkeitenListe } from "../_komponenten/neuigkeiten-liste";
 import { useApi, useModule } from "../_komponenten/rahmen";
 
@@ -94,6 +94,7 @@ function Neuigkeiten() {
     ...(nurUngelesen ? { ungelesen: "1" } : {}),
   });
   const { daten } = useApi<Neuigkeit[]>(`/api/neuigkeiten?${parameter}`);
+  const ungelesen = daten?.filter((e) => !e.gelesen).length ?? 0;
 
   return (
     <>
@@ -104,9 +105,12 @@ function Neuigkeiten() {
         </div>
         <button
           className="knopf"
-          onClick={() =>
-            senden("/api/gelesen/alle", { typ: typ || undefined, modul: allgemein ? undefined : modul || undefined, allgemein }).then(allesAktualisieren)
-          }
+          disabled={ungelesen === 0}
+          onClick={() => {
+            const bereich = allgemein ? "Allgemein" : (moduleListe.find((m) => m.id === modul)?.name ?? null);
+            if (!window.confirm(gelesenRueckfrage(ungelesen, bereich, typ))) return;
+            senden("/api/gelesen/alle", { typ: typ || undefined, modul: allgemein ? undefined : modul || undefined, allgemein }).then(allesAktualisieren);
+          }}
         >
           Alle als gelesen markieren
         </button>
