@@ -33,6 +33,7 @@
 | TC-U45 | `zeitleiste.test.ts` | Überschneidende Termine stehen in der Zeitleiste nebeneinander; Berührung an der Grenze ist keine Überschneidung; frei gewordene Spalten werden wiederverwendet | Äquivalenzklassen, Grenzwert | US-13 AK1, BUG-09 |
 | TC-U46 | `domaene.test.ts` | Modul einer Mail in der Gesamtliste: Modulname im Betreff gewinnt (unabhängig von Groß-/Kleinschreibung, bei mehreren der längste), sonst erster Kandidat, ohne Kandidaten kein Modul | Äquivalenzklassen | US-16 AK3, AK7, BUG-14 |
 | TC-U47 | `fristen.test.ts` | Frist wiederherstellbar: abgehakt und noch nicht abgelaufen; genau jetzt fällig noch ja, eine Minute danach nein; nicht abgehakt nein | Äquivalenzklassen, Grenzwert | US-12 AK8 |
+| TC-U48 | `oberflaeche-texte.test.ts` | Text der Rückfrage vor „Alle als gelesen markieren“: Einzahl/Mehrzahl, Bereich (alle Module, Modul, „Allgemein“), Art-Filter, Rückfall auf „Einträge“, Hinweis auf Stud.IP | Äquivalenzklassen, Grenzwert | US-11 AK6 |
 
 ## Integrationstests (`tests/integration/`)
 

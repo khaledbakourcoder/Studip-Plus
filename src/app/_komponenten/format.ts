@@ -65,3 +65,22 @@ export function modulFarbe(name: string): CSSProperties {
   for (const z of name) h = (h * 31 + z.charCodeAt(0)) >>> 0;
   return { "--m": MODULFARBEN[h % MODULFARBEN.length] } as CSSProperties;
 }
+
+const ART_TEXT: Record<string, [einzahl: string, mehrzahl: string, adjektivEinzahl: string]> = {
+  "": ["Eintrag", "Einträge", "ungelesenen"],
+  NACHRICHT: ["Nachricht", "Nachrichten", "ungelesene"],
+  ANKUENDIGUNG: ["Ankündigung", "Ankündigungen", "ungelesene"],
+  DATEI: ["Datei", "Dateien", "ungelesene"],
+};
+
+/**
+ * Rückfrage vor „Alle als gelesen markieren“ mit Zahl und Bereich (US-11 AK6),
+ * z. B. „7 ungelesene Einträge in „Datenbanksysteme“ als gelesen markieren?“
+ * `bereich` ist ein Modulname, „Allgemein“ oder null für alle Module; `art` ein Filter der Neuigkeiten.
+ */
+export function gelesenRueckfrage(anzahl: number, bereich: string | null, art = ""): string {
+  const [einzahl, mehrzahl, adjektiv] = ART_TEXT[art] ?? ART_TEXT[""];
+  const was = anzahl === 1 ? `1 ${adjektiv} ${einzahl}` : `${anzahl} ungelesene ${mehrzahl}`;
+  const wo = bereich === null ? "in allen Modulen" : `in „${bereich}“`;
+  return `${was} ${wo} als gelesen markieren? Das gilt nur in dieser App, in Stud.IP ändert sich nichts.`;
+}
