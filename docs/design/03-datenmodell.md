@@ -5,6 +5,8 @@
 > Geändert am 10.11.2026: `EIGENE_DATEI`, der Arbeitsbereich, die Agenten und das Sprachmodell sind entfallen. Passwörter stehen weiter nur im Schlüsselbund.
 >
 > Geändert am 30.11.2026: Umgesetzt mit Next.js/TypeScript (ADR-09). Die Datei heißt `studip-plus.db`. `FRIST` ist jetzt Teil des MVP (US-12, US-14, [ADR-11](../architecture/adr/ADR-11-fristenquelle.md)) mit `mit_uhrzeit` und `erledigt_am`; `TERMIN` hat zusätzlich `gruppe` (US-13 AK2).
+>
+> Geändert am 03.12.2026: Abgleich mit `schema.ts`. Ergänzt: Tabelle `SEMESTER`, `KURS.semester_id` als Fremdschlüssel und `KURS.nummer`.
 
 Alle Daten liegen in einer SQLite-Datei `studip-plus.db` (ADR-03). Die Dateien selbst liegen im Materialordner, die Datenbank speichert nur ihren Pfad. Das Passwort steht **nicht** in der Datenbank, sondern im Schlüsselbund (NFR-01, ADR-04).
 
@@ -15,6 +17,7 @@ Dieses Dokument ist das konzeptionelle Modell, einschließlich der Teile nach de
 ```mermaid
 erDiagram
     MODUL ||--|{ KURS : umfasst
+    SEMESTER ||--o{ KURS : "läuft in"
     KURS ||--o{ ORDNER : hat
     ORDNER ||--o{ ORDNER : enthaelt
     ORDNER ||--o{ DATEI : enthaelt
@@ -32,11 +35,19 @@ erDiagram
         text id PK
         text name
     }
+    SEMESTER {
+        text id PK "Stud.IP-ID"
+        text titel
+        text beginn
+        text ende "nach beginn"
+        int ist_aktuell
+    }
     KURS {
         text id PK "Stud.IP-ID"
         text modul_id FK
+        text semester_id FK
+        text nummer "Veranstaltungsnummer, kann fehlen"
         text titel
-        text semester_id
         int dateibereich_aktiv
     }
     ORDNER {

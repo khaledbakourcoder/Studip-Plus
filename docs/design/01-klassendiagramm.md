@@ -3,8 +3,12 @@
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
 >
 > Neu gefasst am 30.11.2026 für die Umsetzung in Next.js/TypeScript (ADR-09). Der frühere Stand (Python, 10.11.2026) steht in der Git-Historie. Neu sind `Frist`, `FristenService` und die Schnittstellen in der Domäne. Maßgeblich ist der Code unter `src/lib/`.
+>
+> Geändert am 03.12.2026: Abgleich mit dem Code. Alle Klassen zeigen jetzt ihre Attribute und Operationen; ein Attribut pro Zeile. Ergänzt: `IStudIP.person`, `IFileStore.verschieben`, fehlende Felder von `Datei`, `Ordner`, `Nachricht`, `Kurs`, fehlende Operationen der Dienste, die Typen `QuellenTyp`, `Lehrende`, `Seite`, `Neuigkeit`, `SyncErgebnis`, `FristEingabe` und die Abschnitte von Ankündigungen und Nachrichten.
 
-Das Diagramm zeigt die zentralen Klassen und Schnittstellen nach Schichten (Notation UML, Kursbuch Kapitel 4). Fachobjekte sind in TypeScript `interface`s ohne Verhalten; ihre Regeln stehen als reine Funktionen im selben Modul der Domäne (z. B. `dateiHatSichGeaendert`, `istDringend`). Im Diagramm sind diese Funktionen als Operationen des Fachobjekts gezeigt, zu dem sie gehören.
+Das Diagramm zeigt die zentralen Klassen und Schnittstellen nach Schichten (Notation UML, Kursbuch Kapitel 4). Fachobjekte sind in TypeScript `interface`s ohne Verhalten; ihre Regeln stehen als reine Funktionen im selben Modul der Domäne (z. B. `dateiHatSichGeaendert`, `istDringend`). Im Diagramm sind diese Funktionen als Operationen des Fachobjekts gezeigt, zu dem sie gehören. Das Fachobjekt selbst ist dabei der erste Parameter und fällt im Diagramm weg. Funktionen, die kein einzelnes Objekt bearbeiten, sind statisch (unterstrichen, in Mermaid mit `$`).
+
+Nicht gezeigt sind Konstanten (z. B. `MAX_DATEIGROESSE`, `SIGNAL_TAGE`), reine Hilfsfunktionen für Text und Anzeige (`tokensSchaetzen`, `endung`, `herkunftText`, `tageKurz`) und die Rückgabetypen der Dienste (`AnmeldeStatus`, `SyncFortschritt`, `OrdnerKnoten`, `FristMitModul`, `ModulZeile`, `MeinTag`, `NeuigkeitenFilter`). Diese sind Datenstrukturen ohne Verhalten und stehen in der Datei des jeweiligen Dienstes.
 
 ## Paketstruktur (Entwicklungssicht)
 
@@ -32,6 +36,15 @@ classDiagram
         +id: string
         +name: string
     }
+    class Semester {
+        +id: string
+        +titel: string
+        +beginn: Date
+        +ende: Date
+        +istAktuell: boolean
+        +semesterEnthaelt(zeitpunkt) boolean
+        +aktuellesSemester(liste, jetzt)$ Semester?
+    }
     class Kurs {
         +id: string
         +titel: string
@@ -39,29 +52,53 @@ classDiagram
         +dateibereichAktiv: boolean
         +startSemesterId: string?
         +endSemesterId: string?
+        +semesterId: string?
+        +modulId: string?
         +kursLiegtIn(aktuell, alle) boolean
     }
-    class Semester {
-        +id, titel: string
-        +beginn, ende: Date
-        +istAktuell: boolean
-        +aktuellesSemester(liste, jetzt) Semester?
+    class Person {
+        +id: string
+        +name: string?
+    }
+    class Lehrende {
+        +personId: string
+        +rolle: Lehrrolle
+    }
+    class Lehrrolle {
+        <<enumeration>>
+        dozent
+        tutor
     }
     class Ordner {
-        +id, kursId, name, typ: string
+        +id: string
+        +kursId: string
+        +name: string
+        +typ: string
         +elternId: string?
+        +lesbar: boolean
+        +dateiAnzahl: number?
         +istAbgabeordner() boolean
     }
     class Datei {
-        +id, ordnerId, dateiId, name: string
+        +id: string
+        +ordnerId: string
+        +dateiId: string
+        +name: string
         +chdate: Date
         +groesse: number
+        +mimeTyp: string?
+        +nutzungsbedingung: string?
+        +herunterladbar: boolean
         +status: DateiStatus
         +grund: string?
-        +lokalerPfad, markdownPfad, inhaltHash: string?
+        +lokalerPfad: string?
+        +markdownPfad: string?
+        +inhaltHash: string?
         +gelesenAm: Date?
         +dateiHatSichGeaendert(alt) boolean
+        +dateiIstUnterstuetzt() boolean
         +ausschlussgrund() string?
+        +istNeuOderGeaendert() boolean
     }
     class DateiStatus {
         <<enumeration>>
@@ -73,31 +110,42 @@ classDiagram
         UEBERSPRUNGEN
     }
     class Termin {
-        +id, kursId: string
+        +id: string
+        +kursId: string
         +beginn: Date
         +ende: Date?
-        +titel, art, raum, gruppe: string?
+        +titel: string?
+        +art: string?
+        +raum: string?
+        +gruppe: string?
         +faelltAus: boolean
         +terminLaeuft(jetzt) boolean
+        +istAbgabetermin() boolean
+        +fristAusTermin(modulId) Frist
     }
     class Ankuendigung {
-        +id, kursId, titel, inhalt: string
+        +id: string
+        +kursId: string
+        +titel: string
+        +inhalt: string
         +veroeffentlicht: Date
         +gelesenAm: Date?
     }
     class Nachricht {
-        +id, betreff, inhalt: string
+        +id: string
+        +betreff: string
+        +inhalt: string
         +gesendet: Date
         +absenderId: string?
+        +absenderName: string?
         +inStudipGelesen: boolean
         +gelesenAm: Date?
-    }
-    class Person {
-        +id: string
-        +name: string?
+        +modulFuerNachricht(betreff, kandidaten)$ Modul?
     }
     class Frist {
-        +id, modulId, titel: string
+        +id: string
+        +modulId: string
+        +titel: string
         +faellig: Date
         +mitUhrzeit: boolean
         +herkunft: FristHerkunft
@@ -107,40 +155,92 @@ classDiagram
         +istAnstehend(jetzt) boolean
         +istWiederherstellbar(jetzt) boolean
         +istAenderbar() boolean
+        +nachFaelligkeit(a, b)$ number
     }
     class FristHerkunft {
         <<enumeration>>
         STUDIP
         EIGEN
     }
-    class Treffer {
-        +quelleTyp: QuellenTyp
-        +quelleId, titel, inhalt: string
-        +seite: number?
-        +datum: Date?
-        +modulId, modulName: string?
-        +quelleBeschreiben() string
-        +ausschnitt(300) string
+    class FristEingabe {
+        +modulId: string
+        +titel: string
+        +datum: string
+        +uhrzeit: string?
+        +fristPruefen(jetzt) PruefErgebnis
     }
     class Abschnitt {
         +inhalt: string
         +seite: number?
     }
+    class Seite {
+        +nummer: number?
+        +text: string
+    }
+    class QuellenTyp {
+        <<enumeration>>
+        DATEI
+        ANKUENDIGUNG
+        NACHRICHT
+    }
+    class Treffer {
+        +quelleTyp: QuellenTyp
+        +quelleId: string
+        +titel: string
+        +inhalt: string
+        +seite: number?
+        +datum: Date?
+        +modulId: string?
+        +modulName: string?
+        +quelleBeschreiben() string
+        +ausschnitt(laenge = 300) string
+    }
+    class Neuigkeit {
+        +typ: QuellenTyp
+        +id: string
+        +titel: string
+        +unterzeile: string
+        +datum: Date
+        +gelesen: boolean
+        +modulId: string?
+        +modulName: string?
+        +text: string
+    }
+    class SyncErgebnis {
+        +neu: number
+        +geaendert: number
+        +entfernt: number
+        +uebersprungen: number
+        +nichtLesbar: number
+        +kurse: number
+        +nachrichten: number
+        +hinweise: string[]
+        +leeresSyncErgebnis()$ SyncErgebnis
+    }
 
     Modul "1" o-- "1..*" Kurs
+    Kurs "0..*" --> "1..*" Semester : liegt in
     Kurs "1" *-- "0..*" Ordner
     Ordner "1" *-- "0..*" Ordner : Unterordner
     Ordner "1" *-- "0..*" Datei
     Datei --> DateiStatus
     Kurs "1" *-- "0..*" Termin
     Kurs "1" *-- "0..*" Ankuendigung
-    Kurs "0..*" -- "0..*" Person : lehrt
+    Kurs "1" *-- "0..*" Lehrende
+    Lehrende "0..*" --> "1" Person
+    Lehrende --> Lehrrolle
     Person "1" -- "0..*" Nachricht : sendet
     Modul "1" *-- "0..*" Frist
     Frist --> FristHerkunft
-    Termin ..> Frist : istAbgabetermin / fristAusTermin
+    FristEingabe ..> Frist : wird zu
+    Termin ..> Frist : fristAusTermin
     Datei "1" *-- "0..*" Abschnitt
+    Ankuendigung "1" *-- "0..*" Abschnitt
+    Nachricht "1" *-- "0..*" Abschnitt
+    Seite ..> Abschnitt : wird geteilt in
     Treffer ..> Abschnitt : verweist auf Quelle
+    Treffer --> QuellenTyp
+    Neuigkeit --> QuellenTyp
 ```
 
 ## Anwendung und Schnittstellen
@@ -155,28 +255,61 @@ classDiagram
         +kurse(nutzerId) Promise~Kurs[]~
         +ordner(kursId) Promise~Ordner[]~
         +dateien(ordnerId) Promise~Datei[]~
-        +herunterladen(id) Promise~Uint8Array~
+        +herunterladen(dateiRefId) Promise~Uint8Array~
         +termine(kursId) Promise~Termin[]~
         +ankuendigungen(kursId) Promise~Ankuendigung[]~
         +nachrichten(nutzerId, seit) Promise~Nachricht[]~
         +lehrende(kursId) Promise~Lehrende[]~
+        +person(personId) Promise~Person?~
     }
     class IRepository {
         <<interface>>
         +transaktion(arbeit) T
+        +einstellungLesen(schluessel) string?
+        +einstellungSchreiben(schluessel, wert)
+        +einstellungLoeschen(schluessel)
+        +istErsterSync() boolean
+        +syncBeginnen(jetzt) number
+        +syncBeenden(laufId, ergebnis, status, jetzt)
+        +letzterSync() Date?
+        +semesterSpeichern(semester)
+        +kursSpeichern(kurs)
+        +personSpeichern(person)
+        +personenOhneNamen(ids) string[]
+        +lehrendeSetzen(kursId, lehrende)
+        +ordnerSpeichern(ordner)
+        +dateienDesKurses(kursId) Map~string, Datei~
         +dateiSpeichern(datei, gelesenZuruecksetzen)
+        +dateiStatusSetzen(dateiId, status, grund)
+        +markdownPfadSetzen(dateiId, pfad)
+        +datei(dateiId) Datei?
+        +gleicherInhaltIndiziert(inhaltHash, modulId, ausserDateiId) boolean
+        +termineErsetzen(kursId, termine)
+        +termineZwischen(von, bis) TerminMitModul[]
+        +termineDesKurses(kursId) Termin[]
+        +kommendeTermine(modulId, ab, anzahl) Termin[]
+        +ankuendigungSpeichern(ankuendigung, alsGelesen) boolean
+        +nachrichtSpeichern(nachricht) boolean
+        +moduleFuerPerson(personId) string[]
+        +alsGelesen(typ, objektId, jetzt) boolean
+        +module() Modul[]
+        +modul(modulId) Modul?
+        +modulDetails(modulId) ModulDetails
         +neuigkeiten(modulId) Neuigkeit[]
-        +fristen(modulId) Frist[]
-        +fristSpeichern(frist)
+        +dateienDesModuls(modulId) DateiMitOrt[]
+        +ordnerDesModuls(modulId) OrdnerEintrag[]
+        +alleDateien() DateiMitOrt[]
         +fristenStudipErsetzen(modulId, fristen)
-        +kommendeTermine(modulId, ab, n) Termin[]
-        …
+        +fristSpeichern(frist)
+        +frist(fristId) Frist?
+        +fristLoeschen(fristId)
+        +fristen(modulId) Frist[]
     }
     class ISearchIndex {
         <<interface>>
         +dateiIndizieren(dateiId, modulId, abschnitte)
-        +textIndizieren(typ, id, modulIds, abschnitte)
-        +entfernen(typ, id)
+        +textIndizieren(typ, objektId, modulIds, abschnitte)
+        +entfernen(typ, objektId)
         +suchen(anfrage, modulId, anzahl) Treffer[]
     }
     class IConverter {
@@ -187,6 +320,7 @@ classDiagram
         <<interface>>
         +dateiSpeichern(kurs, ordner, name, inhalt) string
         +markdownSpeichern(original, text) string
+        +verschieben(alt, kurs, ordner, name) string
         +kursordner(kurs) string
         +existiert(pfad) boolean
         +oeffnen(pfad)
@@ -199,6 +333,7 @@ classDiagram
     }
 
     class AnmeldeService {
+        -fabrik: StudIPFabrik
         +anmelden(benutzer, passwort) Promise~Person~
         +client() IStudIP?
         +status() AnmeldeStatus
@@ -206,39 +341,61 @@ classDiagram
     }
     class SyncService {
         -stand: SyncFortschritt
+        -uhr: Uhr
         +synchronisieren(studip) Promise~SyncErgebnis~
         +fortschritt() SyncFortschritt
+        -melden(felder)
+        -ablauf(studip) Promise~SyncErgebnis~
+        -neuAufbereitenFallsNoetig() Promise
+        -bereich(ergebnis, beschreibung, arbeit) Promise
+        -kursAbgleichen(studip, kurs, erster, ergebnis) Promise
+        -dateienAbgleichen(studip, kurs, erster, ergebnis) Promise
+        -dateiAbgleichen(studip, kurs, pfad, datei, alt, erster, ergebnis) Promise
+        -nachrichtenAbgleichen(studip, nutzer, semester, ergebnis) Promise
     }
     class AufbereitungService {
         +aufbereiten(datei, modulId) Promise~DateiStatus~
-        +textAufbereiten(typ, id, modulIds, titel, text)
+        +textAufbereiten(typ, objektId, modulIds, titel, text)
         +entfernen(dateiId)
     }
     class InhaltsSucheService {
-        +suchen(anfrage, modulId, anzahl=20) Treffer[]
+        +suchen(anfrage, modulId, anzahl = 20) Treffer[]
     }
     class NachrichtenService {
+        -uhr: Uhr
         +neuigkeiten(filter) Neuigkeit[]
-        +alsGelesenMarkieren(typ, id) boolean
+        +nachrichtenDesModuls(modulId) Neuigkeit[]
+        +allgemeineNachrichten() Neuigkeit[]
+        +alsGelesenMarkieren(typ, objektId) boolean
         +alleAlsGelesenMarkieren(filter) number
-        +ungelesenJeModul() Map
+        +ungelesenJeModul() Map~string?, number~
+        +ungeleseneMailsJeModul() Map~string, number~
     }
     class DateienService {
+        +dateien(modulId, suche, nurNeue) DateiMitOrt[]
         +baum(modulId, suche) OrdnerKnoten[]
-        +suchen(suche) DateiMitOrt[]
+        +suchen(suche, grenze = 8) DateiMitOrt[]
+        +lokalerPfad(dateiId) string
         +oeffnen(dateiId)
         +ordnerOeffnen(modulId)
     }
     class FristenService {
+        -uhr: Uhr
         +anstehende(modulId) FristMitModul[]
         +erledigte(modulId) FristMitModul[]
-        +naechsteJeModul() Map
+        +naechsteJeModul() Map~string, number~
         +eintragen(eingabe) Frist
-        +aendern(id, eingabe) Frist
-        +loeschen(id)
-        +abhaken(id, erledigt) Frist
+        +aendern(fristId, eingabe) Frist
+        +loeschen(fristId)
+        +abhaken(fristId, erledigt) Frist
+        -mitModul(fristen) FristMitModul[]
+        -aenderbare(fristId) Frist
+        -pruefen(eingabe) Faelligkeit
     }
     class UebersichtService {
+        -uhr: Uhr
+        +letzterSync() Date?
+        +heute() Zeitraum
         +meinTag() MeinTag
         +module() ModulZeile[]
     }
@@ -264,54 +421,143 @@ classDiagram
     UebersichtService --> FristenService
 ```
 
+Die Abhängigkeiten eines Dienstes sind als Assoziation gezeigt und nicht noch einmal als Attribut. Im Code sind sie private Felder, die der Konstruktor setzt (Constructor Injection, `container.ts`). `Uhr` ist der Typ `() => Date`; Tests setzen damit eine feste Zeit. `Zeitraum` und `Faelligkeit` stehen für die anonymen Objekttypen `{ beginn, ende }` und `{ faellig, mitUhrzeit }`.
+
 ## Infrastruktur (Adapter)
+
+Die Schnittstellen sind hier in Lollipop-Notation gezeigt (bereitgestellte Schnittstelle); ihre Operationen stehen im Diagramm „Anwendung und Schnittstellen“. `SqliteRepository` setzt alle 40 Operationen von `IRepository` um; sie sind dort aufgeführt und hier nicht wiederholt.
 
 ```mermaid
 classDiagram
     direction LR
     class StudIPClient {
+        -basisUrl: string
+        -abrufen: fetch
+        -kopf: Record~string, string~
         -begrenzer: Begrenzer
-        -get(pfad) Promise~Response~
-        -alle(pfad) Promise~Ressource[]~
+        +anfragen: number
+        +nutzer() Promise~Person~
+        +semester() Promise~Semester[]~
+        +kurse(nutzerId) Promise~Kurs[]~
+        +ordner(kursId) Promise~Ordner[]~
+        +dateien(ordnerId) Promise~Datei[]~
+        +herunterladen(dateiRefId) Promise~Uint8Array~
+        +termine(kursId) Promise~Termin[]~
+        +ankuendigungen(kursId) Promise~Ankuendigung[]~
+        +nachrichten(nutzerId, seit) Promise~Nachricht[]~
+        +lehrende(kursId) Promise~Lehrende[]~
+        +person(personId) Promise~Person?~
+        -get(pfad, parameter) Promise~Response~
+        -json(pfad, parameter) Promise~Antwort~
+        -alle(pfad, parameter, maxSeiten = 50) Promise~Ressource[]~
     }
     class Begrenzer {
-        -maximum = 4
-        +ausfuehren(aufgabe) Promise
+        -maximum: number
+        -laufend: number
+        -wartend: Funktion[]
+        +ausfuehren(aufgabe) Promise~T~
     }
-    class SqliteRepository
-    class Datenbank {
-        +verbindung: better-sqlite3
+    class DemoStudIP {
+        -welt: DemoWelt
+        +heruntergeladen: string[]
+        +nutzer() Promise~Person~
+        +semester() Promise~Semester[]~
+        +kurse() Promise~Kurs[]~
+        +ordner(kursId) Promise~Ordner[]~
+        +dateien(ordnerId) Promise~Datei[]~
+        +herunterladen(dateiRefId) Promise~Uint8Array~
+        +termine(kursId) Promise~Termin[]~
+        +ankuendigungen(kursId) Promise~Ankuendigung[]~
+        +nachrichten(nutzerId, seit) Promise~Nachricht[]~
+        +lehrende(kursId) Promise~Lehrende[]~
+        +person(personId) Promise~Person?~
+        -kurs(kursId) DemoKurs
+        -dateiInhalt(datei) Promise~Uint8Array~
+    }
+    class DemoWelt {
+        +runde: number
+        +entfernt: Set~string~
+        +umbenannt: Map~string, string~
+        +uhr: Uhr
+        +mitAenderungen: boolean
+        -inhalte: Map
+        -basis: Date
+        +zweiteRunde: boolean
+        +inhalt(name) Promise~Uint8Array~
+        +chdate(datei) Date
+        +kurse() DemoKurs[]
+    }
+    class SqliteRepository {
+        -db: Datenbank
         +transaktion(arbeit) T
     }
-    class Fts5Suchindex
-    class DateiConverter
+    class Datenbank {
+        +verbindung: better-sqlite3
+        -tiefe: number
+        +transaktion(arbeit) T
+        +alle(sql, parameter) T[]
+        +eine(sql, parameter) T?
+        +ausfuehren(sql, parameter) Aenderung
+        +schliessen()
+    }
+    class Fts5Suchindex {
+        -db: Datenbank
+        +dateiIndizieren(dateiId, modulId, abschnitte)
+        +textIndizieren(typ, objektId, modulIds, abschnitte)
+        +entfernen(typ, objektId)
+        +suchen(eingabe, modulId, anzahl) Treffer[]
+    }
+    class DateiConverter {
+        +zuSeiten(pfad) Promise~Seite[]~
+    }
     class LokaleDateiablage {
         +wurzel: string
+        -oeffner: Oeffner
+        +dateiSpeichern(kurs, ordner, name, inhalt) string
+        +markdownSpeichern(original, text) string
+        +verschieben(alt, kurs, ordner, name) string
+        +kursordner(kurs) string
+        +existiert(pfad) boolean
+        +oeffnen(pfad)
         -innerhalb(pfad) string
     }
-    class KeyringStore
-    class SpeicherCredentials
-    class DemoStudIP
+    class KeyringStore {
+        -dienst: string
+        -modul: KeyringModul?
+        +lesen(konto) string?
+        +speichern(konto, geheimnis)
+        +loeschen(konto)
+        -eintrag(konto) KeyringEntry
+    }
+    class SpeicherCredentials {
+        -daten: Map~string, string~
+        +lesen(konto) string?
+        +speichern(konto, geheimnis)
+        +loeschen(konto)
+    }
 
-    IStudIP <|.. StudIPClient
-    IStudIP <|.. DemoStudIP
+    StudIPClient --() IStudIP
+    DemoStudIP --() IStudIP
     StudIPClient *-- Begrenzer
-    IRepository <|.. SqliteRepository
+    DemoStudIP --> DemoWelt
+    SqliteRepository --() IRepository
     SqliteRepository --> Datenbank
-    ISearchIndex <|.. Fts5Suchindex
+    Fts5Suchindex --() ISearchIndex
     Fts5Suchindex --> Datenbank
-    IConverter <|.. DateiConverter
-    IFileStore <|.. LokaleDateiablage
-    ICredentials <|.. KeyringStore
-    ICredentials <|.. SpeicherCredentials
+    DateiConverter --() IConverter
+    LokaleDateiablage --() IFileStore
+    KeyringStore --() ICredentials
+    SpeicherCredentials --() ICredentials
 ```
+
+`Begrenzer.maximum` setzt der Konstruktor von `StudIPClient`, Standardwert `MAX_PARALLEL = 4` (NFR-08). `SpeicherCredentials` hält Geheimnisse nur im Arbeitsspeicher und dient Tests und der Demo.
 
 ## Zuordnung zu Dateien und Anforderungen
 
 | Klasse / Modul | Datei | Anforderungen |
 |---|---|---|
 | Fachobjekte, Fachregeln | `src/lib/domaene/modelle.ts` | US-04 AK2/AK4, US-05 AK3, US-09 AK3, NFR-04 |
-| Frist, Fristen-Regeln | `src/lib/domaene/fristen.ts` | US-12, US-14 |
+| Frist, FristEingabe, Fristen-Regeln | `src/lib/domaene/fristen.ts` | US-12, US-14 |
 | Fehlerklassen | `src/lib/domaene/fehler.ts` | US-01 AK2/AK3, US-14 AK3/AK6 |
 | Schnittstellen I* | `src/lib/domaene/schnittstellen.ts` | NFR-02 (Dependency Inversion) |
 | AnmeldeService | `src/lib/anwendung/anmeldung.ts` | US-01, US-02, US-03 |
@@ -327,4 +573,5 @@ classDiagram
 | Fts5Suchindex | `src/lib/infrastruktur/suchindex.ts` | ADR-06, US-09 |
 | DateiConverter | `src/lib/infrastruktur/converter.ts` | ADR-10, US-07 AK2 |
 | LokaleDateiablage | `src/lib/infrastruktur/dateiablage.ts` | US-04 AK1/AK5, US-17 AK4/AK5 |
-| KeyringStore | `src/lib/infrastruktur/credentials.ts` | ADR-04, NFR-01 |
+| KeyringStore, SpeicherCredentials | `src/lib/infrastruktur/credentials.ts` | ADR-04, NFR-01 |
+| DemoStudIP, DemoWelt | `src/lib/demo/studip.ts` | Demo und Tests |
