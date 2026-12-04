@@ -1,6 +1,6 @@
 # Verteilung (physische Sicht)
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Geändert am 10.11.2026: Ollama, Sprachmodell, Cloud-Sprachmodell und Arbeitsbereich sind entfallen. Ports stehen wie im Code: 8765 (App) und 8766 (Demo).
 >

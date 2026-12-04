@@ -1,6 +1,6 @@
 # Use Cases
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Angelegt am 30.11.2026. Die Use Cases fassen die User Stories aus [04-user-stories.md](04-user-stories.md) zu Anwendungsfällen zusammen (Kursbuch Kapitel 2.6, Use-Case-Diagramm und Vorlage). Die Sequenzdiagramme in [02-sequenzdiagramme.md](../design/02-sequenzdiagramme.md) verfeinern UC-02, UC-03 und UC-04.
 

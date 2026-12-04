@@ -1,6 +1,6 @@
 # Änderungsanforderungen und Impact-Analyse
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Angelegt am 30.11.2026. Die Projektaufgabe verlangt, eine Änderung an den Anforderungen (Ausgabe am 13.11.2026) mit Impact-Analyse durch alle Artefakte zu ziehen.
 >

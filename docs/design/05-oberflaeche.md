@@ -1,6 +1,6 @@
 # Oberfläche
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Geändert am 10.11.2026: Der Tutor-Chat ist durch eine Suche im Modul ersetzt. Alle Hinweise auf Sprachmodell, Ollama, Tagesbriefing, Arbeitsbereich und Agenten sind entfernt.
 >

@@ -1,6 +1,6 @@
 # Persona-Walkthrough „Arbeitsplatz hell“
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 > **Überholt seit 10.11.2026:** Dieser Walkthrough beschreibt den Entwurf mit KI-Funktionen vom 29.10.2026 (Tutor-Chat, Tagesbriefing, Arbeitsbereich, Agenten, Sprachmodell-Anzeige). Diese Funktionen sind entfallen. Hinfällig sind die Aufgaben A2 und A4, die Probleme 5, 6, 9 und 11 sowie alle Aussagen zu Briefing, Coach, Agenten und Modellanzeige. Gültig bleiben die Erkenntnisse zu Navigation, Dateisuche, Farbe, Seitenleisten, Begriffen und Fristen (A1, A3, A5, A6, Probleme 1 bis 4, 7, 8 und 10). Die Ergebnisse wurden nicht neu simuliert. Der Test mit echten Studierenden nach NFR-07 steht aus.
 

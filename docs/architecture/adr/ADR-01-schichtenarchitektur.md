@@ -1,6 +1,6 @@
 # ADR-01 Schichtenarchitektur als lokaler modularer Monolith
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 29.10.2026, überarbeitet 10.11.2026 · **Bezug:** NFR-02, QS-01, QS-05
 

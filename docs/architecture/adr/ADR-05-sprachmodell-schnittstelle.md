@@ -1,6 +1,6 @@
 # ADR-05 Sprachmodell hinter einer Schnittstelle, Ollama als Standard
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** verworfen am 10.11.2026 · ursprünglich vorgeschlagen am 29.10.2026
 

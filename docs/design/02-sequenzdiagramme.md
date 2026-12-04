@@ -1,6 +1,6 @@
 # Sequenz- und Aktivitätsdiagramme
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Neu gefasst am 30.11.2026 für die Umsetzung in Next.js/TypeScript. Neu ist „Frist eintragen“ (US-14). Die Namen entsprechen dem Code unter `src/`.
 

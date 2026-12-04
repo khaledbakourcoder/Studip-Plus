@@ -1,6 +1,6 @@
 # Architekturstil
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Geändert am 10.11.2026: Die KI-Komponenten (Sprachmodell, Tutor, Briefing, Agenten) sind entfallen. Der Architekturstil bleibt. Aus QS-05 und den Treibern sind die KI-Bezüge entfernt.
 >

@@ -1,6 +1,6 @@
 # Gefundene Fehler und bekannte Einschränkungen
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Stand 01.12.2026. Jeder Eintrag ist als GitHub-Issue angelegt und hier verlinkt: Fehler mit Label `bug` (geschlossen, mit dem behebenden Commit), Einschränkungen mit Label `known-limitation`. Übersicht im Board [studip-plus](https://github.com/users/khaledbakourcoder/projects/3).
 
