@@ -1,6 +1,6 @@
 # Testbericht 30.11.2026
 
-> Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: _offen_.
+> Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: am 04.12.2026 vom Projektbearbeiter.
 >
 > Erster Testbericht für die Next.js/TypeScript-Umsetzung (ADR-09). Der Bericht vom [02.11.2026](testbericht-2026-11-02.md) betrifft die gelöschte Python-Implementierung und bleibt als Verlauf stehen.
 
@@ -42,13 +42,25 @@ Laufzeit etwa 7 Sekunden.
 
 **Nachtrag Test mit echten Daten (01.12.2026, Chrome, Konto des Projektbearbeiters):** 14 Module, je Modulseite, Modul-API und Dateibaum sowie alle Hauptseiten und APIs ohne Fehler, Antwortzeit höchstens 157 ms. Suche mit „Normalform“, „Klausur“, „SQL“, „Übung“ in 31–47 ms; Sonderzeichen (`"`, `((`, `*`, einzelnes `ä`) ohne Fehler. Sync gegen das echte Stud.IP der HS Flensburg: 14 Kurse, 26 Nachrichten, 122 nicht unterstützte Dateien übersprungen, Dauer etwa 6 s ohne Änderungen (Delta-Sync), Fortschritt je Kurs sichtbar. Damit ist der Sync gegen das echte Stud.IP (OFF-01) praktisch bestätigt; ein Netzwerkmitschnitt (OFF-04) fehlt weiter. Gefunden und behoben: BUG-14 (Mail beim falschen Modul). Stand danach: 173 Tests, alle bestanden.
 
+**Nachtrag (04.12.2026, Stand `main` nach PR #26 und PR #28):** Neu sind die Tests zu „Fristen wiederherstellen“ (US-12 AK8: TC-U47, TC-I39, AT-27) und zur Rückfrage vor „Alle als gelesen markieren“ (US-11 AK6: TC-U48). Typprüfung (`npx tsc --noEmit`) und Lint (`npm run lint`) ohne Fehler. Aktueller Stand von `npm test`:
+
+| Stufe | Dateien | Tests | bestanden |
+|---|---|---|---|
+| Unit | 6 | 117 | 117 |
+| Integration | 3 | 29 | 29 |
+| Architektur | 1 | 7 | 7 |
+| Akzeptanz | 2 | 32 | 32 |
+| **Summe** | **12** | **185** | **185** |
+
+Laufzeit etwa 12 Sekunden.
+
 ### Testabdeckung (`npm run test:coverage`, nur `src/lib`)
 
-| Maß | Wert |
-|---|---|
-| Anweisungen | 95,5 % (2.420 von 2.534) |
-| Zweige | 86,1 % |
-| Funktionen | 92,9 % |
+| Maß | 30.11.2026 | 04.12.2026 |
+|---|---|---|
+| Anweisungen | 95,5 % (2.420 von 2.534) | 95,6 % (2.464 von 2.578) |
+| Zweige | 86,1 % | 86,5 % (771 von 891) |
+| Funktionen | 92,9 % | 93,1 % (255 von 274) |
 
 Nicht abgedeckt sind vor allem `KeyringStore` (echter Schlüsselbund, 58 %), der Standard-Öffner (`explorer.exe`) und einzelne Fehlerzweige des Stud.IP-Clients. Die Oberfläche (`src/app`) ist nicht in der Messung; sie ist über die API-Tests und die manuellen Akzeptanztests geprüft.
 
@@ -70,8 +82,8 @@ Nicht abgedeckt sind vor allem `KeyringStore` (echter Schlüsselbund, 58 %), der
 
 ## Gefundene Fehler
 
-Acht Fehler beim Umsetzen und Testen gefunden und behoben (BUG-01 bis BUG-08), sieben bekannte Einschränkungen offen (OFF-01 bis OFF-07). Liste mit Ursache und Behebung: [issues.md](issues.md).
+Bis zum 30.11.2026 acht Fehler beim Umsetzen und Testen gefunden und behoben (BUG-01 bis BUG-08), danach sechs weitere (BUG-09 bis BUG-14, siehe Nachträge oben); alle 14 sind behoben. Von den bekannten Einschränkungen ist OFF-01 erledigt, OFF-02 bis OFF-07 sind offen. Liste mit Ursache und Behebung: [issues.md](issues.md).
 
 ## Bewertung
 
-Alle automatisierten Tests bestehen; die Abnahmekriterien des MVP ([06-mvp.md](../requirements/06-mvp.md)) sind mit Demo-Daten erfüllt. Für die Abnahme fehlen noch: Sync gegen das echte Stud.IP mit Netzwerkmitschnitt (OFF-01, OFF-04) und der Bedienbarkeitstest mit 3 Personen (OFF-03).
+Alle automatisierten Tests bestehen; die Abnahmekriterien des MVP ([06-mvp.md](../requirements/06-mvp.md)) sind mit Demo-Daten erfüllt. Der Sync gegen das echte Stud.IP ist seit dem 01.12.2026 bestätigt (OFF-01). Für die Abnahme fehlen noch: der Netzwerkmitschnitt eines Syncs gegen das echte Stud.IP (OFF-04) und der Bedienbarkeitstest mit 3 Personen (OFF-03).
