@@ -37,7 +37,7 @@ Der Standard gilt für alles unter `src/`, `tests/` und `scripts/`. Was ein Werk
 
 ## 4. Kommentare und Dokumentation
 
-- Jede Datei beginnt mit einem Kommentarblock: Zweck und Bezug zu Anforderungen/ADRs (z. B. „US-12, US-14“).
+- Jede Datei beginnt mit einem Kommentarblock (Kursbuch 5.2.4): Zweck, Bezug zu Anforderungen/ADRs (z. B. „US-12, US-14“), Autor und Erstellungsdatum. Bei Client-Komponenten steht der Block vor `"use client"`.
 - Jede exportierte Klasse, Funktion und Schnittstelle hat einen JSDoc-Kommentar (`/** … */`), der sagt, **was** sie leistet und welche Anforderung sie umsetzt. Das **Wie** steht im Code; Kommentare im Rumpf nur, wo der Grund nicht offensichtlich ist (z. B. „erst umbenennen, dann löschen: …“).
 - Anforderungs-IDs in Kommentaren und Testnamen (`US-xx AKy`, `NFR-xx`, `TC-…`, `AT-…`) machen die Traceability im Code sichtbar ([traceability.md](../traceability.md)).
 
@@ -57,3 +57,23 @@ Der Standard gilt für alles unter `src/`, `tests/` und `scripts/`. Was ein Werk
 - Vitest (`npm test`). Testdateien unter `tests/<stufe>/*.test.ts`; Stufen: `unit`, `integration`, `architektur`, `akzeptanz` ([Testkonzept](../testing/01-testkonzept.md)).
 - Jeder Test trägt im Namen seine ID (`TC-U20`, `AT-12`) und, wo möglich, das Akzeptanzkriterium.
 - Tests nutzen nie das echte Stud.IP und nie den echten Schlüsselbund; dafür gibt es `DemoStudIP`, einen simulierten HTTP-Server und `SpeicherCredentials`.
+
+## 8. Code-Smells und technische Schulden
+
+Kursbuch 5.4: Code-Smells werden gesucht, behoben oder bewusst als technische Schuld festgehalten. Behoben am 08.12.2026 (#39):
+
+| Smell | Fundstelle | Behebung |
+|---|---|---|
+| Magic Numbers | `86_400_000` in `domaene/fristen.ts` und `_komponenten/format.ts`; `1024 * 1024` in `repository.ts` | Konstanten `MS_PRO_TAG`, `BYTES_PRO_KB`, `BYTES_PRO_MB` in `domaene/modelle.ts`. Die Oberfläche hat eine eigene Konstante, weil sie die Domäne nicht importieren darf (TC-A04). |
+| Duplicated Code | Zwei Funktionen für die Dateigröße (`repository.ts`, `datei-baum.tsx`); `kurs.modulId ?? kurs.id` an vier Stellen | Eine Funktion `groesseLesbar` in der Domäne, die API liefert `groesseText`; Funktion `modulIdVon` (Tests TC-U49, TC-U50) |
+| Dead Code | `herkunftText`, `IRepository.termineDesKurses`, Zähler `StudIPClient.anfragen` | Entfernt |
+
+**Register der technischen Schulden** (bewusst eingegangen, „prudent debt“):
+
+| ID | Smell | Fundstelle | Warum noch nicht behoben | Abbau |
+|---|---|---|---|---|
+| TD-01 | Large Class | `SqliteRepository` (39 Methoden) und `IRepository` | Aufteilung betrifft alle Dienste und Tests; Risiko kurz vor der Abgabe zu hoch | Je Fachobjekt ein Repository (Fristen, Dateien, Nachrichten …), siehe SOLID-Bewertung in `04-entwurfsprinzipien.md` |
+| TD-02 | Long Method | `SqliteRepository.neuigkeiten()` (75 Zeilen) | Drei ähnliche SQL-Abfragen; durch Akzeptanztests abgesichert | Je Quellentyp eine Hilfsmethode |
+| TD-03 | Long Parameter List | `SyncService.dateiAbgleichen()` (7 Parameter) | Privat, nur eine Aufrufstelle | Parameterobjekt „Abgleichskontext“ |
+
+Die Schulden stehen auch in Issue #49 und werden nach v1.0 abgebaut.
