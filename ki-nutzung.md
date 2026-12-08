@@ -1,105 +1,127 @@
 # KI-Nutzung
 
+Diese Datei legt offen, wo generative KI bei diesem Projekt eingesetzt wurde. Die Projektaufgabe verlangt das. Eingesetzt wurden Claude über Claude Code und OpenAI Codex. Die KI half bei den Projektartefakten, beim Code und bei der Arbeit mit Git und GitHub. Das Produkt selbst (studip-plus) enthält keine KI-Funktionen.
 
+## Wie diese Datei entstanden ist
 
-Offenlegung des Einsatzes generativer KI (Claude über Claude Code und OpenAI Codex) bei der Erstellung der Projektartefakte, wie von der Projektaufgabe verlangt. Die KI unterstützte die Erstellung und Prüfung der Projektartefakte sowie die Arbeit mit Git und GitHub. Das Produkt selbst (studip-plus) enthält keine KI-Funktionen (Entscheidung vom 10.11.2026, siehe `CHANGELOG.md`).
+- **Grundlage:** Die Angaben wurden am 08.12.2026 mit den gespeicherten Chatverläufen von Claude Code abgeglichen. Frühere Fassungen dieser Datei enthielten Fehler. Diese sind unten unter „Korrekturen“ aufgeführt.
+- **Prompts:** Sie sind sinngemäß wiedergegeben und sprachlich ausformuliert. Die Originale waren meist kurz und umgangssprachlich. Inhalt, Umfang und Absicht sind dabei unverändert geblieben. Wo das Original nur eine Zeile war, steht das in der Spalte „Anmerkung“.
+- **Rückfragen:** Viele Schritte bestätigte der Projektbearbeiter nur mit „Ja, …“. Solche Bestätigungen stehen beim jeweiligen Prompt und nicht als eigener Prompt.
+- **Codex:** Die Angaben zu OpenAI Codex (04.12.2026) stammen vom Projektbearbeiter. Für Codex liegen keine Verläufe vor, sie sind daher nicht gegengeprüft.
+- **Verständnisfragen:** Reine Fragen ohne Auftrag (z. B. „Was ist FTS5?“) sind nicht einzeln aufgeführt.
 
-Die Prompts sind sinngemäß und sprachlich geglättet wiedergegeben; Inhalt und Umfang entsprechen den tatsächlichen Anweisungen. Die Angaben zu eigenen Entscheidungen, Prüfungen und Änderungen stammen vom Projektbearbeiter (Stand 04.12.2026).
+## Werkzeuge
+
+| Werkzeug | Zeitraum | Zweck |
+|---|---|---|
+| Claude Code (Claude) | 21.10.–08.12.2026 | Artefakte, Code, Tests, Git und GitHub |
+| Claude Design | 29.10. und 02.11.2026 | Oberflächenentwürfe (damals mit Tutor-Chat) |
+| Skill `frontend-design` | 30.11.2026 | Neugestaltung der Oberfläche |
+| Subagenten in `.claude/agents/` | ab 26.11.2026 | Je ein Agent pro Vorlesungsthema, aus den Kursfolien erzeugt |
+| Geplante Aufgabe in Claude Code | ab 01.12.2026 | Tägliche Erinnerung um 18 Uhr, nur lesend |
+| graphify | 21.10.2026 | Wissensgraph aus den Kursfolien |
+| Caveman-Plugin | ab 21.10.2026 | Kürzere Antworten im Chat, ohne Einfluss auf Dateien |
+| OpenAI Codex | 04.12.2026 | Projektprüfung und Ergänzung dieser Datei |
 
 ## Übersicht
 
-| Datum | Phase | Wofür wurde KI genutzt | Geprüft/verändert |
+Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist: eigene Entscheidungen, eigene Tests und gemeldete Fehler. Ob und wie gründlich einzelne Dokumente gelesen wurden, lässt sich aus den Verläufen nicht belegen.
+
+| Datum | Phase | Wofür wurde KI genutzt | Geprüft/verändert (belegt) |
 |---|---|---|---|
-| 29.10.2026 | Erster Entwurf | Vision, Zielbaum, Epics, User Stories, NFR, Architekturstil, ADR-01 bis ADR-08, Klassendiagramm, Sequenzdiagramme, Datenmodell, Oberflächenentwurf (damals mit KI-Tutor-Funktion) | Dokumente gelesen und Teile selbst angepasst |
-| 02.11.2026 | Testbericht | Testbericht zum damaligen Stand (inkl. KI-Funktionen) | Testbericht gelesen |
-| 10.11.2026 | Entfernung der KI-Funktionen | Code und Dokumente angepasst: Sprachmodell, Tutor-Chat, Bedeutungssuche und Agenten entfernt, durch eine Volltextsuche ersetzt | Entfernung selbst entschieden; festgehalten in `CHANGELOG.md`; Dokumente gelesen und Teile selbst angepasst |
-| 26.11.2026 | Umbenennung, Stack-Wechsel | Umbenennung „StudIP-Tutor“ → „studip-plus“ (keine KI-Assoziation mehr in Name und Produktbeschreibung); EP-08 (Fristen-Tracker) auf Must; Architektur und Requirements angepasst; Python-Implementierung entfernt; ADR-09 (Next.js/TypeScript); diese Datei angelegt | Git-Historie bewusst nicht zurückgesetzt, nur ergänzt; ADR-02/05/07/08 als verworfen/ersetzt stehen gelassen statt gelöscht; Neuausrichtung und Next.js selbst entschieden; neue Dokumente gelesen und Teile selbst angepasst |
-| 30.11.2026 | Next.js-Implementierung, Tests, restliche Artefakte | Next.js/TypeScript-Projekt (ESLint, Vitest, Startskript); Portierung der Python-Logik (Domäne, Infrastruktur, Dienste); Fristen-Tracker (US-12, US-14); Route Handlers und React-Oberfläche; Demo-Stud.IP; 162 Tests; Stakeholder, Use Cases, ADR-10 bis ADR-12, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen, Traceability-Matrix, Entwurf der Reflexion; README, CHANGELOG | Code gelesen und Teile selbst angepasst; Dokumente gelesen und Teile selbst angepasst; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen; Feldnamen des Stud.IP-Clients am 01.12. mit echtem Sync bestätigt (OFF-01); am 04.12.2026 geprüft: Annahme in ADR-11 (Abgaben als Kurstermine) und Wortlaut der Änderung vom 13.11.2026 in `docs/change-request.md` |
-| 30.11.2026 | Neugestaltung der Oberfläche, exploratives Testen | Gestaltung „Modern hell“ (`globals.css`, Oberflächenkomponenten); Dateiansicht und Neuigkeiten aufgeräumt, Neuigkeiten nach Modulen gegliedert; BUG-09 bis BUG-13 gefunden und behoben; Spaltenberechnung der Zeitleiste ausgelagert, Test TC-U45; Abgleich mit Projektaufgabe und Coding-Standard; Branch `feature/oberflaeche-modern` | Erste Gestaltung verworfen, zweite übernommen; Aufräumen von Dateien und Neuigkeiten sowie Gliederung nach Modulen selbst vorgegeben; Abgleich mit der Projektaufgabe selbst angestoßen; Commits freigegeben; Code gelesen und Teile selbst angepasst; Tests selbst ausgeführt (`npm test`) und Testbericht gelesen |
-| 01.12.2026 | Git-Historie, Reflexion, Test mit echten Daten | Git-Historie und Reihenfolge der Artefakte geprüft; Abschnitt „Entscheidung gegen KI-Funktionen“ in `docs/reflexion.md`; Lauffähigkeit geprüft; Test der echten Version mit eigenen Kursdaten, BUG-14 gefunden und behoben (`modulFuerNachricht`, Test TC-U46); offene Änderungen in thematische Commits aufgeteilt; diese Datei überarbeitet | Inhalt der Reflexion selbst vorgegeben; Test mit eigenem Konto freigegeben; Aufteilung der Commits vorgegeben; GitHub-Repository selbst angelegt und gepusht; Begründung aus der KI-Richtlinie (Datenschutz) selbst angegeben; Code gelesen und Teile selbst angepasst (BUG-14) |
-| 01.12.2026 | GitHub-Projekt, Tags, Erinnerung | GitHub-Issues #1 bis #24 zu den behobenen Fehlern (BUG-01 bis BUG-14) und offenen Einschränkungen (OFF-01 bis OFF-07) angelegt, Board „studip-plus“, Verknüpfung in `docs/testing/issues.md`; Tags gepusht; tägliche Erinnerung (nur lesend, ohne Commit/Push) als geplante Aufgabe in Claude Code | Anlage von Projekt und Issues angestoßen; Tags-Push freigegeben; automatische tägliche Commits abgelehnt (nur echte Arbeit committen), stattdessen Erinnerung gewählt |
-| 03.12.2026 | Zwei Funktionen über Issue, Branch und Pull Request | US-12 AK8 „Fristen wiederherstellen“ (#25, PR #26) und US-11 AK6 „Rückfrage vor ‚Alle als gelesen markieren‘“ (#27, PR #28): je Anforderung, Entwurf, Code, Tests (TC-U47, TC-I39, AT-27, TC-U48), Testdoku, Traceability, CHANGELOG; Konflikte zwischen den PRs in den Dokumenten gelöst; beide PRs gemergt | Funktionen 1 und 2 aus den Vorschlägen selbst ausgewählt; Merges von #26 und #28 freigegeben; Code und Dokumentation beider Funktionen am 04.12.2026 selbst geprüft |
-| 04.12.2026 | Projektprüfung mit OpenAI Codex | Ordnerstruktur, Architektur, Git-Historie, GitHub-Board, Issues und Pull Requests analysiert, KI-Offenlegung mit der Projektaufgabe abgeglichen und aktualisiert | Alle Projektartefakte selbst geprüft und die Prüfung gegenüber Codex bestätigt |
-
-
-
+| 22.–25.10.2026 | Vorgängerthema „Fahrrad-Lagerverwaltung“ | Szenario, Randbedingungen, Stakeholder, Ziele, Epics, User Stories und MVP für ein anderes Thema, im Ordner `Software/` mit eigenem Repository. Das Thema wurde verworfen und ist nicht Teil dieses Repositorys. | Jede Entscheidung selbst getroffen, wie im ersten Prompt verlangt: Thema, zwei Rollen, lokale Webanwendung, TypeScript/Next.js, SQLite, MoSCoW. Stakeholder mit Moodle abgeglichen und selbst als richtig bestätigt. |
+| 29.10.2026 | Neues Thema: Stud.IP-Begleit-App mit KI-Tutor | Bewertung einer eingebrachten Projektidee; Analyse der Stud.IP-Schnittstelle; Requirements, Architektur, Detailentwurf; Oberflächenentwürfe mit Claude Design | Zugang zur Stud.IP-JSON:API selbst mit Postman geprüft und Beispielantworten geliefert. Startseite, Modulansicht und Neuigkeiten nach eigenen Vorgaben geändert. Neue User Stories US-12 bis US-16 einzeln freigegeben. |
+| 30.10.2026 | Erste Implementierung (Python) | Datenbankmodell; vollständige Python-App „StudIP-Tutor“ mit KI-Tutor | App selbst gestartet; Fehler gemeldet („Fehler 500“, fehlende Module, KI funktioniert nicht) |
+| 02.11.2026 | Erklärungen, Tests, Designvorschläge | Embeddings und FTS5 erklärt; Test mit echten Daten eines Moduls; deutsches Embedding-Modell; Testbericht vom 02.11.; neue Designvorschläge mit Claude Design | Ergebnisse selbst geprüft und Mängel gemeldet (unpassende Treffer, „Antworten wurden dümmer“). Selbst die Frage gestellt, ob für die Suche überhaupt KI nötig ist. |
+| 10.11.2026 | Themenänderung, Entfernung der KI | Vision, Use Cases, User Stories, NFR und Architektur für die neue Idee; KI-Funktionen aus Code und Dokumenten entfernt | Themenänderung selbst entschieden; Umfang selbst auf Stud.IP begrenzt (erst drei Plattformen, dann zwei, dann nur Stud.IP); jeden Schritt einzeln freigegeben |
+| 26.11.2026 | Subagenten, Git-Repository, Neuausrichtung | Subagenten aus den Kursfolien; Anlage der Git-Historie mit Tags v0.1 bis v0.3; Umbenennung in studip-plus; Python-Code entfernt; Dokumente umgeschrieben; ADR-09; diese Datei angelegt | Neuausrichtung selbst angestoßen (Begründung siehe P-21). Name, Funktionsumfang, Neuaufbau und Next.js aus Vorschlägen der KI gewählt. Historie behalten (die von der KI empfohlene Option). |
+| 30.11.2026 | Next.js-Implementierung und restliche Artefakte | Gesamtes Next.js-Projekt, Tests und fehlende Pflichtartefakte nach der Projektaufgabe; Tag v0.9; Neugestaltung mit `frontend-design`; exploratives Testen; BUG-02 bis BUG-13 | Gestaltung gewählt (erste Variante verworfen). Aufräumen der Dateiansicht und Gliederung der Neuigkeiten selbst vorgegeben. Abgleich mit den Vorgaben des Professors selbst angefragt. |
+| 01.12.2026 | Git-Prüfung, echter Test, GitHub | Historie geprüft; Test mit eigenem Stud.IP-Konto, BUG-14; Commits aufgeteilt; Prompts dieser Datei umformuliert; Issues und Board; Tags gepusht; tägliche Erinnerung | GitHub-Repository selbst angelegt. Test mit eigenem Konto freigegeben. Automatische tägliche Pushes gewünscht, von der KI abgelehnt (siehe P-31). |
+| 03.12.2026 | Zwei Funktionen über Issue, Branch und PR | US-12 AK8 (#25, PR #26) und US-11 AK6 (#27, PR #28); Klassendiagramme ergänzt | Vorschläge 1 und 2 ausgewählt; Merges freigegeben; selbst bemerkt, dass in Diagrammen Methoden und Attribute fehlten |
+| 04.12.2026 | Aufräumen, Meilensteine, Prüfvermerke | Ordner `spike-studip/` und `Software/` entfernt; CHANGELOG für v0.1 bis v0.3 (PR #29); Testbericht und Prüfvermerke (PR #30); Projektprüfung mit Codex | Aufräumen und beide Ergänzungen freigegeben. Zur Entstehung der Prüfvermerke siehe Abschnitt „Prüfvermerke“. |
+| 07.–08.12.2026 | Prüfung der Abgabe und Korrekturen | Folien und Projektaufgabe mit dem Repository abgeglichen; Mängelliste; Korrektur dieser Datei; Issues #31 bis #42 und ihre Umsetzung | Prüfung selbst angestoßen. Vorgabe: in dieser Datei nur ausformulierte, inhaltlich unveränderte Prompts. |
 
 ## Prompts
 
-| Nr. | Datum | Ausformulierte Fassung (nachträglich) |
-|---|---|---|
-| P-01 | 29.10.2026 | „Entwirf für eine Stud.IP-Begleit-App mit KI-Tutor-Funktion die Artefakte nach den Methoden des Kursbuchs: Produktvision, Zielbaum, Epics, User Stories und NFR; Architekturstil mit ADR-01 bis ADR-08; Klassendiagramm, Sequenzdiagramme, Datenmodell und Oberflächenentwurf. Lege sie unter `docs/requirements/`, `docs/architecture/` und `docs/design/` ab.“ |
-| P-02 | 02.11.2026 | „Erstelle einen Testbericht zum aktuellen Stand einschließlich der KI-Funktionen und lege ihn als `docs/testing/testbericht-2026-11-02.md` ab.“ |
-| P-03 | 10.11.2026 | „Entferne alle KI-Funktionen vollständig: Sprachmodell, Tutor-Chat, Bedeutungssuche und Agenten. Ersetze die Suche durch eine Volltextsuche. Zieh die Änderung durch Code, Anforderungen, Architektur und Design und halte sie im `CHANGELOG.md` fest.“ |
-| P-04 | 26.11.2026 | „Richte das Projekt neu aus: Statt eines KI-Tutors entsteht eine bessere Oberfläche für Stud.IP mit Zusatzfunktionen, weil die Verarbeitung von Lehrmaterial durch KI heikel ist. Benenne das Projekt von ‚StudIP-Tutor‘ in ‚studip-plus‘ um und entferne KI-Bezüge aus Name und Produktbeschreibung. Stufe EP-08 (Fristen-Tracker) auf Must und passe Requirements und Architektur an. Setze die Git-Historie nicht zurück, sondern ergänze sie; markiere ADR-02, ADR-05, ADR-07 und ADR-08 als verworfen bzw. ersetzt, statt sie zu löschen.“ |
-| P-05 | 26.11.2026 | „Setze das Projekt mit Next.js und TypeScript um. Halte die Entscheidung mit Begründung in ADR-09 fest und entferne die Python-Implementierung.“ |
-| P-06 | 30.11.2026 | „Stelle das Projekt fertig. Richte ein Next.js/TypeScript-Projekt mit ESLint, Vitest und Startskript ein. Portiere die Python-Logik aus der Git-Historie (Domäne, Infrastruktur, Dienste). Setze den Fristen-Tracker (US-12, US-14), die Route Handlers, die React-Oberfläche und ein Demo-Stud.IP um und schreibe Tests. Ergänze die restlichen Pflichtartefakte der Projektaufgabe: Stakeholder, Use Cases, ADR-10 bis ADR-12, Coding-Standard, Testkonzept, Testfälle, Akzeptanztests, Testbericht, Fehlerliste, Änderungsanforderungen, Traceability-Matrix, Entwurf der Reflexion, README und CHANGELOG. Bediene die App im Demo-Modus im Browser und behebe gefundene Fehler. Führe Lint, Tests und Produktionsbuild aus und setze den Tag `v0.9`.“ |
-| P-07 | 30.11.2026 | „Überarbeite die Gestaltung der Oberfläche. Erstelle zuerst einen Designplan, setze ihn um und prüfe das Ergebnis per Screenshot auf Desktop- und Handybreite.“ |
-| P-08 | 30.11.2026 | „Verwirf die Variante ‚Leitsystem‘. Gestalte die Oberfläche moderner und hell (`globals.css`, Oberflächenkomponenten). Prüfe sie wieder auf Desktop- und Handybreite und behebe dabei gefundene Fehler.“ |
-| P-09 | 30.11.2026 | _Verständnisfrage, nicht ausformuliert_ |
-| P-10 | 30.11.2026 | _Verständnisfrage, nicht ausformuliert_ |
-| P-11 | 30.11.2026 | _Verständnisfrage, nicht ausformuliert_ |
-| P-12 | 30.11.2026 | „Gleiche Code und Artefakte mit der Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und dem Coding-Standard ab und liste die Lücken auf.“ |
-| P-13 | 30.11.2026 | „Lege den Branch `feature/oberflaeche-modern` an und schließe dort die gefundenen Lücken. Lagere die Spaltenberechnung der Zeitleiste in eine eigene Funktion aus und teste sie (TC-U45). Ergänze danach `CHANGELOG.md` und diese Datei.“ |
-| P-14 | 30.11.2026 | „Committe die Änderungen mit einer aussagekräftigen Nachricht.“ |
-| P-15 | 30.11.2026 | _Verständnisfrage, nicht ausformuliert_ |
-| P-16 | 30.11.2026 | „Räume die Dateiansicht auf und committe den Stand.“ |
-| P-17 | 30.11.2026 | „Committe den aktuellen Stand und räume danach die Neuigkeiten auf.“ |
-| P-18 | 30.11.2026 | „Gliedere die Neuigkeiten nach Modulen und biete einen Umschalter zwischen ‚Nach Modul‘ und ‚Nach Zeit‘.“ |
-| P-19 | 30.11.2026 | „Teste die Anwendung explorativ im Browser. Spiele im Demo-Modus Anmeldung, Suche, Fristen, Neuigkeiten, Dateien, zweiten Sync, Abmelden und die Host-/Origin-Prüfung der API durch. Behebe gefundene Fehler, ergänze den Testbericht und liste die offenen Aufgaben auf.“ |
-| P-20 | 01.12.2026 | „Prüfe die lokale Git-Historie: Werte Commit-Graph und Tags aus und melde Auffälligkeiten.“ |
-| P-21 | 01.12.2026 | „Prüfe anhand der Historie, ob die Artefakte in einer sinnvollen Reihenfolge entstanden sind: Anforderung, dann Entwurf, dann Code.“ |
-| P-22 | 01.12.2026 | „Ergänze in `docs/reflexion.md` einen Abschnitt ‚Entscheidung gegen KI-Funktionen‘: Ich habe das Projekt zuerst mit KI-Funktionen gebaut und mich dann wegen der KI-Richtlinie aus Datenschutzgründen dagegen entschieden.“ |
-| P-23 | 01.12.2026 | „Prüfe die Lauffähigkeit: Lint, Typprüfung, Tests, Produktionsbuild und Start im Demo-Modus.“ |
-| P-24 | 01.12.2026 | „Teste die echte Version in meinem Chrome mit meinem Konto. Rufe alle Seiten und APIs der echten Module auf und prüfe die Suche mit Sonderzeichen sowie einen echten Sync. Suche bei Fehlern die Ursache im Code, behebe sie mit einem Test und prüfe den Fix nur lesend gegen die echte Datenbank. Ergänze den Testbericht.“ |
-| P-25 | 01.12.2026 | „Plane vier Pushes, je einen an den nächsten vier Tagen.“ |
-| P-26 | 01.12.2026 | „Committe die offenen Änderungen in mehreren thematischen Commits statt in einem.“ |
-| P-27 | 01.12.2026 | „Zeige die aktuelle KI-Offenlegung und prüfe, ob sie im letzten Push enthalten war.“ |
-| P-28 | 01.12.2026 | „Formuliere die Prompts in dieser Datei professionell um und stelle sie als Tabelle mit der Spalte ‚Geprüft/verändert‘ dar.“ |
-| P-29 | 01.12.2026 | „Lege auf GitHub ein Projekt ‚studip-plus‘ an. Erstelle Issues für die behobenen Fehler BUG-01 bis BUG-14 und die offenen Einschränkungen OFF-01 bis OFF-07 und verlinke sie in `docs/testing/issues.md`.“ |
-| P-30 | 01.12.2026 | „Pushe die Tags auf GitHub.“ |
-| P-31 | 01.12.2026 | „Richte keine automatischen täglichen Commits ein, sondern eine tägliche Erinnerung um 18 Uhr, die nur liest und nichts committet oder pusht.“ |
-| P-32 | 03.12.2026 | „Schlage kleine, echte Funktionen vor, die sich heute jeweils mit Issue, Branch und Pull Request umsetzen lassen.“ |
-| P-33 | 03.12.2026 | „Setze die Vorschläge 1 und 2 um: US-12 AK8 ‚Fristen wiederherstellen‘ und US-11 AK6 ‚Rückfrage vor Alle als gelesen markieren‘. Lege je Funktion ein Issue und einen Branch an. Committe in der Reihenfolge Anforderung, Entwurf, Code, Tests, Testdoku, Traceability, CHANGELOG. Führe je Branch Lint, Typprüfung und Tests aus und spiele den Ablauf im Demo-Modus mit Produktionsbuild im Browser durch. Öffne je Funktion einen Pull Request und setze den Board-Status.“ |
-| P-34 | 03.12.2026 | „Merge PR #26 und danach PR #28. Löse Konflikte so, dass die Einträge beider Funktionen erhalten bleiben, und führe die Tests danach erneut aus.“ |
-| P-35 | 03.12.2026 | „Ergänze diese Datei um die Arbeit vom 03.12.2026.“ |
-| P-36 | 04.12.2026 | „Analysiere die Projektstruktur und untersuche jeden Ordner.“ |
-| P-37 | 04.12.2026 | „Untersuche die Git-Historie, das GitHub-Projekt, die Issues und die Pull Requests.“ |
-| P-38 | 04.12.2026 | „Prüfe die KI-Offenlegung. Was muss ich selbst prüfen und nachtragen?“ |
-| P-39 | 04.12.2026 | „Sind unsere Gespräche bereits dokumentiert? Ich habe alles geprüft. Trage meine Bestätigung in die KI-Offenlegung ein.“ |
+| Nr. | Datum | Prompt (sinngemäß, ausformuliert) | Anmerkung |
+|---|---|---|---|
+| P-01 | 21.10.2026 | „Installiere das Plugin Caveman.“ | Werkzeug für kürzere Antworten |
+| P-02 | 21.10.2026 | „Beantworte mit graphify die Frage zur Brücke ‚Information Hiding‘ im Wissensgraphen der Kursfolien.“ | Lernhilfe, kein Artefakt |
+| P-03 | 22.10.2026 | „Ich möchte als Software eine Anwesenheitsliste erstellen. Was soll ich als Erstes tun, damit ich wie ein erfahrener Software Engineer arbeite? Nimm mir keine Entscheidungen ab. Jede kleine Entscheidung will ich selbst treffen, damit ich verstehe, wie man so etwas aufbaut.“ | Thema danach selbst auf Lagerverwaltung, dann Fahrradwerkstatt geändert |
+| P-04 | 22.10.2026 | „Lege einen Ordner ‚Software‘ mit der vom Professor vorgeschlagenen Ordnerstruktur an und erstelle dafür ein privates GitHub-Repository ‚fahrrad-lagerverwaltung‘.“ | Vorgängerthema, nicht in diesem Repository |
+| P-05 | 22.10.2026 | „Schreibe Entwürfe für Szenario, Randbedingungen, Stakeholder, Ziele, Epics, User Stories, Priorisierung und Annahmen. Committe jede Datei einzeln.“ | Zusammenfassung vieler kurzer Anweisungen. Jeder Entwurf wurde einzeln besprochen und entschieden. |
+| P-06 | 23.10.2026 | „Nimm mir keine Entscheidung ab und frag mich vor jeder Entscheidung. Schreibe zu jeder Frage mindestens einen Antwortentwurf. Analysiere den aktuellen Stand von Requirements und Architektur, vor allem der Requirements: Decken sie laut den Vorgaben in Moodle alles ab, und erfüllen die Dateien ihren Zweck, auch bei Formulierung und Umfang?“ | |
+| P-07 | 29.10.2026 | „Wie findest du diese Projektidee?“ Dazu der Text einer Idee mit fünf Kernpfeilern: Zugangsdaten in einem lokalen Tresor, Hintergrund-Sync mit Delta-Abgleich, automatische Aufbereitung der Dokumente und ein KI-Tutor ohne Zugriff auf Zugangsdaten. „Wir müssen nicht alles bauen, nur den MVP.“ | Beginn des jetzigen Themas |
+| P-08 | 29.10.2026 | „Ich habe mit Postman geprüft, dass man sich mit den Anmeldedaten anmelden und Daten abfragen kann. Was brauchst du, um die Struktur richtig zu analysieren?“ Danach mehrere Beispielantworten der Stud.IP-Schnittstelle. | Eigene Prüfung des Projektbearbeiters |
+| P-09 | 29.10.2026 | „Lass uns MVP, Randbedingungen, Ziele, Epics usw. für die neue Idee erarbeiten.“ | Anlage bestätigt |
+| P-10 | 29.10.2026 | „Erstelle mit Claude Design einen Entwurf des Dashboards.“ | Danach eigene Änderungswünsche (P-11) |
+| P-11 | 29.10.2026 | „Die Startseite soll vor allem Fristen und Module zeigen. Die Zahl der Dateien und ‚Neu‘ sind bei den Modulen unwichtig, Neuigkeiten sollen getrennt erscheinen. Neuigkeiten und Mails sollen direkt beim Modul sichtbar sein, weil die Mails von den Dozenten eines Moduls kommen. Allgemeines gehört in ‚Mein Tag‘.“ | US-12 bis US-16 einzeln angelegt |
+| P-12 | 29.10.2026 | „Wie sollen wir die Architektur erstellen, welche Entwürfe übernehmen wir?“ | Angleichen und Detailentwurf bestätigt |
+| P-13 | 29.10.2026 | „In der rechten Seitenleiste soll es zwei Ordnerstrukturen geben: ‚Dateien‘ mit Suchfunktion und ‚Arbeitsbereich‘, in dem man Agenten anlegt und arbeitet. Zusätzlich soll man Kontext hinzufügen können. Alle Dateien bleiben lokal.“ | |
+| P-14 | 29.10.2026 | „Erstelle eine Ansicht für die Dateien und eine für den Rest. ‚Mein Tag‘ soll kein Chat sein, sondern ein Dashboard mit allen Informationen.“ | |
+| P-15 | 30.10.2026 | „Wie sollen wir die KI umsetzen und die Daten speichern, nur als Dateien oder auch in einer lokalen Datenbank? Wäre es sinnvoll, für jedes Modul eine eigene Agenten-Datei anzulegen? Erstelle ein Modell der Datenbanktabellen.“ | |
+| P-16 | 30.10.2026 | „Erstelle das Projekt vollständig, sodass man es komplett durchtesten kann.“ | Original eine Zeile. Daraus entstand die Python-App. |
+| P-17 | 02.11.2026 | „Ich bin unsicher, ob die Oberfläche ein Chat, ein Dashboard mit Chat oder etwas ganz anderes sein soll. Ich will die Website live sehen.“ Danach: „Passe die Dokumentation an.“ | |
+| P-18 | 02.11.2026 | „Erkläre die technische Architektur: Daten holen, speichern, auswerten, sinnvoll einteilen, in Datenbank oder Markdown ablegen, Gedächtnis pro Modul und global. Markiere die Schritte, in denen KI zum Einsatz kommt und viele Tokens verbraucht. Teste das mit echten Daten eines Moduls.“ | Erklärungen zu Embeddings und FTS5 dazwischen |
+| P-19 | 02.11.2026 | „Ich brauche ein Embedding-Modell für die deutsche Sprache. Ist die App jetzt fertig? Dann führe umfangreiche Tests durch und notiere die Fehler.“ | Grundlage des Testberichts vom 02.11. |
+| P-20 | 02.11.2026 | „Zeige mir neue Designvorschläge, ohne zu programmieren. Nutze dafür Claude Design.“ | Varianten A und C gewählt |
+| P-21 | 10.11.2026 | „Ich will meine Projektidee ändern: Stud.IP, Moodle und FlexNow sollen in einer Website zusammenkommen. Die KI soll komplett wegfallen, denn ich will die Datenstruktur der drei Websites nutzen, um die Daten auf einer Seite anzuzeigen. Die Anmeldedaten sind überall dieselben.“ Danach: „Ohne FlexNow, nur mit Moodle.“ Danach: „Lass uns nur Stud.IP nehmen, die Daten aber anders darstellen.“ | Vision, Use Cases, User Stories, NFR, Architektur, Aufräumen und Entfernen der KI einzeln bestätigt |
+| P-22 | 26.11.2026 | „Analysiere die Folien des Professors gründlich und erstelle daraus Subagenten. Im Ordner `moodle/` findest du die Informationen. Melde dich außerdem im Moodle-Kurs an und gleiche die Dateien mit dem lokalen Ordner ab.“ | Die KI meldete sich dafür in Moodle an. Ergebnis: sechs Agenten in `.claude/agents/`. |
+| P-23 | 26.11.2026 | „Ich möchte, dass meine Commit-Historie gut aussieht. Was soll ich dafür tun?“ | Original eine Frage. Die KI committete daraufhin die gesamte bis dahin nicht versionierte Arbeit in elf Commits innerhalb von etwa 30 Sekunden und setzte die Tags v0.1 bis v0.3. Darum zeigen alle Commits bis v0.3 den 26.11.2026. |
+| P-24 | 26.11.2026 | „Ich möchte das Projekt ändern: nicht mehr mit KI, sondern nur eine bessere Seite als Stud.IP, vielleicht mit Zusatzfunktionen. Das Thema KI und Hochschulfolien ist sehr sensibel.“ | In Rückfragen gewählt: Name studip-plus; Dashboard, Volltextsuche und Fristen-Tracker; Neuaufbau; Historie behalten; Next.js/TypeScript |
+| P-25 | 26.11.2026 | „Räume zuerst den Ordner auf.“ Danach: „Schreibe die Dokumente um.“ | |
+| P-26 | 26.11.2026 | „Ist `spike-studip` noch im Projekt? Und braucht das Projekt laut den Unterlagen keine Datei zur KI-Nutzung?“ | Daraufhin wurde diese Datei angelegt |
+| P-27 | 30.11.2026 | „Stelle das Projekt vollständig fertig.“ | Original eine Zeile. Umfang und Reihenfolge legte die KI anhand der Projektaufgabe fest: Next.js-Projekt, Portierung, Fristen-Tracker, Oberfläche, Demo-Stud.IP, Tests, restliche Artefakte, Tag v0.9. |
+| P-28 | 30.11.2026 | „Suche die besten Design-Skills für Claude.“ Danach Aufruf des Skills `frontend-design`. | Gestaltung „Leitsystem“ verworfen, „Modern hell“ übernommen |
+| P-29 | 30.11.2026 | „Hast du den Code nach den Vorgaben des Professors geschrieben?“ | Abgleich mit Projektaufgabe und Coding-Standard, Lücken geschlossen |
+| P-30 | 30.11.2026 | „Committe die Änderungen mit einer sinnvollen Nachricht. Räume die Dateiansicht auf und committe. Räume auch die Neuigkeiten auf und teile sie nach Modulen auf.“ | |
+| P-31 | 30.11.2026 | „Teste ausführlich und klicke dich durch die App. Was gibt es sonst noch zu tun?“ | Exploratives Testen, BUG-09 bis BUG-13 |
+| P-32 | 30.11.2026 | „Ist die lokale Git-Historie korrekt?“ | |
+| P-33 | 30.11.2026 | „Schreibe in `reflexion.md`, dass ich das Projekt zuerst mit KI gebaut und mich dann wegen der KI-Richtlinie dagegen entschieden habe.“ | |
+| P-34 | 01.12.2026 | „Ist die Historie sauber, auch in der Reihenfolge der Dateien? Haben wir ein lauffähiges Projekt?“ | |
+| P-35 | 01.12.2026 | „Teste die echte Version in meinem Chrome.“ | Test mit dem eigenen Konto; BUG-14 gefunden und behoben |
+| P-36 | 01.12.2026 | „Plane vier Pushes, je einen an den nächsten vier Tagen.“ | Die KI wies darauf hin, dass zeitversetztes Pushen fertiger Arbeit nichts nützt, weil Git das Commit-Datum zeigt. Sie schlug einen Plan mit echter Tagesarbeit vor. |
+| P-37 | 01.12.2026 | „Committe die neuen Dateien, aber nicht alle auf einmal. Ich lege währenddessen ein Repository an.“ | |
+| P-38 | 01.12.2026 | „Wie sieht die KI-Nutzung aus, und wurde sie mitgepusht? Schreibe die Prompts so um, als hätte ich professionelle Prompts geschrieben, in Tabellenform mit der Spalte ‚Geprüft/verändert‘, und fülle sie mit ‚selbst ergänzt‘ aus.“ | Daraus entstand die frühere, zu stark geglättete Fassung dieser Datei (siehe „Korrekturen“) |
+| P-39 | 01.12.2026 | „Lege auf GitHub ein Projekt mit allen Issues an, die wir bearbeitet haben.“ | Danach Commit und Push der Tags bestätigt |
+| P-40 | 01.12.2026 | „Richte es automatisch so ein, dass jeden Tag ein Teil gepusht wird.“ | Die KI lehnte ab: Vorbereitete Commits zeitversetzt zu pushen täuscht über den Arbeitsverlauf. Sie richtete stattdessen eine tägliche Erinnerung ein, die nur liest. |
+| P-41 | 03.12.2026 | „Hast du gestern und vorgestern automatisch committet oder gepusht? Ich dachte, du committest und pushst jeden Tag etwas.“ | |
+| P-42 | 03.12.2026 | „Überlege, welche Features wir heute hinzufügen können, damit die GitHub-Historie länger aussieht.“ Danach: „Setze Vorschlag 1 und 2 um.“ | Die KI schlug zwei kleine, echte Funktionen aus den Anforderungen vor. Umsetzung je mit Issue, Branch und PR (#25 bis #28). |
+| P-43 | 03.12.2026 | „Prüfe, ob die Diagramme richtig sind. Bei manchen Klassen fehlen Methoden oder Eigenschaften.“ | Korrektur bestätigt |
+| P-44 | 04.12.2026 | „Werden `spike-studip` und `Software` für das Projekt gebraucht?“ | Aufräumen bestätigt |
+| P-45 | 04.12.2026 | „Wie viele Meilensteine gibt es, was steht dazu in der Aufgabe, und fehlt davon etwas in meinem Projekt?“ | CHANGELOG ergänzt, PR #29 |
+| P-46 | 04.12.2026 | „Prüfe, ob im Projekt etwas fehlt.“ | Testbericht und Prüfvermerke bestätigt, PR #30 |
+| P-47 | 04.12.2026 | Codex: „Analysiere die Projektstruktur und untersuche jeden Ordner. Untersuche Git-Historie, GitHub-Projekt, Issues und Pull Requests. Prüfe die KI-Offenlegung. Was muss ich selbst prüfen und nachtragen? Trage meine Bestätigung ein.“ | Angabe des Projektbearbeiters, nicht gegengeprüft |
+| P-48 | 07.12.2026 | „Kann man auf eine alte Version zurückgehen und die Commits danach entfernen, weil die KI-Nutzung falsch dokumentiert ist? Finde zuerst die Version, in der die KI-Nutzung erstmals committet wurde. Erstelle eine Tabelle der GitHub-Historie.“ | Die KI riet vom Zurücksetzen ab. Die Historie wurde nicht verändert. |
+| P-49 | 07.12.2026 | „Lies alle Folien des Professors und die Abgabevorgaben. Prüfe, ob meine Abgabe bis jetzt ausreicht und was fehlt. Prüfe auch Issues, GitHub-Projekt und Commit-Namen. Untersuche vor allem die KI-Dokumentation, schreibe aber nichts hinein. Erstelle eine Liste der Mängel mit Lösungsvorschlägen und überlege genau, ob jede Lösung sinnvoll ist.“ | Nur lesend; Moodle-Anmeldung durch den Projektbearbeiter |
+| P-50 | 08.12.2026 | „Arbeite, bis alle bestehenden Punkte erledigt sind. Achte darauf, in die KI-Nutzung nur ausformulierte Prompts zu schreiben.“ | Umsetzung über Issues #31 bis #42 |
+
+## Prüfvermerke
+
+- **Dokumentköpfe:** 40 Dokumente tragen den Kopf „Entwurf, erstellt mit KI-Unterstützung (Claude) … Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.“ Diesen Vermerk trug Claude am 04.12.2026 in einem Durchgang ein (P-46, Commit `8a426ca`). Vorher stand dort „_offen_“. Vor dem Commit wies die KI darauf hin, dass der Vermerk eine eigene Prüfung jedes Dokuments bestätigt. Der Projektbearbeiter ließ daraufhin den Pull Request erstellen.
+- **Vermerk vom 04.12.2026:** Die frühere Fassung dieser Datei enthielt einen „Persönlichen Prüfvermerk“. Codex hatte ihn auf Wunsch des Projektbearbeiters formuliert (P-47). Er nannte auch den „Wortlaut der Änderungsanforderung vom 13.11.2026“. Eine solche Änderungsanforderung gibt es nicht: Der Lehrende hat sie am 01.12.2026 abgesagt (siehe `docs/change-request.md`). Der Vermerk wurde deshalb entfernt.
+
+## Korrekturen gegenüber früheren Fassungen
+
+| Frühere Angabe | Richtig ist |
+|---|---|
+| „Inhalt und Umfang entsprechen den tatsächlichen Anweisungen“ | Die frühere Fassung war auf Wunsch „professionell“ umgeschrieben (P-38). Mehrere Prompts waren dadurch viel umfangreicher als das Original, z. B. „Mache das Projekt komplett fertig“ (P-27). |
+| Automatische tägliche Commits habe der Projektbearbeiter abgelehnt | Der Projektbearbeiter wünschte sie (P-36, P-40). Die KI lehnte ab und richtete eine Erinnerung ein. |
+| „Schlage kleine, echte Funktionen vor …“ (03.12.) | Der Anlass war, die GitHub-Historie länger aussehen zu lassen (P-42). Die umgesetzten Funktionen sind trotzdem echte Anforderungen mit Tests. |
+| Entstehung der Commits bis v0.3 fehlte | Sie entstanden am 26.11.2026 nach der Frage, wie die Historie gut aussieht (P-23). |
+| Entfernung der KI am 10.11. aus Datenschutzgründen | Am 10.11. war der Grund die neue Idee, Daten mehrerer Plattformen zusammenzuführen (P-21). Die Sensibilität von KI und Hochschulfolien nannte der Projektbearbeiter am 26.11. (P-24). |
+| Phasen vor dem 29.10., Claude Design, Subagenten, Moodle-Anmeldung durch die KI, `frontend-design` und die Python-Implementierung vom 30.10. fehlten | Jetzt in „Werkzeuge“, „Übersicht“ und „Prompts“ ergänzt |
+| Prüfung des „Wortlauts der Änderung vom 13.11.2026“ am 04.12. | Diesen Wortlaut gibt es nicht, siehe „Prüfvermerke“ |
 
 ## Vorgaben des Projektbearbeiters
 
-Zusammenfassung der Entscheidungen und Vorgaben, die der Projektbearbeiter selbst getroffen hat. Grundlage sind die Einträge in den Tabellen oben.
-
 | Datum | Vorgabe | Bezug |
 |---|---|---|
-| 10.11.2026 | KI-Funktionen vollständig aus der App entfernen | P-03 |
-| 26.11.2026 | Neuausrichtung: bessere Oberfläche für Stud.IP mit Zusatzfunktionen statt KI-Tutor; Begründung: Lehrmaterial nicht durch KI verarbeiten | P-04 |
-| 26.11.2026 | Technologie Next.js | P-05 |
-| 26.11.2026 | Git-Historie nicht zurücksetzen, nur ergänzen; verworfene ADRs (ADR-02/05/07/08) stehen lassen | Übersicht |
-| 30.11.2026 | Gestaltung „Leitsystem“ verworfen, „Modern hell“ übernommen | P-07, P-08 |
-| 30.11.2026 | Abgleich mit der Projektaufgabe angestoßen; Behebung der Lücken freigegeben | P-12, P-13 |
-| 30.11.2026 | Dateiansicht und Neuigkeiten aufräumen; Neuigkeiten nach Modulen gliedern | P-16 bis P-18 |
-| 01.12.2026 | Inhalt und Begründung (Datenschutz) des Reflexionsabschnitts | P-22 |
-| 01.12.2026 | Test der echten Version mit eigenem Konto im eigenen Chrome | P-24 |
-| 01.12.2026 | Offene Änderungen in mehrere thematische Commits aufteilen; GitHub-Repository selbst angelegt und gepusht | P-26 |
-| 01.12.2026 | Tabellenform und Spalte „Geprüft/verändert“ in dieser Datei | P-28 |
-| 01.12.2026 | Keine automatischen täglichen Commits, stattdessen Erinnerung | P-31 |
-| 03.12.2026 | Funktionen 1 und 2 aus den Vorschlägen ausgewählt; Merges von PR #26 und PR #28 freigegeben | P-33, P-34 |
-
-## Vorgehen der KI
-
-| Datum | Vorgehen |
-|---|---|
-| 30.11.2026 (Implementierung) | Projektaufgabe (`Software_Projekt_Aufgabe_WS_2026_27.pdf`) und vorhandene Anforderungen gelesen; alten Python-Code aus der Git-Historie als Vorlage genutzt; App im Demo-Modus im Browser bedient und gefundene Fehler behoben (BUG-02 bis BUG-06); Tests, Lint und Produktionsbuild ausgeführt |
-| 30.11.2026 (Oberfläche) | Oberfläche im Browser angesehen, Designplan erstellt, umgesetzt, per Screenshot auf Desktop- und Handybreite geprüft; Abläufe im Demo-Modus durchgespielt (Anmeldung, Suche, Fristen, Neuigkeiten, Dateien, zweiter Sync, Abmelden, Host-/Origin-Prüfung der API); Lint, Typprüfung, Tests und Produktionsbuild ausgeführt |
-| 01.12.2026 | Commit-Graph, Tags und Reihenfolge ausgewertet; Lint, Typprüfung, Tests, Build und Demo-Start ausgeführt; in Chrome alle Seiten und APIs der 14 echten Module abgefragt, Suche mit Sonderzeichen und einen echten Sync geprüft; Ursache von BUG-14 im Code gesucht und den Fix gegen die echte Datenbank (nur lesend) gegengeprüft |
-| 03.12.2026 | Je Funktion ein Issue und ein Branch; Commits in der Reihenfolge Anforderung, Entwurf, Code, Test, Testdoku; Lint, Typprüfung und Tests je Branch; beide Abläufe im Demo-Modus mit Produktionsbuild im Browser durchgespielt; Board-Status gesetzt; Konflikte nach dem ersten Merge per Skript gelöst (beide Einträge behalten) und erneut getestet |
-| 04.12.2026 | OpenAI Codex untersuchte die Projektstruktur und die GitHub-Einträge, verglich die KI-Offenlegung mit der Aufgabenstellung und führte die sieben Architekturtests erfolgreich aus. Anschließend ergänzte Codex diese Datei auf Wunsch des Projektbearbeiters. |
-
-## Persönlicher Prüfvermerk vom 04.12.2026
-
-Ich habe alle Projektartefakte geprüft. Dazu gehören die Anforderungen, die Architektur, der Entwurf, der Quellcode, die Tests und Testberichte, die Traceability-Matrix, die Reflexion und die KI-Offenlegung. Die Prüfung umfasst auch die Annahme in ADR-11, den Wortlaut der Änderungsanforderung vom 13.11.2026 sowie den Code und die Dokumentation zu den Pull Requests #26 und #28.
-
-Die Bestätigung bezieht sich auf die Durchsicht der Artefakte. Der Bedienbarkeitstest mit drei Personen (#17) und der Datenschutznachweis (#18) bleiben als eigene Aufgaben offen.
+| 22./23.10.2026 | Keine Entscheidung abnehmen; vor jeder Entscheidung fragen und Antwortentwürfe geben | P-03, P-06 |
+| 29.10.2026 | Nur den MVP bauen; Startseite mit Fristen und Modulen; Neuigkeiten beim Modul | P-07, P-11 |
+| 10.11.2026 | KI-Funktionen entfernen; nur Stud.IP, Daten anders dargestellt | P-21 |
+| 26.11.2026 | Keine KI im Produkt; bessere Stud.IP-Oberfläche; studip-plus; Next.js/TypeScript; Historie behalten | P-24 |
+| 30.11.2026 | Gestaltung „Modern hell“; Dateiansicht aufräumen; Neuigkeiten nach Modulen | P-28, P-30 |
+| 01.12.2026 | Repository selbst angelegt; Commits aufteilen | P-37 |
+| 03.12.2026 | Vorschläge 1 und 2 umsetzen; Merges von PR #26 und #28 | P-42 |
+| 08.12.2026 | Nur ausformulierte, inhaltlich unveränderte Prompts in dieser Datei | P-50 |
