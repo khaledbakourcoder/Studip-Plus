@@ -2,9 +2,9 @@
 
 Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der Projektaufgabe: v0.1 Anforderungen, v0.2 Architektur, v0.3 Entwurf, v0.9 Implementierung und Tests, v1.0 Abgabe.
 
-## [1.0.0] – Abgabe (Tag `v1.0` noch nicht gesetzt)
+## [1.0.0] – 08.12.2026: Abgabe
 
-Stand 08.12.2026. Der Tag `v1.0` wird erst gesetzt, wenn der Lehrende Lesezugriff hat und der Bedienbarkeitstest mit drei Personen (NFR-07, #17) durchgeführt ist (Review-Protokoll R-25, R-26). Das Datum dieses Abschnitts ist dann das Datum des Tags.
+Tag `v1.0`. Das Repository ist seit dem 08.12.2026 öffentlich, damit der Lehrende Lesezugriff hat. Der Bedienbarkeitstest mit drei Personen (NFR-07, #17) war beim Setzen des Tags noch nicht durchgeführt und steht unter „Bekannte Einschränkungen“.
 
 ### Neu
 - **Fristen wiederherstellen** (US-12 AK8, #25): Nach dem Abhaken zeigt jede Fristenliste „Rückgängig“; die Seite „Fristen“ blendet erledigte, noch nicht abgelaufene Fristen ein und holt sie mit „Wiederherstellen“ zurück (`GET /api/fristen?erledigt=1`, Tests TC-U47, TC-I39, AT-27).
