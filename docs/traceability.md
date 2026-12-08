@@ -6,6 +6,28 @@
 
 Abkürzungen: **K** = Komponente in [02-komponenten.md](architecture/02-komponenten.md), **KD** = [Klassendiagramm](design/01-klassendiagramm.md), **SD** = [Sequenzdiagramme](design/02-sequenzdiagramme.md), **DM** = [Datenmodell](design/03-datenmodell.md)/[Schema](design/07-datenbankschema.md), **UI** = [Oberfläche](design/05-oberflaeche.md).
 
+## Pre-Traceability: Herkunft der Anforderungen
+
+Rückwärtsrichtung nach Kursbuch 2.6: Aus welchem Ziel und von welchem Stakeholder stammt jede Anforderung? Ziele in [02-ziele.md](requirements/02-ziele.md), Stakeholder in [07-stakeholder.md](requirements/07-stakeholder.md), Randbedingungen in [09-kontext-randbedingungen-annahmen.md](requirements/09-kontext-randbedingungen-annahmen.md).
+
+| Anforderung | Epic | Ziel | Stakeholder | Erhebung |
+|---|---|---|---|---|
+| US-01, US-02, US-03 | EP-01 | G-02.1 | SH-01, SH-05 | Eigene Nutzung; Postman-Analyse der API (29.10.2026) |
+| US-04, US-05, US-06 | EP-02 | G-01.1, G-01.2 | SH-01 | Eigene Nutzung; Analyse der API |
+| US-07 | EP-03 | G-03.1 | SH-01 | Abgeleitet aus EP-04 (Suche braucht Text) |
+| US-08, US-09 | EP-04 | G-02.3, G-03.2 | SH-01, SH-06 | Eigene Nutzung; Entscheidung vom 10.11.2026 (CR-01) |
+| US-11 | EP-05 | G-01.3 | SH-01 | Eigene Nutzung |
+| US-12, US-14 | EP-08 | G-04.1 | SH-01 | Eigene Nutzung; Entscheidung vom 26.11.2026 (CR-02) |
+| US-13 | EP-09 | G-04.2 | SH-01 | Eigene Nutzung; Oberflächenentwurf vom 29.10.2026 |
+| US-16 | EP-10 | G-05 | SH-01, SH-04, SH-07 | Eigene Beobachtung: Mails der Lehrenden gehören zu einem Modul (29.10.2026) |
+| US-17 | EP-11 | G-01.3 | SH-01 | Oberflächenentwurf vom 29.10.2026 |
+| NFR-01 | – | G-02.1 | SH-05 | RB-08 |
+| NFR-02, NFR-03 | – | G-02.2, G-02.3 | SH-04, SH-06 | RB-04 |
+| NFR-04 | – | G-03.2 | SH-01 | Nachvollziehbarkeit von Suchtreffern |
+| NFR-05, NFR-06 | – | G-01.2, G-01 | SH-01 | Eigene Nutzung |
+| NFR-07 | – | G-00 | SH-01 | Erstnutzung ohne Vorkenntnisse |
+| NFR-08 | – | G-01 | SH-05 | RB-03 |
+
 ## Funktionale Anforderungen
 
 | Anforderung | UC | Architektur | Entwurf | Code | Tests |

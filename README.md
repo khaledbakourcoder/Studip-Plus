@@ -96,7 +96,7 @@ docs/                    Anforderungen, Architektur, Entwurf, Implementierung, T
 
 | Bereich | Einstieg |
 |---|---|
-| Anforderungen | [Vision](docs/requirements/01-vision.md), [Stakeholder](docs/requirements/07-stakeholder.md), [Use Cases](docs/requirements/08-use-cases.md), [User Stories](docs/requirements/04-user-stories.md), [NFR](docs/requirements/05-nfr.md), [MVP](docs/requirements/06-mvp.md) |
+| Anforderungen | [Vision](docs/requirements/01-vision.md), [Stakeholder](docs/requirements/07-stakeholder.md), [Use Cases](docs/requirements/08-use-cases.md), [User Stories](docs/requirements/04-user-stories.md), [NFR](docs/requirements/05-nfr.md), [MVP](docs/requirements/06-mvp.md), [Kontext, Randbedingungen, Annahmen](docs/requirements/09-kontext-randbedingungen-annahmen.md) |
 | Architektur | [Architekturstil](docs/architecture/01-architekturstil.md), [Komponenten](docs/architecture/02-komponenten.md), [ADRs](docs/architecture/adr/), [ADR ↔ NFR](docs/architecture/04-adr-nfr-zuordnung.md) |
 | Entwurf | [Klassendiagramm](docs/design/01-klassendiagramm.md), [Sequenzdiagramme](docs/design/02-sequenzdiagramme.md), [Datenmodell](docs/design/03-datenmodell.md), [Entwurfsprinzipien](docs/design/04-entwurfsprinzipien.md) |
 | Implementierung | [Coding-Standard](docs/implementation/coding-standard.md) |
