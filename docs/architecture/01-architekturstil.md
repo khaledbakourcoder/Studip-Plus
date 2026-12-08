@@ -24,7 +24,7 @@ Die Treiber sind die nichtfunktionalen Anforderungen aus [05-nfr.md](../requirem
 | Zuverlässigkeit – Wiederherstellbarkeit | NFR-06 Konsistenz bei Sync-Abbruch | mittel |
 | Benutzbarkeit – Erlernbarkeit | NFR-07 Erster Sync in wenigen Schritten | mittel |
 | Leistungseffizienz – Ressourcennutzung | NFR-08 Begrenzte Last auf Stud.IP | mittel |
-| Wartbarkeit – Änderbarkeit | Änderungsanforderung am 13.11.2026 (Projektaufgabe) | hoch |
+| Wartbarkeit – Änderbarkeit | Eigene Änderungen CR-01 bis CR-03 ([change-request.md](../change-request.md)); die angekündigte Änderung des Lehrenden wurde am 01.12.2026 abgesagt | hoch |
 
 ## 2. Qualitätsszenarien
 

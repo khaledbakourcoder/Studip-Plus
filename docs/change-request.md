@@ -2,9 +2,13 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
-> Angelegt am 30.11.2026. Die Projektaufgabe verlangt, eine Änderung an den Anforderungen (Ausgabe am 13.11.2026) mit Impact-Analyse durch alle Artefakte zu ziehen.
->
-> **Hinweis für den Projektbearbeiter:** Falls die am 13.11.2026 vom Lehrenden ausgegebene Änderung inhaltlich eine andere ist als CR-02, ist ihr Wortlaut unten bei „Auslöser“ einzutragen und die Analyse entsprechend anzupassen. Die hier dokumentierten Änderungen sind die, die tatsächlich im Repository durchgezogen wurden.
+> Angelegt am 30.11.2026, ergänzt am 08.12.2026 (#33).
+
+## Änderungsanforderung des Lehrenden (angekündigt für den 13.11.2026)
+
+Die Projektaufgabe kündigte für den 13.11.2026 eine Änderung an den Anforderungen an. Am 01.12.2026 hat Prof. Petersen sie per Stud.IP-Nachricht („[Software Engineering] – Änderungsanforderungen“) abgesagt. Sinngemäß: Es gibt keine Änderungsanforderungen, die Projekte laufen mit den gegebenen Anforderungen weiter, und der Umgang mit Änderungsanforderungen ist nicht Teil der Bewertung.
+
+Eine Impact-Analyse für eine Änderung des Lehrenden entfällt deshalb. Dieses Dokument hält stattdessen die drei Änderungen fest, die im Projekt selbst entschieden und durch die Artefakte gezogen wurden (CR-01 bis CR-03).
 
 Vorgehen nach dem Kursbuch (Änderungsmanagement, Traceability): (1) Änderung beschreiben, (2) betroffene Artefakte über die [Traceability-Matrix](traceability.md) bestimmen, (3) Aufwand und Risiko abschätzen, (4) entscheiden, (5) umsetzen und (6) bis zum Test nachweisen.
 
