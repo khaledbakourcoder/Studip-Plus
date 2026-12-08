@@ -1,3 +1,9 @@
+/**
+ * Wurzel-Layout der Oberfläche (docs/design/05-oberflaeche.md).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Rahmen } from "./_komponenten/rahmen";

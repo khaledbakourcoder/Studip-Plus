@@ -1,6 +1,9 @@
 /**
  * Volltextsuche mit SQLite FTS5 und BM25-Rangfolge (ADR-06, Adapter für ISearchIndex).
  * Tabellen: `abschnitt` und `abschnitt_fts`.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { QuellenTyp, tokensSchaetzen } from "../domaene/modelle";
@@ -68,6 +71,7 @@ type TrefferZeile = {
   gesendet: string | null;
 };
 
+/** Adapter für `ISearchIndex`: Volltextsuche mit SQLite FTS5 (ADR-06). */
 export class Fts5Suchindex implements ISearchIndex {
   constructor(private readonly db: Datenbank) {}
 

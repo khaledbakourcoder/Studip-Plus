@@ -1,3 +1,9 @@
+/**
+ * Liste der Neuigkeiten mit Gruppierung nach Modul oder Zeit und „Als gelesen markieren“ (US-11, US-16).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import type { CSSProperties } from "react";

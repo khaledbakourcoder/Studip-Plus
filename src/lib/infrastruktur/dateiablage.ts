@@ -1,6 +1,9 @@
 /**
  * Lokale Ablage der Originaldateien und ihrer Markdown-Fassungen (ADR-03, Adapter für IFileStore).
  * Struktur: `<Wurzel>/<Kurs>/<Ordner>/<Datei>` (US-04 AK1).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { spawn } from "node:child_process";
@@ -27,6 +30,7 @@ export function bereinigterName(name: string): string {
   return sauber.slice(0, 150);
 }
 
+/** Öffnet einen Pfad mit dem Standardprogramm; in Tests ersetzbar. */
 export type Oeffner = (pfad: string) => void;
 
 /** Öffnet Datei oder Ordner mit dem Standardprogramm des Betriebssystems (US-17 AK4, AK5). */
@@ -41,6 +45,7 @@ export function mitStandardprogrammOeffnen(pfad: string): void {
   spawn(/*turbopackIgnore: true*/ befehl, argumente, { detached: true, stdio: "ignore" }).unref();
 }
 
+/** Adapter für `IFileStore`: speichert Kursdateien unter dem Datenordner, nie außerhalb (ADR-03). */
 export class LokaleDateiablage implements IFileStore {
   readonly wurzel: string;
 

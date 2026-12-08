@@ -1,5 +1,8 @@
 /**
  * AufbereitungService: Dateien und Texte in Abschnitte teilen und indizieren (US-07, ADR-06).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { DateiStatus, MAX_TOKENS_ABSCHNITT, QuellenTyp, ZEICHEN_PRO_TOKEN, tokensSchaetzen } from "../domaene/modelle";
@@ -65,6 +68,7 @@ export function abschnitteBilden(seiten: Seite[], maxTokens = MAX_TOKENS_ABSCHNI
   return ergebnis;
 }
 
+/** Wandelt Dateien und Texte in Abschnitte um und legt sie im Suchindex ab (US-07, EP-03). */
 export class AufbereitungService {
   constructor(
     private readonly converter: IConverter,

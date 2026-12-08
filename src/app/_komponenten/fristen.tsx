@@ -1,3 +1,9 @@
+/**
+ * Fristenliste mit Abhaken sowie Formular zum Eintragen, Ändern und Löschen eigener Fristen (US-12, US-14).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useEffect, useState } from "react";

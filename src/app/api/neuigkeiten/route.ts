@@ -1,3 +1,9 @@
+/**
+ * Route Handler für die Neuigkeiten über alle Module (US-11, US-16).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln, quellenTyp } from "@/lib/steuerung/api";
 

@@ -1,6 +1,9 @@
 /**
  * UebersichtService: Daten für das Dashboard „Mein Tag“ und die Navigation
  * (US-11 AK1, US-12 AK1/AK3, US-13, US-16 AK4/AK7).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { istAbgabetermin } from "../domaene/fristen";
@@ -11,6 +14,7 @@ import type { FristenService, FristMitModul } from "./fristen";
 import type { NachrichtenService } from "./nachrichten";
 import type { Uhr } from "./sync";
 
+/** Zeile der Modulliste auf „Mein Tag“ mit Zählern und nächster Frist. */
 export interface ModulZeile {
   modul: Modul;
   /** Ungelesene Einträge (US-11 AK1) */
@@ -23,6 +27,7 @@ export interface ModulZeile {
   details: ModulDetails;
 }
 
+/** Inhalt des Dashboards „Mein Tag“ (UC-06). */
 export interface MeinTag {
   jetzt: Date;
   termine: TerminMitModul[];
@@ -36,6 +41,7 @@ export interface MeinTag {
   letzterSync: Date | null;
 }
 
+/** Anwendungsfall Tag überblicken (UC-06, US-13): stellt Termine, Module, Fristen und Neuigkeiten zusammen. */
 export class UebersichtService {
   constructor(
     private readonly repo: IRepository,

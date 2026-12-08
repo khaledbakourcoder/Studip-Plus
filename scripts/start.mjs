@@ -8,6 +8,9 @@
  *   npm run dev[:demo]      Entwicklungsserver mit Hot Reload
  *
  * Optionen (nach `--`): --neu (Demo-Daten leeren), --port <n>, --daten <ordner>, --kein-browser
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { spawn, spawnSync } from "node:child_process";

@@ -1,3 +1,9 @@
+/**
+ * Route Handler für die Volltextsuche (US-09, NFR-04).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln, dateiDarstellen, trefferDarstellen } from "@/lib/steuerung/api";
 

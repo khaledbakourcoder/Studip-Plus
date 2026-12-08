@@ -1,3 +1,9 @@
+/**
+ * Anmeldeformular mit Benutzername und Passwort; startet nach Erfolg den ersten Sync (US-01, US-02, NFR-07).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useState } from "react";

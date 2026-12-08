@@ -4,6 +4,9 @@
  * Wandelt Fachfehler in HTTP-Statuscodes und deutsche Meldungen um und schützt die
  * lokale API vor Anfragen fremder Webseiten (nur 127.0.0.1/localhost, ändernde Aufrufe
  * nur vom eigenen Ursprung).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import {
@@ -14,7 +17,7 @@ import {
   StudIPNichtErreichbar,
   SyncLaeuftBereits,
 } from "../domaene/fehler";
-import { QuellenTyp, ausschnitt, quelleBeschreiben } from "../domaene/modelle";
+import { QuellenTyp, ausschnitt, groesseLesbar, quelleBeschreiben } from "../domaene/modelle";
 import type { Treffer } from "../domaene/modelle";
 import type { DateiMitOrt } from "../domaene/schnittstellen";
 import { textstatus } from "../anwendung/dateien";
@@ -91,6 +94,7 @@ export async function koerper<T extends object>(anfrage: Request): Promise<Parti
   }
 }
 
+/** Prüft einen Wert aus der Anfrage und gibt den passenden Quellentyp oder `null` zurück. */
 export function quellenTyp(wert: unknown): QuellenTyp | null {
   return Object.values(QuellenTyp).includes(wert as QuellenTyp) ? (wert as QuellenTyp) : null;
 }
@@ -112,6 +116,7 @@ export function trefferDarstellen(t: Treffer) {
   };
 }
 
+/** Wandelt eine Datei mit Ort in die JSON-Form der API. */
 export function dateiDarstellen(e: DateiMitOrt) {
   return {
     id: e.datei.id,
@@ -122,13 +127,16 @@ export function dateiDarstellen(e: DateiMitOrt) {
     status: e.datei.status,
     textstatus: textstatus(e.datei),
     groesse: e.datei.groesse,
+    groesseText: groesseLesbar(e.datei.groesse),
     chdate: e.datei.chdate,
     lokal: e.datei.lokalerPfad !== null,
   };
 }
 
+/** JSON-Form einer Datei in der API. */
 export type DateiDarstellung = ReturnType<typeof dateiDarstellen>;
 
+/** JSON-Form eines Ordners im Ordnerbaum der API. */
 export interface OrdnerDarstellung {
   id: string;
   name: string;
@@ -137,6 +145,7 @@ export interface OrdnerDarstellung {
   unterordner: OrdnerDarstellung[];
 }
 
+/** Wandelt den Ordnerbaum in die JSON-Form der API. */
 export function baumDarstellen(knoten: OrdnerKnoten[]): OrdnerDarstellung[] {
   return knoten.map((k) => ({
     id: k.id,

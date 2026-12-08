@@ -1,6 +1,9 @@
 /**
  * Zugangsdaten nur im Schlüsselbund des Betriebssystems (ADR-04, NFR-01).
  * Unter Windows ist das die Anmeldeinformationsverwaltung (US-02 AK1).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { createRequire } from "node:module";

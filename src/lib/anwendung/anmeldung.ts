@@ -3,16 +3,21 @@
  *
  * Das Passwort geht nur an Stud.IP und in den Schlüsselbund. In der Datenbank stehen nur
  * Benutzername und Anzeigename, keine Geheimnisse.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import type { Person } from "../domaene/modelle";
 import type { ICredentials, IRepository, IStudIP, StudIPFabrik } from "../domaene/schnittstellen";
 
+/** Ob jemand angemeldet ist und unter welchem Namen (US-02 AK3). */
 export interface AnmeldeStatus {
   angemeldet: boolean;
   name: string | null;
 }
 
+/** Anwendungsfall Anmelden und Abmelden (UC-01, UC-09): prüft die Zugangsdaten bei Stud.IP und legt sie im Schlüsselbund ab (US-01 bis US-03, NFR-01). */
 export class AnmeldeService {
   constructor(
     private readonly fabrik: StudIPFabrik,

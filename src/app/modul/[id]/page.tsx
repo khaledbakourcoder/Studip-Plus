@@ -1,3 +1,9 @@
+/**
+ * Seite eines Moduls: Suche im Modul und Seitenleiste mit Aktuell, Fristen und Dateien (US-09, US-11, US-12, US-17).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { use, useState } from "react";

@@ -1,6 +1,9 @@
 /**
  * Spalten der Zeitleiste (US-13, BUG-09): Termine, die sich zeitlich überschneiden,
  * stehen nebeneinander statt übereinander. Reine Funktion ohne React, damit sie testbar ist.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 /** Was die Spaltenberechnung von einem Termin braucht. */

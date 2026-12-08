@@ -3,6 +3,9 @@
  *
  * PDF liest `unpdf` (pdf.js) seitenweise; PPTX, DOCX und XLSX sind ZIP-Archive mit XML,
  * die `jszip` öffnet. So bleiben Seiten- und Foliengrenzen erhalten (US-07 AK2, ADR-10).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import fs from "node:fs";
@@ -94,6 +97,7 @@ export async function pdfZuSeiten(inhalt: Uint8Array): Promise<Seite[]> {
   return text.map((t, i) => ({ nummer: i + 1, text: t }));
 }
 
+/** Adapter für `IConverter`: liest PDF mit `unpdf` und Office-Dateien mit `jszip` seitenweise (ADR-10). */
 export class DateiConverter implements IConverter {
   async zuSeiten(pfad: string): Promise<Seite[]> {
     const typ = endung(pfad);

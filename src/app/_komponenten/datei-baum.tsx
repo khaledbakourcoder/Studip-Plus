@@ -1,3 +1,9 @@
+/**
+ * Ordnerbaum der Dateien eines Moduls mit Filter, Status und Öffnen (US-17).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useState } from "react";
@@ -19,14 +25,6 @@ const STATUS_KURZ: Record<string, { text: string; art: string } | undefined> = {
 function dateityp(name: string): string {
   const punkt = name.lastIndexOf(".");
   return punkt > 0 ? name.slice(punkt + 1).toUpperCase().slice(0, 4) : "?";
-}
-
-/** Dateigröße lesbar, z. B. „1,4 MB“. */
-function groesse(bytes: number): string {
-  if (!bytes) return "";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 ** 2) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / 1024 ** 2).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB`;
 }
 
 function gesamt(o: OrdnerInfo): number {
@@ -64,7 +62,7 @@ function DateiZeile({ datei }: { datei: DateiInfo }) {
         )}
       </span>
       <span className="datei-meta">
-        <span>{groesse(datei.groesse)}</span>
+        <span>{datei.groesseText}</span>
         <span>{datei.chdate ? datum(datei.chdate) : ""}</span>
       </span>
     </li>

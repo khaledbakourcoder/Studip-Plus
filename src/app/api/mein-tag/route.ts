@@ -1,3 +1,9 @@
+/**
+ * Route Handler für das Dashboard „Mein Tag“ (US-11, US-12 AK3, US-13, US-16 AK7).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln } from "@/lib/steuerung/api";
 

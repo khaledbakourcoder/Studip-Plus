@@ -10,7 +10,7 @@
 
 Das Diagramm zeigt die zentralen Klassen und Schnittstellen nach Schichten (Notation UML, Kursbuch Kapitel 4). Fachobjekte sind in TypeScript `interface`s ohne Verhalten; ihre Regeln stehen als reine Funktionen im selben Modul der Domäne (z. B. `dateiHatSichGeaendert`, `istDringend`). Im Diagramm sind diese Funktionen als Operationen des Fachobjekts gezeigt, zu dem sie gehören. Das Fachobjekt selbst ist dabei der erste Parameter und fällt im Diagramm weg. Funktionen, die kein einzelnes Objekt bearbeiten, sind statisch (unterstrichen, in Mermaid mit `$`).
 
-Nicht gezeigt sind Konstanten (z. B. `MAX_DATEIGROESSE`, `SIGNAL_TAGE`), reine Hilfsfunktionen für Text und Anzeige (`tokensSchaetzen`, `endung`, `herkunftText`, `tageKurz`) und die Rückgabetypen der Dienste (`AnmeldeStatus`, `SyncFortschritt`, `OrdnerKnoten`, `FristMitModul`, `ModulZeile`, `MeinTag`, `NeuigkeitenFilter`). Diese sind Datenstrukturen ohne Verhalten und stehen in der Datei des jeweiligen Dienstes.
+Nicht gezeigt sind Konstanten (z. B. `MAX_DATEIGROESSE`, `SIGNAL_TAGE`), reine Hilfsfunktionen für Text und Anzeige (`tokensSchaetzen`, `endung`, `tageKurz`) und die Rückgabetypen der Dienste (`AnmeldeStatus`, `SyncFortschritt`, `OrdnerKnoten`, `FristMitModul`, `ModulZeile`, `MeinTag`, `NeuigkeitenFilter`). Diese sind Datenstrukturen ohne Verhalten und stehen in der Datei des jeweiligen Dienstes.
 
 **Stereotypen:** `<<entity>>` Fachobjekt, das in der Datenbank gespeichert wird; `<<value>>` Wertobjekt ohne eigene Identität; `<<control>>` Anwendungsdienst, der einen Anwendungsfall steuert; `<<adapter>>` Infrastrukturklasse, die eine Schnittstelle der Domäne umsetzt; `<<interface>>` und `<<enumeration>>` wie in UML. Multiplizitäten und Rollennamen der Assoziationen folgen dem Datenbankschema (`src/lib/infrastruktur/schema.ts`).
 
@@ -307,7 +307,6 @@ classDiagram
         +gleicherInhaltIndiziert(inhaltHash: string, modulId: string, ausserDateiId: string) boolean
         +termineErsetzen(kursId: string, termine: Termin[])
         +termineZwischen(von: Date, bis: Date) TerminMitModul[]
-        +termineDesKurses(kursId: string) Termin[]
         +kommendeTermine(modulId: string, ab: Date, anzahl: number) Termin[]
         +ankuendigungSpeichern(ankuendigung: Ankuendigung, alsGelesen: boolean) boolean
         +nachrichtSpeichern(nachricht: Nachricht) boolean
@@ -466,7 +465,6 @@ classDiagram
         -abrufen: fetch
         -kopf: Record~string, string~
         -begrenzer: Begrenzer
-        +anfragen: number
         +nutzer() Promise~Person~
         +semester() Promise~Semester[]~
         +kurse(nutzerId: string) Promise~Kurs[]~

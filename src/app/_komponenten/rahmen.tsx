@@ -1,3 +1,9 @@
+/**
+ * Rahmen der Oberfläche: Navigation, Sync-Anzeige und Statusabfrage (US-03, US-04, US-12 AK3).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import Link from "next/link";

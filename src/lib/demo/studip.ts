@@ -4,6 +4,9 @@
  * Die Welt ändert sich beim zweiten Sync: eine neue Datei, eine geänderte Datei, eine neue
  * Ankündigung, eine neue Nachricht und eine neue Abgabe. So lassen sich US-05, US-11 und
  * US-12 ausprobieren.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { AnmeldungFehlgeschlagen } from "../domaene/fehler";

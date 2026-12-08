@@ -1,3 +1,9 @@
+/**
+ * Zeitleiste „Heute“ mit den Veranstaltungen des Tages (US-13).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useEffect, useState } from "react";

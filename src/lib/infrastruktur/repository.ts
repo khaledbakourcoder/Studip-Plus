@@ -2,10 +2,13 @@
  * Repository für Fachobjekte und Sync-Zustand (Entwurfsmuster Repository, ADR-03).
  *
  * Dienste kennen nur `IRepository`. SQL steht ausschließlich hier und im Suchindex.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import type { Frist, FristHerkunft } from "../domaene/fristen";
-import { QuellenTyp, endung, modulFuerNachricht } from "../domaene/modelle";
+import { QuellenTyp, endung, groesseLesbar, modulFuerNachricht, modulIdVon } from "../domaene/modelle";
 import type { DateiStatus } from "../domaene/modelle";
 import type {
   Ankuendigung,
@@ -32,12 +35,6 @@ import { ausText, zuText } from "./datenbank";
 import type { Datenbank } from "./datenbank";
 
 type Zeile = Record<string, unknown>;
-
-/** Dateigröße für die Anzeige, z. B. „1,2 MB“ oder „34 KB“. */
-export function groesseLesbar(groesse: number): string {
-  if (groesse >= 1024 * 1024) return `${(groesse / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
-  return `${Math.max(1, Math.round(groesse / 1024))} KB`;
-}
 
 function text(wert: unknown): string | null {
   return wert === null || wert === undefined ? null : String(wert);
@@ -95,6 +92,7 @@ const TABELLE_FUER_TYP: Record<QuellenTyp, string> = {
   [QuellenTyp.NACHRICHT]: "nachricht",
 };
 
+/** Adapter für `IRepository`: speichert alle Fachobjekte in SQLite (ADR-03). Bekannter Code-Smell „Large Class“, siehe Coding-Standard §8. */
 export class SqliteRepository implements IRepository {
   constructor(private readonly db: Datenbank) {}
 
@@ -165,7 +163,7 @@ export class SqliteRepository implements IRepository {
 
   /** Speichert den Kurs und legt im MVP ein gleichnamiges Modul an (US-08 AK1). */
   kursSpeichern(kurs: Kurs): void {
-    const modulId = kurs.modulId ?? kurs.id;
+    const modulId = modulIdVon(kurs);
     this.transaktion(() => {
       this.db.ausfuehren(
         "INSERT INTO modul (id, name) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET name = excluded.name",
@@ -337,10 +335,6 @@ export class SqliteRepository implements IRepository {
         zuText(bis),
       )
       .map((z) => ({ termin: zuTermin(z), modulId: String(z.modul_id), modulName: String(z.modul_name) }));
-  }
-
-  termineDesKurses(kursId: string): Termin[] {
-    return this.db.alle<Zeile>("SELECT * FROM termin WHERE kurs_id = ? ORDER BY beginn", kursId).map(zuTermin);
   }
 
   kommendeTermine(modulId: string, ab: Date, anzahl: number): Termin[] {

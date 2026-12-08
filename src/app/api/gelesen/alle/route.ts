@@ -1,3 +1,9 @@
+/**
+ * Route Handler für „Alle als gelesen markieren“ (US-11 AK5, AK6).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln, koerper, quellenTyp } from "@/lib/steuerung/api";
 

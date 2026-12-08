@@ -1,3 +1,9 @@
+/**
+ * Startseite „Mein Tag“ (US-09 AK5, US-11, US-12 AK3, US-13, US-16 AK7).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import Link from "next/link";

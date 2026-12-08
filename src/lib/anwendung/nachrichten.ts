@@ -1,6 +1,9 @@
 /**
  * NachrichtenService: Neuigkeiten, Nachrichten beim Modul und Lesestatus (US-11, US-16).
  * „Gelesen“ gilt nur in der App; an Stud.IP ändert sich nichts.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { QuellenTyp } from "../domaene/modelle";
@@ -8,6 +11,7 @@ import type { Neuigkeit } from "../domaene/modelle";
 import type { IRepository } from "../domaene/schnittstellen";
 import type { Uhr } from "./sync";
 
+/** Filter der Neuigkeiten nach Modul, Art und Lesestatus (US-11 AK4). */
 export interface NeuigkeitenFilter {
   modulId?: string | null;
   typ?: QuellenTyp | null;
@@ -16,6 +20,7 @@ export interface NeuigkeitenFilter {
   nurAllgemein?: boolean;
 }
 
+/** Anwendungsfall Neuigkeiten lesen (UC-07, US-11, US-16): Liste und Lesestatus. */
 export class NachrichtenService {
   constructor(
     private readonly repo: IRepository,

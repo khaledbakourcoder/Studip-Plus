@@ -4,6 +4,9 @@
  * Verbirgt Basic Auth, Paginierung über `links.next` und das JSON:API-Format; nach außen
  * gibt es nur Fachobjekte. Der Client sendet nur GET-Anfragen (Stud.IP wird nie geändert)
  * und höchstens 4 gleichzeitig (NFR-08).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { AnmeldungFehlgeschlagen, StudIPFehler, StudIPNichtErreichbar } from "../domaene/fehler";
@@ -84,6 +87,7 @@ export class Begrenzer {
   }
 }
 
+/** Einstellungen des Stud.IP-Clients; Tests setzen eigene Adresse und `fetch`. */
 export interface StudIPClientOptionen {
   basisUrl?: string;
   fetch?: typeof fetch;
@@ -96,7 +100,6 @@ export class StudIPClient implements IStudIP {
   private readonly abrufen: typeof fetch;
   private readonly kopf: Record<string, string>;
   private readonly begrenzer: Begrenzer;
-  anfragen = 0;
 
   constructor(benutzer: string, passwort: string, optionen: StudIPClientOptionen = {}) {
     this.basisUrl = optionen.basisUrl ?? BASIS_URL;
@@ -120,7 +123,6 @@ export class StudIPClient implements IStudIP {
       } catch (fehler) {
         throw new StudIPNichtErreichbar(fehler instanceof Error ? fehler.message : undefined);
       }
-      this.anfragen += 1;
       if (antwort.status === 401) throw new AnmeldungFehlgeschlagen();
       if (antwort.status >= 400) throw new StudIPFehler(antwort.status, pfad.split("?")[0]);
       return antwort;

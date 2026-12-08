@@ -4,6 +4,9 @@
  *
  * Als TypeScript-Konstante statt als .sql-Datei, damit Next.js das Schema mitbündelt.
  * Eine Kopie für die Dokumentation liegt in docs/design/schema.sql.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 export const SCHEMA = `
 PRAGMA foreign_keys = ON;

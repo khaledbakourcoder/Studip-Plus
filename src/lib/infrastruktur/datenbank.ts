@@ -3,6 +3,9 @@
  *
  * better-sqlite3 arbeitet synchron. Da Node.js nur einen Thread für JavaScript hat,
  * braucht es keine Sperre wie früher in Python; Transaktionen lassen sich schachteln.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import BetterSqlite3 from "better-sqlite3";
@@ -15,10 +18,12 @@ export function zuText(zeitpunkt: Date | null | undefined): string | null {
   return zeitpunkt.toISOString().replace(/\.\d{3}Z$/, "Z");
 }
 
+/** Wandelt einen gespeicherten ISO-Text in ein Datum, leer in `null`. */
 export function ausText(text: string | null | undefined): Date | null {
   return text ? new Date(text) : null;
 }
 
+/** Verbindung zur SQLite-Datenbank mit WAL-Modus, Schema und verschachtelbaren Transaktionen (ADR-03). */
 export class Datenbank {
   readonly verbindung: Database;
   private tiefe = 0;

@@ -4,10 +4,19 @@
  * Die Domäne hängt von keiner anderen Schicht ab (Architekturtest
  * tests/architektur/abhaengigkeiten.test.ts). Zeitpunkte sind `Date`-Objekte,
  * gespeichert werden sie als ISO-8601-Text in UTC.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
+/** Bytes in einem Kilobyte (Binärpräfix, wie Stud.IP und Dateimanager anzeigen). */
+export const BYTES_PRO_KB = 1024;
+/** Bytes in einem Megabyte. */
+export const BYTES_PRO_MB = BYTES_PRO_KB * BYTES_PRO_KB;
+/** Millisekunden eines Tages mit 24 Stunden. */
+export const MS_PRO_TAG = 86_400_000;
 /** US-04 AK4: größere Dateien werden übersprungen. */
-export const MAX_DATEIGROESSE = 50 * 1024 * 1024;
+export const MAX_DATEIGROESSE = 50 * BYTES_PRO_MB;
 /** ADR-06: so groß ist ein Abschnitt im Suchindex höchstens (geschätzte Token). */
 export const MAX_TOKENS_ABSCHNITT = 400;
 /** Faustwert für deutschen Text: knapp 3 Zeichen je Token. */
@@ -24,6 +33,7 @@ export const UNTERSTUETZTE_ENDUNGEN: Readonly<Record<string, string>> = {
 };
 const UNTERSTUETZTE_MIME = new Set(Object.values(UNTERSTUETZTE_ENDUNGEN));
 
+/** Status einer Datei nach dem Sync (US-05, US-11, US-17 AK3). */
 export enum DateiStatus {
   NEU = "NEU",
   AKTUELL = "AKTUELL",
@@ -33,6 +43,7 @@ export enum DateiStatus {
   UEBERSPRUNGEN = "UEBERSPRUNGEN",
 }
 
+/** Art einer Quelle in Suche und Neuigkeiten. */
 export enum QuellenTyp {
   DATEI = "DATEI",
   ANKUENDIGUNG = "ANKUENDIGUNG",
@@ -50,6 +61,7 @@ export function endung(name: string): string {
   return punkt > 0 ? name.slice(punkt).toLowerCase() : "";
 }
 
+/** Semester aus Stud.IP mit Beginn und Ende. */
 export interface Semester {
   id: string;
   titel: string;
@@ -58,11 +70,13 @@ export interface Semester {
   istAktuell: boolean;
 }
 
+/** Modul, zu dem ein oder mehrere Kurse gehören (US-08). */
 export interface Modul {
   id: string;
   name: string;
 }
 
+/** Veranstaltung aus Stud.IP. */
 export interface Kurs {
   id: string;
   titel: string;
@@ -75,6 +89,7 @@ export interface Kurs {
   modulId?: string | null;
 }
 
+/** Person aus Stud.IP, z. B. Lehrende oder Absender einer Nachricht. */
 export interface Person {
   id: string;
   name: string | null;
@@ -83,11 +98,13 @@ export interface Person {
 /** Rolle einer lehrenden Person im Kurs. */
 export type Lehrrolle = "dozent" | "tutor";
 
+/** Person mit ihrer Rolle in einem Kurs. */
 export interface Lehrende {
   personId: string;
   rolle: Lehrrolle;
 }
 
+/** Ordner im Dateibereich eines Kurses. */
 export interface Ordner {
   id: string;
   kursId: string;
@@ -98,6 +115,7 @@ export interface Ordner {
   dateiAnzahl: number | null;
 }
 
+/** Datei aus Stud.IP mit lokalem Speicherort und Status (US-04 bis US-07). */
 export interface Datei {
   /** file-ref-ID aus Stud.IP */
   id: string;
@@ -118,6 +136,7 @@ export interface Datei {
   gelesenAm: Date | null;
 }
 
+/** Veranstaltungstermin eines Kurses (US-13). */
 export interface Termin {
   id: string;
   kursId: string;
@@ -130,6 +149,7 @@ export interface Termin {
   faelltAus: boolean;
 }
 
+/** Ankündigung eines Kurses (US-11). */
 export interface Ankuendigung {
   id: string;
   kursId: string;
@@ -139,6 +159,7 @@ export interface Ankuendigung {
   gelesenAm: Date | null;
 }
 
+/** Stud.IP-Nachricht an die angemeldete Person (US-16). */
 export interface Nachricht {
   id: string;
   betreff: string;
@@ -187,6 +208,7 @@ export interface Neuigkeit {
   text: string;
 }
 
+/** Zähler und Hinweise eines Sync-Laufs (US-04, US-05). */
 export interface SyncErgebnis {
   neu: number;
   geaendert: number;
@@ -198,6 +220,7 @@ export interface SyncErgebnis {
   hinweise: string[];
 }
 
+/** Neues Sync-Ergebnis mit allen Zählern auf null. */
 export function leeresSyncErgebnis(): SyncErgebnis {
   return { neu: 0, geaendert: 0, entfernt: 0, uebersprungen: 0, nichtLesbar: 0, kurse: 0, nachrichten: 0, hinweise: [] };
 }
@@ -235,6 +258,7 @@ export function dateiHatSichGeaendert(neu: Datei, alt: Datei): boolean {
   );
 }
 
+/** Ob die Datei durchsuchbar gemacht werden kann, nach Endung oder MIME-Typ (US-07). */
 export function dateiIstUnterstuetzt(datei: Pick<Datei, "name" | "mimeTyp">): boolean {
   return endung(datei.name) in UNTERSTUETZTE_ENDUNGEN || UNTERSTUETZTE_MIME.has(datei.mimeTyp ?? "");
 }
@@ -247,6 +271,7 @@ export function ausschlussgrund(datei: Pick<Datei, "name" | "mimeTyp" | "herunte
   return null;
 }
 
+/** Ob eine Datei seit dem letzten Lesen neu oder geändert ist (US-11). */
 export function istNeuOderGeaendert(datei: Pick<Datei, "status">): boolean {
   return datei.status === DateiStatus.NEU || datei.status === DateiStatus.GEAENDERT;
 }
@@ -295,4 +320,17 @@ export function modulFuerNachricht<T extends { name: string }>(betreff: string, 
   // Bei mehreren Treffern der längste Name, damit „Datenbanksysteme 2“ vor „Datenbanksysteme“ gewinnt
   passend.sort((a, b) => b.name.length - a.name.length);
   return passend[0] ?? kandidaten[0] ?? null;
+}
+
+/** Dateigröße für die Anzeige, z. B. „512 B“, „34 KB“ oder „1,4 MB“; 0 ergibt einen leeren Text (US-11, US-17). */
+export function groesseLesbar(bytes: number): string {
+  if (!bytes) return "";
+  if (bytes < BYTES_PRO_KB) return `${bytes} B`;
+  if (bytes < BYTES_PRO_MB) return `${Math.round(bytes / BYTES_PRO_KB)} KB`;
+  return `${(bytes / BYTES_PRO_MB).toFixed(1).replace(".", ",")} MB`;
+}
+
+/** Modul eines Kurses; im MVP ist jeder Kurs sein eigenes Modul (US-08 AK1). */
+export function modulIdVon(kurs: Pick<Kurs, "id" | "modulId">): string {
+  return kurs.modulId ?? kurs.id;
 }
