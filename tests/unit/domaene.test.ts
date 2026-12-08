@@ -40,6 +40,7 @@ const alle = new Map([sose, wise].map((s) => [s.id, s]));
 describe("TC-U01 ausschlussgrund (US-04 AK4)", () => {
   it.each([
     ["unterstützte PDF", datei(), null],
+    ["50 MB − 1 Byte (Grenznachbar)", datei({ groesse: MAX_DATEIGROESSE - 1 }), null],
     ["genau 50 MB (Grenzwert)", datei({ groesse: MAX_DATEIGROESSE }), null],
     ["50 MB + 1 Byte (Grenzwert)", datei({ groesse: MAX_DATEIGROESSE + 1 }), "größer als 50 MB"],
     ["nicht herunterladbar", datei({ herunterladbar: false }), "nicht herunterladbar"],
@@ -99,6 +100,7 @@ describe("TC-U05 Quellenangabe (NFR-04, US-09 AK3)", () => {
 
 describe("TC-U06 Ausschnitt höchstens 300 Zeichen (US-09 AK3)", () => {
   it("kurzer Text bleibt, Zeilenumbrüche werden Leerzeichen", () => expect(ausschnitt("a\n\nb   c")).toBe("a b c"));
+  it("299 Zeichen bleiben unverändert (Grenznachbar)", () => expect(ausschnitt("x".repeat(299))).toBe("x".repeat(299)));
   it("genau 300 Zeichen (Grenzwert)", () => expect(ausschnitt("x".repeat(300))).toHaveLength(300));
   it("301 Zeichen werden gekürzt", () => {
     const a = ausschnitt("x".repeat(301));
