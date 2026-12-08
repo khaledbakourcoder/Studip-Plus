@@ -15,6 +15,8 @@ export default defineConfig({
       provider: "v8",
       include: ["src/lib/**/*.ts"],
       reporter: ["text-summary", "text"],
+      // Ausgangskriterium aus docs/testing/01-testkonzept.md, Abschnitt 5: C0 ≥ 85 %, C1 ≥ 80 %
+      thresholds: { statements: 85, lines: 85, branches: 80 },
     },
   },
 });
