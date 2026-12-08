@@ -86,3 +86,37 @@ Auslöser: Entscheidung des Projektbearbeiters, die App ohne KI weiterzuführen.
 - 154 Tests, alle bestanden (vorher 189). Gelöscht: Tests zu Ollama, Vektorsuche und Tutor. Neu oder angepasst: Inhaltssuche, API, Sync, Akzeptanz (20 Suchanfragen), Architektur.
 
 **Nicht geprüft:** Sync und Suche gegen das echte Stud.IP, Auswirkung auf die Traceability-Matrix (noch nicht angelegt), Impact-Analyse in `docs/change-request.md` (für die Änderungsanforderung vom 13.11.2026 vorgesehen).
+
+## Hinweis zu den Tags v0.1 bis v0.3
+
+Die Arbeit an Anforderungen, Architektur und Entwurf begann am 29.10.2026. Das Git-Repository wurde erst am 26.11.2026 angelegt. Die Dokumente wurden dabei je Meilenstein in einem eigenen Commit eingecheckt, und die Tags `v0.1`, `v0.2` und `v0.3` wurden nachträglich am selben Tag auf diese Commits gesetzt. Die Tags zeigen deshalb den Stand vom 26.11.2026 vor der Umbenennung: Arbeitstitel „StudIP-Tutor“, Python-Stack, KI-Funktionen bereits entfernt (10.11.2026). Die Git-Historie wurde nicht umgeschrieben.
+
+## [0.3.0] – 26.11.2026: Entwurf
+
+Tag `v0.3`, Commit `d91f730`.
+
+### Neu
+- Klassendiagramm der zentralen Module (`docs/design/01-klassendiagramm.md`).
+- Sequenzdiagramme für die Kern-Use-Cases (`02-sequenzdiagramme.md`).
+- Datenmodell und Datenbankschema (`03-datenmodell.md`, `07-datenbankschema.md`, `schema.sql`).
+- Angewandte Entwurfsprinzipien (`04-entwurfsprinzipien.md`), Oberfläche (`05-oberflaeche.md`) und Persona-Walkthrough (`06-persona-walkthrough.md`).
+
+## [0.2.0] – 26.11.2026: Architektur
+
+Tag `v0.2`, Commit `a1def2b`.
+
+### Neu
+- Schichtenarchitektur als Architekturstil mit Begründung (`docs/architecture/01-architekturstil.md`).
+- Komponenten- und Verteilungsdiagramm (`02-komponenten.md`, `03-verteilung.md`).
+- ADR-01 bis ADR-08 und ihre Zuordnung zu den nichtfunktionalen Anforderungen (`04-adr-nfr-zuordnung.md`). ADR-05, ADR-07 und ADR-08 stehen in diesem Stand bereits als verworfen (10.11.2026).
+
+## [0.1.0] – 26.11.2026: Anforderungen
+
+Tag `v0.1`, Commit `ad3fb2a`.
+
+### Neu
+- Produktvision (`docs/requirements/01-vision.md`) und Zielbaum (`02-ziele.md`).
+- Epics EP-01 bis EP-11 mit Priorität (`03-epics.md`).
+- User Stories US-01 bis US-19 mit Akzeptanzkriterien (`04-user-stories.md`).
+- Nichtfunktionale Anforderungen NFR-01 bis NFR-08 (`05-nfr.md`).
+- MVP-Schnitt (`06-mvp.md`).
