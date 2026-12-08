@@ -63,7 +63,7 @@ Schwere wie in [issues.md](issues.md): hoch, mittel, niedrig.
 | R-22 | Repository | keine CI, keine Definition of Done | Prozess | mittel | PR #52 (Issue #41) | behoben |
 | R-23 | Commit-Historie | nur wenige Commits mit Issue-Bezug, einige sehr große Commits, gemischte Sprache | Prozess | niedrig | ab 08.12.2026 kleine Commits auf Deutsch mit `(#n)`; alte Commits bleiben unverändert | Vorgehen geändert |
 | R-24 | Repository | alte Branches (`master`, `feature/nextjs-mvp` und zwei weitere) nach dem Merge nicht gelöscht | Prozess | niedrig | gelöscht | behoben |
-| R-25 | Repository und Board | privat, Lehrender hat keinen Lesezugriff | Abgabe | hoch | Repository vom Projektbearbeiter am 08.12.2026 auf öffentlich gestellt | behoben; das Projektboard ist noch privat |
+| R-25 | Repository und Board | privat, Lehrender hat keinen Lesezugriff | Abgabe | hoch | Repository vom Projektbearbeiter am 08.12.2026 auf öffentlich gestellt | behoben; das Projektboard ist seit dem 08.12.2026, nach dem Tag `v1.0`, ebenfalls öffentlich |
 | R-26 | NFR-07, AT-M11 | Test mit 3 Personen ohne Vorkenntnisse fehlt | Test | hoch | nur durch den Projektbearbeiter mit echten Testpersonen möglich, Issue #17 | offen |
 | R-27 | `package.json`, CHANGELOG | Version 0.9.0, kein Abschnitt für 1.0.0, Tag v1.0 fehlt | Abgabe | mittel | PR #53 und PR #55 (Issue #42), Tag `v1.0` am 08.12.2026 | behoben |
 
