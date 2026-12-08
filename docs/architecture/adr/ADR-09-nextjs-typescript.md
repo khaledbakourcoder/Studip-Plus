@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
-**Status:** akzeptiert · **Datum:** 26.11.2026, umgesetzt 30.11.2026 · **Bezug:** NFR-03, NFR-07, QS-02, ADR-02
+**Status:** akzeptiert, in Teilen durch ADR-10 ergänzt · **Datum:** 26.11.2026, umgesetzt 30.11.2026 · **Bezug:** NFR-03, NFR-07, QS-02, ADR-02
 
 > Ergänzt am 30.11.2026: Bei der Umsetzung zeigte sich, dass `officeparser` keine Seitengrenzen liefert. Die Dateiumwandlung nutzt deshalb `unpdf` und `jszip`, siehe [ADR-10](ADR-10-dateiumwandlung-unpdf-jszip.md). Die Steuerung nutzt nur Route Handlers, keine Server Actions. Getestet wird mit Vitest.
 
@@ -17,12 +17,12 @@ ADR-02 hatte Next.js verworfen, weil MarkItDown (Dateiumwandlung) eine zweite La
 Die App wird eine **Next.js-Anwendung (App Router) mit TypeScript**, die lokal gestartet wird und nur auf `127.0.0.1` lauscht:
 
 - **Präsentation:** React Server und Client Components im App Router.
-- **Steuerung:** Next.js Route Handlers (`app/api/.../route.ts`) bzw. Server Actions für ändernde Aufrufe (z. B. Frist abhaken).
+- **Steuerung:** Next.js Route Handlers (`app/api/.../route.ts`) für lesende und ändernde Aufrufe. Server Actions waren erwogen, werden aber nicht genutzt (siehe Ergänzung oben).
 - **Anwendung/Domäne:** reine TypeScript-Module, unabhängig von Next.js, wie bisher nach Anwendungsfall getrennt (Anmeldung, Sync, Aufbereitung, Inhaltssuche, Übersicht, Nachrichten, Dateien, Fristen).
 - **Infrastruktur, Node-Äquivalente der bisherigen Python-Pakete:**
   | Aufgabe | Bisher (Python) | Jetzt (Node/TypeScript) |
   |---|---|---|
-  | Dateiumwandlung in Text | MarkItDown | `officeparser` (PDF, DOCX, PPTX, XLSX in einer Bibliothek, keine zweite Laufzeitumgebung) |
+  | Dateiumwandlung in Text | MarkItDown | geplant `officeparser`; umgesetzt mit `unpdf` und `jszip` ([ADR-10](ADR-10-dateiumwandlung-unpdf-jszip.md)) |
   | Zugangsdaten im Schlüsselbund | `keyring` | `@napi-rs/keyring` (siehe [ADR-04](ADR-04-schluesselbund.md)) |
   | Metadaten, Suchindex | `sqlite3` (Python-Standardbibliothek) | `better-sqlite3` (synchron, unterstützt FTS5) |
   | HTTP-Server | FastAPI/Uvicorn | eingebauter Next.js-Server (`next start`) |
@@ -38,5 +38,5 @@ Ein Startbefehl (`npm start` bzw. ein gebautes Binary) startet den Next.js-Serve
 ## Konsequenzen
 
 - **Positiv:** Eine Sprache (TypeScript) für Server und Oberfläche. React/Next.js vereinfachen den Bau einer "besseren Stud.IP-Oberfläche" mit Dashboard-Charakter gegenüber reinem HTML/CSS/JS.
-- **Negativ:** `officeparser` ist weniger erprobt als MarkItDown; die Qualität der Textextraktion (insbesondere Folien-/Seitengrenzen für die Volltextsuche, siehe [ADR-06](ADR-06-volltextsuche.md)) muss neu geprüft werden. `@napi-rs/keyring` ist eine native Node-Erweiterung und muss pro Betriebssystem vorgebaut vorliegen.
-- **Betroffene Artefakte:** Architektur ([01-architekturstil.md](../01-architekturstil.md)), Entwurf (`docs/design/`), gesamter Code (neu aufzusetzen), Tests (neu aufzusetzen, z. B. mit Vitest/Playwright statt pytest).
+- **Negativ:** Die Qualität der Textextraktion (insbesondere Seitengrenzen für die Volltextsuche, siehe [ADR-06](ADR-06-volltextsuche.md)) musste neu geprüft werden. Das Risiko trat ein: `officeparser` liefert keine Seitengrenzen, deshalb ADR-10. `@napi-rs/keyring` ist eine native Node-Erweiterung und muss pro Betriebssystem vorgebaut vorliegen.
+- **Betroffene Artefakte:** Architektur ([01-architekturstil.md](../01-architekturstil.md)), Entwurf (`docs/design/`), gesamter Code (neu aufzusetzen), Tests (neu aufgesetzt mit Vitest statt pytest).

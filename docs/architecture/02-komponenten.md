@@ -63,6 +63,17 @@ flowchart TB
     I -. setzt um .-> D
 ```
 
+**Legende**
+
+| Element | Bedeutung |
+|---|---|
+| Rechteck | Komponente (Klasse oder Modul) |
+| Rahmen (Subgraph) | Schicht mit Ordner im Code |
+| Durchgezogener Pfeil mit Beschriftung | Komponente nutzt die genannte Schnittstelle (benötigte Schnittstelle) |
+| Durchgezogener Pfeil ohne Beschriftung | Direkter Aufruf eines Dienstes derselben Schicht bzw. der Steuerung |
+| Gestrichelter Pfeil „nutzt“ | Abhängigkeit einer ganzen Schicht von der Domäne |
+| Gestrichelter Pfeil „setzt um“ | Adapter implementieren Schnittstellen `I*` der Domäne (bereitgestellte Schnittstelle) |
+
 ## Verbotene Abhängigkeiten (NFR-02)
 
 | Komponente | darf nicht nutzen | Grund |
