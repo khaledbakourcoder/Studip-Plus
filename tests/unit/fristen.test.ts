@@ -49,6 +49,7 @@ describe("TC-U20 verbleibende Kalendertage (US-12 AK1)", () => {
 });
 
 describe("TC-U21 Signalfarbe ab höchstens 4 Tagen (US-12 AK4)", () => {
+  it("3 Tage: Signal (Grenznachbar)", () => expect(istDringend(frist(new Date(2026, 11, 3, 12)), JETZT)).toBe(true));
   it("4 Tage: Signal (Grenzwert)", () => expect(istDringend(frist(new Date(2026, 11, 4, 12)), JETZT)).toBe(true));
   it("5 Tage: kein Signal (Grenzwert)", () => expect(istDringend(frist(new Date(2026, 11, 5, 12)), JETZT)).toBe(false));
 });
@@ -85,6 +86,15 @@ describe("TC-U23 Eingabe prüfen (US-14 AK1–AK4)", () => {
     expect(fristPruefen({ ...basis, datum: "2026-11-30", uhrzeit: "14:59" }, JETZT).fehler.datum).toBe(MELDUNG_VERGANGENHEIT);
   });
   it("31. Februar ist ungültig", () => expect(fristPruefen({ ...basis, datum: "2027-02-31" }, JETZT).fehler.datum).toBe(MELDUNG_UNGUELTIG));
+  it("Uhrzeit 23:59 ist gültig (Grenzwert)", () => {
+    const e = fristPruefen({ ...basis, uhrzeit: "23:59" }, JETZT);
+    expect(e.fehler).toEqual({});
+    expect(e.faellig).toEqual(new Date(2026, 11, 8, 23, 59));
+  });
+  it("Uhrzeit 00:00 ist gültig (Grenzwert)", () => expect(fristPruefen({ ...basis, uhrzeit: "00:00" }, JETZT).fehler).toEqual({}));
+  it("heute genau jetzt ist noch gültig (Grenzwert, AK4)", () => {
+    expect(fristPruefen({ ...basis, datum: "2026-11-30", uhrzeit: "15:00" }, JETZT).fehler).toEqual({});
+  });
   it("Uhrzeit 24:00 ist ungültig", () => expect(fristPruefen({ ...basis, uhrzeit: "24:00" }, JETZT).fehler.uhrzeit).toBe(MELDUNG_UNGUELTIG));
 });
 
