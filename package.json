@@ -1,6 +1,6 @@
 {
   "name": "studip-plus",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Lokale Next.js-Web-App: bessere Oberfläche für Stud.IP mit Dashboard, Volltextsuche und Fristen-Tracker",
   "type": "module",
