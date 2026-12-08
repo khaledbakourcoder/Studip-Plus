@@ -60,13 +60,13 @@ Schwere wie in [issues.md](issues.md): hoch, mittel, niedrig.
 | R-19 | `docs/testing/02-testfaelle.md`, `issues.md` | keine Spalte „Erwartet“ bzw. „Schwere“ | Test | niedrig | dieser PR (#40) | behoben |
 | R-20 | `vitest.config.ts` | Ausgangskriterium 85 % nicht technisch erzwungen | Test | mittel | dieser PR (#40) | behoben |
 | R-21 | `testbericht-2026-11-30.md` | falscher Branchname, Liste der manuellen Tests unvollständig, Testanzahl veraltet | Test | niedrig | dieser PR (#40) | behoben |
-| R-22 | Repository | keine CI, keine Definition of Done | Prozess | mittel | Issue #41 | in Arbeit |
+| R-22 | Repository | keine CI, keine Definition of Done | Prozess | mittel | PR #52 (Issue #41) | behoben |
 | R-23 | Commit-Historie | nur wenige Commits mit Issue-Bezug, einige sehr große Commits, gemischte Sprache | Prozess | niedrig | ab 08.12.2026 kleine Commits auf Deutsch mit `(#n)`; alte Commits bleiben unverändert | Vorgehen geändert |
 | R-24 | Repository | alte Branches (`master`, `feature/nextjs-mvp` und zwei weitere) nach dem Merge nicht gelöscht | Prozess | niedrig | gelöscht | behoben |
-| R-25 | Repository und Board | privat, Lehrender hat keinen Lesezugriff | Abgabe | hoch | nur durch den Projektbearbeiter möglich | offen |
+| R-25 | Repository und Board | privat, Lehrender hat keinen Lesezugriff | Abgabe | hoch | Repository vom Projektbearbeiter am 08.12.2026 auf öffentlich gestellt | behoben; das Projektboard ist noch privat |
 | R-26 | NFR-07, AT-M11 | Test mit 3 Personen ohne Vorkenntnisse fehlt | Test | hoch | nur durch den Projektbearbeiter mit echten Testpersonen möglich, Issue #17 | offen |
-| R-27 | `package.json`, CHANGELOG | Version 0.9.0, kein Abschnitt für 1.0.0, Tag v1.0 fehlt | Abgabe | mittel | Issue #42 | offen |
+| R-27 | `package.json`, CHANGELOG | Version 0.9.0, kein Abschnitt für 1.0.0, Tag v1.0 fehlt | Abgabe | mittel | PR #53 und PR #55 (Issue #42), Tag `v1.0` am 08.12.2026 | behoben |
 
 ## 5. Ergebnis
 
-27 Befunde, davon ein Fehlbefund (R-17). 21 sind behoben oder durch ein geändertes Vorgehen erledigt. Offen sind die technische Schuld R-14, CI und Definition of Done (R-22), das Release (R-27) sowie R-25 und R-26, die nur der Projektbearbeiter selbst erledigen kann.
+27 Befunde, davon ein Fehlbefund (R-17). 24 sind behoben oder durch ein geändertes Vorgehen erledigt (Stand beim Tag `v1.0`). Offen sind die technische Schuld TD-01 (R-14) und der Test mit drei Personen (R-26), den nur der Projektbearbeiter mit echten Testpersonen durchführen kann.
