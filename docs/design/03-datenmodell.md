@@ -19,17 +19,17 @@ erDiagram
     MODUL ||--|{ KURS : umfasst
     SEMESTER ||--o{ KURS : "läuft in"
     KURS ||--o{ ORDNER : hat
-    ORDNER ||--o{ ORDNER : enthaelt
+    ORDNER |o--o{ ORDNER : enthaelt
     ORDNER ||--o{ DATEI : enthaelt
-    DATEI ||--o{ ABSCHNITT : "geteilt in"
+    DATEI |o--o{ ABSCHNITT : "geteilt in"
     MODUL ||--o{ FRIST : hat
     KURS ||--o{ TERMIN : hat
     KURS ||--o{ ANKUENDIGUNG : hat
-    ANKUENDIGUNG ||--o{ ABSCHNITT : "geteilt in"
-    KURS ||--o{ KURS_LEHRENDE : ""
-    PERSON ||--o{ KURS_LEHRENDE : ""
-    PERSON ||--o{ NACHRICHT : sendet
-    NACHRICHT ||--o{ ABSCHNITT : "geteilt in"
+    ANKUENDIGUNG |o--o{ ABSCHNITT : "geteilt in"
+    KURS ||--o{ KURS_LEHRENDE : "wird betreut von"
+    PERSON ||--o{ KURS_LEHRENDE : "betreut"
+    PERSON |o--o{ NACHRICHT : sendet
+    NACHRICHT |o--o{ ABSCHNITT : "geteilt in"
 
     MODUL {
         text id PK
@@ -117,8 +117,9 @@ erDiagram
         text name
     }
     KURS_LEHRENDE {
-        text kurs_id FK
-        text person_id FK
+        text kurs_id PK, FK
+        text person_id PK, FK
+        text rolle "dozent oder tutor"
     }
     NACHRICHT {
         text id PK "Stud.IP-ID"

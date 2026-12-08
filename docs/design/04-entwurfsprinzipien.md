@@ -19,6 +19,18 @@
 | DRY | Die Delta-Regel steht nur in `dateiHatSichGeaendert`, die verbleibenden Tage nur in `verbleibendeTage`, die Abgabe-Erkennung nur in `istAbgabetermin`. Navigation, Seitenleiste und „Mein Tag“ nutzen dieselben Werte des FristenService. |
 | Dependency Inversion (SOLID) | Die Anwendung definiert, was sie braucht (`IStudIP`, `IRepository` …), die Infrastruktur setzt es um. Weder Anwendung noch Infrastruktur hängen von einer höheren Schicht ab (Architekturtest TC-A02, TC-A03). |
 
+## SOLID im Einzelnen
+
+Bewertung aller fünf SOLID-Prinzipien (Kursbuch 4.1), ergänzt am 08.12.2026 (#38). Verstöße sind offen benannt.
+
+| Prinzip | Umsetzung | Bewertung |
+|---|---|---|
+| Single Responsibility (SRP) | Je Anwendungsfall ein Dienst (`AnmeldeService`, `SyncService`, `FristenService` …). Fachregeln liegen als reine Funktionen in der Domäne. | Erfüllt für die Dienste. **Verletzt** von `SqliteRepository`: Eine Klasse speichert Semester, Kurse, Dateien, Termine, Nachrichten, Fristen und Einstellungen (rund 40 Methoden). Aufteilung je Fachobjekt wäre der nächste Schritt (Code-Smell „Large Class“, siehe Coding-Standard §8). |
+| Open/Closed (OCP) | Neue externe Systeme oder Speicher kommen als neuer Adapter hinzu, ohne Dienste zu ändern (Beispiel: `DemoStudIP` neben `StudIPClient`). | Weitgehend erfüllt. Ein neuer Dateityp erfordert eine Änderung im `DateiConverter`, aber nicht in Anwendung oder Präsentation (QS-05). |
+| Liskov Substitution (LSP) | `StudIPClient` und `DemoStudIP` setzen `IStudIP` um, `KeyringStore` und `SpeicherCredentials` setzen `ICredentials` um. Die Dienste funktionieren mit beiden. | Erfüllt. Die Integrations- und Akzeptanztests laufen mit den Ersatzklassen, die App läuft mit den echten. |
+| Interface Segregation (ISP) | Kleine Schnittstellen für Stud.IP, Zugangsdaten, Ablage, Umwandlung und Suchindex. | **Teilweise verletzt:** `IRepository` hat rund 40 Methoden. Jeder Dienst hängt von der ganzen Schnittstelle ab, obwohl er nur wenige Methoden nutzt (z. B. `FristenService` nur die Fristen-Methoden). |
+| Dependency Inversion (DIP) | Siehe Tabelle oben: Schnittstellen liegen in der Domäne, Adapter in der Infrastruktur, Verdrahtung nur in `container.ts`. | Erfüllt, automatisch geprüft (TC-A02, TC-A03). |
+
 ## Entwurfsmuster
 
 ### Model-View-Controller (Kursbuch 4.3.2)
