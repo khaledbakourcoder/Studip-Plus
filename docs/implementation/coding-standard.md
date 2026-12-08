@@ -4,7 +4,7 @@
 >
 > Angelegt am 30.11.2026 mit dem Next.js-Code (ADR-09). Kursbuch Kapitel 5 (Implementierung): Namenskonventionen, Kommentare, Code-Smells.
 
-Der Standard gilt für alles unter `src/`, `tests/` und `scripts/`. Was ein Werkzeug prüfen kann, prüft ESLint (`npm run lint`, Konfiguration `eslint.config.mjs`) bzw. der TypeScript-Compiler (`npm run typecheck`). Beide laufen ohne Fehler; das ist Voraussetzung für jeden Commit auf `master`.
+Der Standard gilt für alles unter `src/`, `tests/` und `scripts/`. Was ein Werkzeug prüfen kann, prüft ESLint (`npm run lint`, Konfiguration `eslint.config.mjs`) bzw. der TypeScript-Compiler (`npm run typecheck`). Beide laufen ohne Fehler; das ist Voraussetzung für jeden Merge nach `main`; die CI prüft das bei jedem Pull Request.
 
 ## 1. Sprache und Typen
 

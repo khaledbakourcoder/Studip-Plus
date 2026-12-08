@@ -44,7 +44,7 @@ Epics beschreiben die großen Funktionsbereiche aus Sicht der Nutzerrolle. Sie w
 
 **Ziele:** G-01.1, G-01.2
 
-**Priorität:** Must. **Begründung:** Die lokalen Materialien sind die Grundlage für Aufbereitung und Tutor. Das Nachladen nur geänderter Dateien macht den täglichen Start erst praktikabel.
+**Priorität:** Must. **Begründung:** Die lokalen Materialien sind die Grundlage für Aufbereitung und Suche. Das Nachladen nur geänderter Dateien macht den täglichen Start erst praktikabel.
 
 **Akzeptanzkriterien:**
 - US-04 und US-05 sind abgenommen.
