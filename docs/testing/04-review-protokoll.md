@@ -52,7 +52,7 @@ Schwere wie in [issues.md](issues.md): hoch, mittel, niedrig.
 | R-11 | `docs/design/04-entwurfsprinzipien.md` | SOLID nur mit DIP begründet | Entwurf | niedrig | PR #48 | behoben |
 | R-12 | `src/` | 30 Dateien ohne Dateikopf, Autor und Datum fehlten überall; öffentliche Klassen ohne JSDoc | Code | mittel | PR #50 | behoben |
 | R-13 | `src/` | magische Zahlen (`1024 * 1024`, `86_400_000`), doppelte Größenformatierung, `kurs.modulId ?? kurs.id` viermal, toter Code (`herkunftText`, `termineDesKurses`, `anfragen`) | Code | mittel | PR #50 | behoben |
-| R-14 | `SqliteRepository`, `neuigkeiten()`, `dateiAbgleichen()` | Large Class, Long Method, Long Parameter List | Code | niedrig | Register TD-01 bis TD-03 in `coding-standard.md`, Issue #49 | offen (technische Schuld) |
+| R-14 | `SqliteRepository`, `neuigkeiten()`, `dateiAbgleichen()` | Large Class, Long Method, Long Parameter List | Code | niedrig | Register TD-01 bis TD-03 in `coding-standard.md`, Issue #49; TD-02 und TD-03 am 08.12.2026 behoben | TD-01 offen (bewusste technische Schuld) |
 | R-15 | `docs/implementation/coding-standard.md` | Branch `master` statt `main` | Prozess | niedrig | PR #46 | behoben |
 | R-16 | `docs/testing/01-testkonzept.md` | Teststufen ohne Komponentenstufe, Architekturtest als dynamische Stufe, keine Äquivalenzklassentabellen und keine Kombinationsstrategie | Test | mittel | dieser PR (#40) | behoben |
 | R-17 | `docs/testing/01-testkonzept.md` | Entscheidungstabelle und Zustandsübergänge als „nicht im Kursbuch“ gemeldet | Test | – | keine | Fehlbefund: beide Verfahren stehen in den Folien „QS dynamisch“, Tabelle 1; Herkunft jetzt angegeben |

@@ -447,6 +447,14 @@ export class SqliteRepository implements IRepository {
    * Ohne `modulId` kommen alle Einträge, auch Nachrichten ohne Modul („Allgemein“).
    */
   neuigkeiten(modulId: string | null = null): Neuigkeit[] {
+    // Je Quellentyp eine Hilfsmethode (TD-02, Long Method)
+    return [...this.neueDateien(modulId), ...this.ankuendigungenAlsNeuigkeit(modulId), ...this.nachrichtenAlsNeuigkeit(modulId)].sort(
+      (a, b) => b.datum.getTime() - a.datum.getTime(),
+    );
+  }
+
+  /** Neue und geänderte Dateien als Neuigkeit, optional nur eines Moduls. */
+  private neueDateien(modulId: string | null): Neuigkeit[] {
     const filter = modulId === null ? "" : "AND k.modul_id = @modul";
     const eintraege: Neuigkeit[] = [];
     for (const z of this.db.alle<Zeile>(
@@ -469,6 +477,13 @@ export class SqliteRepository implements IRepository {
         text: `${typ} · ${groesseLesbar(Number(z.groesse))} · Ordner ${z.ordner}`,
       });
     }
+    return eintraege;
+  }
+
+  /** Ankündigungen als Neuigkeit, optional nur eines Moduls. */
+  private ankuendigungenAlsNeuigkeit(modulId: string | null): Neuigkeit[] {
+    const filter = modulId === null ? "" : "AND k.modul_id = @modul";
+    const eintraege: Neuigkeit[] = [];
     for (const z of this.db.alle<Zeile>(
       `SELECT a.id, a.titel, a.inhalt, a.veroeffentlicht, a.gelesen_am, k.modul_id, m.name AS modul_name, k.titel AS kurs
        FROM ankuendigung a JOIN kurs k ON k.id = a.kurs_id JOIN modul m ON m.id = k.modul_id
@@ -487,6 +502,12 @@ export class SqliteRepository implements IRepository {
         text: String(z.inhalt),
       });
     }
+    return eintraege;
+  }
+
+  /** Nachrichten als Neuigkeit, jede nur einmal beim passendsten Modul; ohne `modulId` auch „Allgemein“. */
+  private nachrichtenAlsNeuigkeit(modulId: string | null): Neuigkeit[] {
+    const eintraege: Neuigkeit[] = [];
     const filterNachricht = modulId === null ? "" : "WHERE nm.modul_id = @modul";
     // Eine Nachricht kann über mehrere Module laufen (US-16 AK3); hier nur einmal, beim passendsten Modul (BUG-14)
     const nachrichten = new Map<string, { zeile: Zeile; module: { id: string; name: string }[] }>();
@@ -519,7 +540,7 @@ export class SqliteRepository implements IRepository {
         text: String(z.inhalt),
       });
     }
-    return eintraege.sort((a, b) => b.datum.getTime() - a.datum.getTime());
+    return eintraege;
   }
 
   dateienDesModuls(modulId: string): DateiMitOrt[] {
