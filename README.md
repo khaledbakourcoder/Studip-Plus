@@ -99,7 +99,7 @@ docs/                    Anforderungen, Architektur, Entwurf, Implementierung, T
 | Anforderungen | [Vision](docs/requirements/01-vision.md), [Stakeholder](docs/requirements/07-stakeholder.md), [Use Cases](docs/requirements/08-use-cases.md), [User Stories](docs/requirements/04-user-stories.md), [NFR](docs/requirements/05-nfr.md), [MVP](docs/requirements/06-mvp.md), [Kontext, Randbedingungen, Annahmen](docs/requirements/09-kontext-randbedingungen-annahmen.md) |
 | Architektur | [Architekturstil](docs/architecture/01-architekturstil.md), [Komponenten](docs/architecture/02-komponenten.md), [Verteilung](docs/architecture/03-verteilung.md), [Prozesssicht](docs/architecture/05-prozesssicht.md), [ADRs](docs/architecture/adr/), [ADR ↔ NFR](docs/architecture/04-adr-nfr-zuordnung.md) |
 | Entwurf | [Klassendiagramm](docs/design/01-klassendiagramm.md), [Sequenzdiagramme](docs/design/02-sequenzdiagramme.md), [Datenmodell](docs/design/03-datenmodell.md), [Entwurfsprinzipien](docs/design/04-entwurfsprinzipien.md) |
-| Implementierung | [Coding-Standard](docs/implementation/coding-standard.md) |
+| Implementierung | [Coding-Standard](docs/implementation/coding-standard.md), [Definition of Done](docs/definition-of-done.md), [CI-Workflow](.github/workflows/ci.yml) |
 | Tests | [Testkonzept](docs/testing/01-testkonzept.md), [Testfälle](docs/testing/02-testfaelle.md), [Akzeptanztests](docs/testing/03-akzeptanztests.md), [Review-Protokoll](docs/testing/04-review-protokoll.md), [Testbericht](docs/testing/testbericht-2026-11-30.md), [Fehler](docs/testing/issues.md) |
 | Evolution | [CHANGELOG](CHANGELOG.md), [Änderungsanforderungen](docs/change-request.md), [Traceability](docs/traceability.md), [Reflexion](docs/reflexion.md) |
 
