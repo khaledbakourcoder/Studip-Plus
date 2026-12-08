@@ -1,6 +1,6 @@
 # ADR-11 Fristen aus Stud.IP-Abgabeterminen und lokaler Fristen-Tabelle
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 30.11.2026 · **Bezug:** US-12, US-14, EP-08, NFR-03, ADR-03
 

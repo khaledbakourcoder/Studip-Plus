@@ -1,6 +1,6 @@
 # Epics
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Geändert am 26.11.2026: Projekt umbenannt zu studip-plus (Zusatzfunktionen statt KI-Tutor). EP-08 Fristenübersicht ist jetzt eine der drei Kernfunktionen (Dashboard, Suche, Fristen-Tracker) und wechselt von Should auf Must; US-12 und US-14 gehören jetzt zum MVP (siehe [06-mvp.md](06-mvp.md)).
 

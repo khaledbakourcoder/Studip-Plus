@@ -1,6 +1,6 @@
 # ADR-02 Lokale Web-App mit Python und FastAPI
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** ersetzt am 26.11.2026 · **Datum:** 29.10.2026 · **Bezug:** NFR-03, NFR-07, QS-02
 

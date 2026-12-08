@@ -1,6 +1,6 @@
 # ADR-04 Zugangsdaten im Schlüsselbund des Betriebssystems
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 29.10.2026, überarbeitet 10.11.2026 und 26.11.2026 · **Bezug:** NFR-01, US-02, US-03
 

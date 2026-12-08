@@ -1,6 +1,6 @@
 # Klassendiagramm
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Neu gefasst am 30.11.2026 für die Umsetzung in Next.js/TypeScript (ADR-09). Der frühere Stand (Python, 10.11.2026) steht in der Git-Historie. Neu sind `Frist`, `FristenService` und die Schnittstellen in der Domäne. Maßgeblich ist der Code unter `src/lib/`.
 >

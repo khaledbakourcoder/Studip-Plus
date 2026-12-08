@@ -1,6 +1,6 @@
 # Akzeptanztests
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Stand 30.11.2026. Abgeleitet aus den Akzeptanzkriterien in [04-user-stories.md](../requirements/04-user-stories.md) und den Messungen in [05-nfr.md](../requirements/05-nfr.md). Automatisierte Tests: `tests/akzeptanz/user-stories.test.ts` (AT-01 bis AT-27) und `tests/akzeptanz/nfr.test.ts` (AT-N01 bis AT-N05). Manuelle Tests (AT-M…) laufen im Demo-Modus.
 

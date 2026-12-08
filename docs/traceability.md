@@ -1,6 +1,6 @@
 # Traceability-Matrix
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Stand 30.11.2026 (Version 0.9.0). Richtung: Anforderung → Use Case → Architektur → Entwurf → Code → Test. Pfade im Code relativ zu `src/`, Testfälle in [02-testfaelle.md](testing/02-testfaelle.md) und [03-akzeptanztests.md](testing/03-akzeptanztests.md).
 

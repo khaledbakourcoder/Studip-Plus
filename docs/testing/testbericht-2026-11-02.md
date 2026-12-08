@@ -1,6 +1,6 @@
 # Testbericht 02.11.2026
 
-> Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: _offen_.
+> Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: am 04.12.2026 vom Projektbearbeiter.
 
 > **Teilweise überholt seit 10.11.2026:** Die Befunde zum Tutor (F-07 bis F-11), zum Chatverlauf (F-16) und der Nachtest zu den Prompts betreffen KI-Funktionen, die entfallen sind. Sie bleiben als Verlauf stehen. Die Befunde zur Datenaufbereitung (F-01 bis F-06) sowie F-12 bis F-15 betreffen weiter vorhandenen Code. Der Stand nach dem Entfernen der KI steht am Ende im Nachtrag vom 10.11.2026.
 

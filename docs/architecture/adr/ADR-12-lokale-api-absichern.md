@@ -1,6 +1,6 @@
 # ADR-12 Lokale HTTP-API nur für den eigenen Rechner
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 30.11.2026 · **Bezug:** NFR-01, NFR-03, QS-02, ADR-09
 

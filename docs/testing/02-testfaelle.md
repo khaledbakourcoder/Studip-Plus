@@ -1,6 +1,6 @@
 # Testfälle (Unit, Integration, Architektur)
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
 > Stand 30.11.2026. Jede Zeile entspricht einem `describe`- oder `it`-Block; die ID steht im Testnamen. Akzeptanztests stehen in [03-akzeptanztests.md](03-akzeptanztests.md).
 

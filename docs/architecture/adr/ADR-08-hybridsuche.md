@@ -1,6 +1,6 @@
 # ADR-08 Hybridsuche: Embeddings mit bge-m3 und Bonus für Worttreffer
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** verworfen am 10.11.2026 · ursprünglich vorgeschlagen am 02.11.2026
 

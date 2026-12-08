@@ -1,6 +1,6 @@
 # ADR-09 Next.js mit TypeScript statt Python und FastAPI
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 26.11.2026, umgesetzt 30.11.2026 · **Bezug:** NFR-03, NFR-07, QS-02, ADR-02
 

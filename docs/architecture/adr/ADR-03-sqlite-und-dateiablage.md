@@ -1,6 +1,6 @@
 # ADR-03 SQLite für Metadaten, Dateien im Dateisystem
 
-> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: _offen_.
+> Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 
 **Status:** akzeptiert · **Datum:** 29.10.2026 · **Bezug:** NFR-05, NFR-06, QS-03, QS-04
 
