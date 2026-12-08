@@ -53,14 +53,17 @@ export function kuerzel(name: string): string {
   return k.slice(0, 4).toUpperCase();
 }
 
+/** Millisekunden eines Tages; die Oberfläche darf die Domäne nicht importieren (TC-A04). */
+const MS_PRO_TAG = 86_400_000;
+
 /** Gruppe für „Neuigkeiten“: Heute, Gestern, Diese Woche, Älter. */
 export function zeitgruppe(iso: string): string {
   const d = new Date(iso);
   const heute = new Date();
   const beginn = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate()).getTime();
   if (d.getTime() >= beginn) return "Heute";
-  if (d.getTime() >= beginn - 86_400_000) return "Gestern";
-  if (d.getTime() >= beginn - 6 * 86_400_000) return "Diese Woche";
+  if (d.getTime() >= beginn - MS_PRO_TAG) return "Gestern";
+  if (d.getTime() >= beginn - 6 * MS_PRO_TAG) return "Diese Woche";
   return "Älter";
 }
 

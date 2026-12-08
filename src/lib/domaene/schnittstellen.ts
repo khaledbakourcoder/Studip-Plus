@@ -140,7 +140,6 @@ export interface IRepository {
 
   termineErsetzen(kursId: string, termine: Termin[]): void;
   termineZwischen(von: Date, bis: Date): TerminMitModul[];
-  termineDesKurses(kursId: string): Termin[];
   /** Kommende, nicht ausfallende Termine eines Moduls ab `ab`, der früheste zuerst. */
   kommendeTermine(modulId: string, ab: Date, anzahl: number): Termin[];
 

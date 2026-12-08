@@ -20,13 +20,14 @@ import {
   istAbgabeordner,
   kursLiegtIn,
   leeresSyncErgebnis,
+  modulIdVon,
 } from "../domaene/modelle";
 import type { Datei, Kurs, Ordner, Person, Semester, SyncErgebnis } from "../domaene/modelle";
 import type { IFileStore, IRepository, IStudIP } from "../domaene/schnittstellen";
 import type { AufbereitungService } from "./aufbereitung";
 
-export type Uhr = () => Date;
 /** Liefert die aktuelle Zeit; in Tests durch eine feste Uhr ersetzbar. */
+export type Uhr = () => Date;
 
 /** Erhöhen, wenn sich die Umwandlung ändert; der nächste Sync bereitet dann alle Dateien neu auf. */
 export const AUFBEREITUNG_VERSION = "ts-1";
@@ -68,8 +69,8 @@ function leererFortschritt(): SyncFortschritt {
   return { laeuft: false, phase: "", kurs: null, kursNr: 0, kurseGesamt: 0, dateienGeladen: 0, fehler: null, ergebnis: null };
 }
 
-export class SyncService {
 /** Anwendungsfall Synchronisieren (UC-02, US-04, US-05): gleicht Stud.IP mit dem lokalen Bestand ab und meldet den Fortschritt. */
+export class SyncService {
   private stand: SyncFortschritt = leererFortschritt();
 
   constructor(
@@ -120,7 +121,7 @@ export class SyncService {
       for (const [i, kurs] of kurse.entries()) {
         this.melden({ phase: "kurs", kurs: kurs.titel, kursNr: i + 1 });
         kurs.semesterId = semester.id;
-        kurs.modulId = kurs.modulId ?? kurs.id; // MVP: ein Modul je Kurs (US-08 AK1)
+        kurs.modulId = modulIdVon(kurs);
         this.repo.kursSpeichern(kurs);
         await this.kursAbgleichen(studip, kurs, erster, ergebnis);
       }
@@ -161,7 +162,7 @@ export class SyncService {
   }
 
   private async kursAbgleichen(studip: IStudIP, kurs: Kurs, erster: boolean, ergebnis: SyncErgebnis): Promise<void> {
-    const modulId = kurs.modulId ?? kurs.id;
+    const modulId = modulIdVon(kurs);
     await this.bereich(ergebnis, `Lehrende von ${kurs.titel}`, async () => {
       const lehrende = await studip.lehrende(kurs.id);
       this.repo.lehrendeSetzen(kurs.id, lehrende);
@@ -267,7 +268,7 @@ export class SyncService {
     });
     if (datei.status === DateiStatus.GEAENDERT) ergebnis.geaendert += 1;
     else if (datei.status === DateiStatus.NEU) ergebnis.neu += 1;
-    if ((await this.aufbereitung.aufbereiten(datei, kurs.modulId ?? kurs.id)) === DateiStatus.NICHT_LESBAR) {
+    if ((await this.aufbereitung.aufbereiten(datei, modulIdVon(kurs))) === DateiStatus.NICHT_LESBAR) {
       ergebnis.nichtLesbar += 1;
     }
   }

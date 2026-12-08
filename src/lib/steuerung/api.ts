@@ -17,7 +17,7 @@ import {
   StudIPNichtErreichbar,
   SyncLaeuftBereits,
 } from "../domaene/fehler";
-import { QuellenTyp, ausschnitt, quelleBeschreiben } from "../domaene/modelle";
+import { QuellenTyp, ausschnitt, groesseLesbar, quelleBeschreiben } from "../domaene/modelle";
 import type { Treffer } from "../domaene/modelle";
 import type { DateiMitOrt } from "../domaene/schnittstellen";
 import { textstatus } from "../anwendung/dateien";
@@ -127,16 +127,17 @@ export function dateiDarstellen(e: DateiMitOrt) {
     status: e.datei.status,
     textstatus: textstatus(e.datei),
     groesse: e.datei.groesse,
+    groesseText: groesseLesbar(e.datei.groesse),
     chdate: e.datei.chdate,
     lokal: e.datei.lokalerPfad !== null,
   };
 }
 
-export type DateiDarstellung = ReturnType<typeof dateiDarstellen>;
 /** JSON-Form einer Datei in der API. */
+export type DateiDarstellung = ReturnType<typeof dateiDarstellen>;
 
-export interface OrdnerDarstellung {
 /** JSON-Form eines Ordners im Ordnerbaum der API. */
+export interface OrdnerDarstellung {
   id: string;
   name: string;
   anzahl: number;
@@ -144,8 +145,8 @@ export interface OrdnerDarstellung {
   unterordner: OrdnerDarstellung[];
 }
 
-export function baumDarstellen(knoten: OrdnerKnoten[]): OrdnerDarstellung[] {
 /** Wandelt den Ordnerbaum in die JSON-Form der API. */
+export function baumDarstellen(knoten: OrdnerKnoten[]): OrdnerDarstellung[] {
   return knoten.map((k) => ({
     id: k.id,
     name: k.name,

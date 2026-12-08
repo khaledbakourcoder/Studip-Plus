@@ -27,14 +27,6 @@ function dateityp(name: string): string {
   return punkt > 0 ? name.slice(punkt + 1).toUpperCase().slice(0, 4) : "?";
 }
 
-/** Dateigröße lesbar, z. B. „1,4 MB“. */
-function groesse(bytes: number): string {
-  if (!bytes) return "";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 ** 2) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / 1024 ** 2).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB`;
-}
-
 function gesamt(o: OrdnerInfo): number {
   return o.anzahl + o.unterordner.reduce((s, u) => s + gesamt(u), 0);
 }
@@ -70,7 +62,7 @@ function DateiZeile({ datei }: { datei: DateiInfo }) {
         )}
       </span>
       <span className="datei-meta">
-        <span>{groesse(datei.groesse)}</span>
+        <span>{datei.groesseText}</span>
         <span>{datei.chdate ? datum(datei.chdate) : ""}</span>
       </span>
     </li>

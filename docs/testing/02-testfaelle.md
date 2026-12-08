@@ -34,6 +34,8 @@
 | TC-U46 | `domaene.test.ts` | Modul einer Mail in der Gesamtliste: Modulname im Betreff gewinnt (unabhängig von Groß-/Kleinschreibung, bei mehreren der längste), sonst erster Kandidat, ohne Kandidaten kein Modul | Äquivalenzklassen | US-16 AK3, AK7, BUG-14 |
 | TC-U47 | `fristen.test.ts` | Frist wiederherstellbar: abgehakt und noch nicht abgelaufen; genau jetzt fällig noch ja, eine Minute danach nein; nicht abgehakt nein | Äquivalenzklassen, Grenzwert | US-12 AK8 |
 | TC-U48 | `oberflaeche-texte.test.ts` | Text der Rückfrage vor „Alle als gelesen markieren“: Einzahl/Mehrzahl, Bereich (alle Module, Modul, „Allgemein“), Art-Filter, Rückfall auf „Einträge“, Hinweis auf Stud.IP | Äquivalenzklassen, Grenzwert | US-11 AK6 |
+| TC-U49 | `domaene.test.ts` | Dateigröße für die Anzeige: 0, 1 B, 1 KB − 1, 1 KB, 1 MB − 1, 1 MB, 1,4 MB | Grenzwerte | US-11, US-17 AK3 |
+| TC-U50 | `domaene.test.ts` | Modul eines Kurses: ohne Zuordnung der Kurs selbst, sonst die Zuordnung | Äquivalenzklassen | US-08 AK1 |
 
 ## Integrationstests (`tests/integration/`)
 

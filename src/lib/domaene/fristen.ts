@@ -9,16 +9,17 @@
  * Erstellt: 30.11.2026
  */
 
+import { MS_PRO_TAG } from "./modelle";
 import type { Termin } from "./modelle";
 
-export enum FristHerkunft {
 /** Woher eine Frist stammt: aus Stud.IP oder selbst eingetragen (ADR-11). */
+export enum FristHerkunft {
   STUDIP = "STUDIP",
   EIGEN = "EIGEN",
 }
 
-export interface Frist {
 /** Abgabefrist eines Moduls (US-12, US-14). */
+export interface Frist {
   id: string;
   modulId: string;
   titel: string;
@@ -32,11 +33,6 @@ export interface Frist {
 /** Ab so wenigen verbleibenden Tagen erscheint die Frist in der Signalfarbe (US-12 AK4). */
 export const SIGNAL_TAGE = 4;
 
-/** Herkunft in Worten der Oberfläche (US-12 AK2). */
-export function herkunftText(herkunft: FristHerkunft): string {
-  return herkunft === FristHerkunft.STUDIP ? "aus Stud.IP" : "selbst eingetragen";
-}
-
 function tagesbeginn(zeitpunkt: Date): Date {
   return new Date(zeitpunkt.getFullYear(), zeitpunkt.getMonth(), zeitpunkt.getDate());
 }
@@ -48,7 +44,7 @@ function tagesbeginn(zeitpunkt: Date): Date {
 export function verbleibendeTage(faellig: Date, jetzt: Date): number {
   const ms = tagesbeginn(faellig).getTime() - tagesbeginn(jetzt).getTime();
   // Math.round gleicht Sommer-/Winterzeit (23 oder 25 Stunden) aus
-  return Math.round(ms / 86_400_000);
+  return Math.round(ms / MS_PRO_TAG);
 }
 
 /** Kurzform für Navigation und Listen, z. B. „T−4“ oder „heute“. */
@@ -82,24 +78,24 @@ export function nachFaelligkeit(a: Frist, b: Frist): number {
 /** Nur selbst eingetragene Fristen dürfen geändert oder gelöscht werden (US-14 AK5, AK6). */
 export function istAenderbar(frist: Frist): boolean {
   return frist.herkunft === FristHerkunft.EIGEN;
-/** Eingabe des Formulars „Frist eintragen“ bzw. „Frist ändern“ (US-14). */
 }
 
 // --- Eingabe und Prüfung (US-14 AK1–AK4) -----------------------------------------
 
+/** Eingabe des Formulars „Frist eintragen“ bzw. „Frist ändern“ (US-14). */
 export interface FristEingabe {
   modulId: string;
   titel: string;
   /** Datum als "JJJJ-MM-TT" */
   datum: string;
-/** Feld des Fristen-Formulars, an dem eine Fehlermeldung stehen kann. */
   /** Uhrzeit als "HH:MM", leer oder fehlend: Ende des Tages */
   uhrzeit?: string | null;
-/** Ergebnis der Prüfung einer Fristeingabe: Fehler je Feld und berechnete Fälligkeit (US-14 AK2, AK3). */
 }
 
+/** Feld des Fristen-Formulars, an dem eine Fehlermeldung stehen kann. */
 export type FristFeld = "titel" | "datum" | "uhrzeit" | "modulId";
 
+/** Ergebnis der Prüfung einer Fristeingabe: Fehler je Feld und berechnete Fälligkeit (US-14 AK2, AK3). */
 export interface PruefErgebnis {
   fehler: Partial<Record<FristFeld, string>>;
   faellig: Date | null;

@@ -5,6 +5,8 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  BYTES_PRO_KB,
+  BYTES_PRO_MB,
   DateiStatus,
   MAX_DATEIGROESSE,
   QuellenTyp,
@@ -13,8 +15,10 @@ import {
   ausschnitt,
   dateiHatSichGeaendert,
   endung,
+  groesseLesbar,
   kursLiegtIn,
   modulFuerNachricht,
+  modulIdVon,
   quelleBeschreiben,
   terminLaeuft,
   tokensSchaetzen,
@@ -147,5 +151,28 @@ describe("TC-U46 Modul einer Nachricht in der Gesamtliste (US-16 AK3, BUG-14)", 
 
   it("ohne Kandidaten (Absender lehrt in keinem Modul): kein Modul (US-16 AK7)", () => {
     expect(modulFuerNachricht("Prüfungsanmeldung", [])).toBeNull();
+  });
+});
+
+describe("TC-U49 groesseLesbar (US-11, US-17 AK3)", () => {
+  it.each([
+    ["0 Byte: leer", 0, ""],
+    ["1 Byte", 1, "1 B"],
+    ["1 KB − 1 (Grenzwert)", BYTES_PRO_KB - 1, "1023 B"],
+    ["genau 1 KB (Grenzwert)", BYTES_PRO_KB, "1 KB"],
+    ["1 MB − 1 (Grenzwert)", BYTES_PRO_MB - 1, "1024 KB"],
+    ["genau 1 MB (Grenzwert)", BYTES_PRO_MB, "1,0 MB"],
+    ["1,4 MB mit Komma", Math.round(1.4 * BYTES_PRO_MB), "1,4 MB"],
+  ])("%s", (_name, bytes, erwartet) => {
+    expect(groesseLesbar(bytes)).toBe(erwartet);
+  });
+});
+
+describe("TC-U50 modulIdVon (US-08 AK1)", () => {
+  it("ohne Zuordnung ist der Kurs sein eigenes Modul", () => {
+    expect(modulIdVon({ id: "k1", modulId: null })).toBe("k1");
+  });
+  it("eine vorhandene Zuordnung bleibt erhalten", () => {
+    expect(modulIdVon({ id: "k1", modulId: "m9" })).toBe("m9");
   });
 });

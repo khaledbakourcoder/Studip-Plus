@@ -100,7 +100,6 @@ export class StudIPClient implements IStudIP {
   private readonly abrufen: typeof fetch;
   private readonly kopf: Record<string, string>;
   private readonly begrenzer: Begrenzer;
-  anfragen = 0;
 
   constructor(benutzer: string, passwort: string, optionen: StudIPClientOptionen = {}) {
     this.basisUrl = optionen.basisUrl ?? BASIS_URL;
@@ -124,7 +123,6 @@ export class StudIPClient implements IStudIP {
       } catch (fehler) {
         throw new StudIPNichtErreichbar(fehler instanceof Error ? fehler.message : undefined);
       }
-      this.anfragen += 1;
       if (antwort.status === 401) throw new AnmeldungFehlgeschlagen();
       if (antwort.status >= 400) throw new StudIPFehler(antwort.status, pfad.split("?")[0]);
       return antwort;

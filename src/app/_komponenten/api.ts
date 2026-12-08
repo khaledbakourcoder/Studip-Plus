@@ -110,22 +110,24 @@ export interface DateiInfo {
   status: string;
   textstatus: string;
   groesse: number;
+  /** Größe für die Anzeige, vom Server formatiert */
+  groesseText: string;
   chdate: string;
   lokal: boolean;
 }
 
+/** Ordner im Ordnerbaum mit Anzahl der Dateien und Unterordnern (US-17). */
 export interface OrdnerInfo {
   id: string;
-/** Ordner im Ordnerbaum mit Anzahl der Dateien und Unterordnern (US-17). */
   name: string;
   anzahl: number;
   dateien: DateiInfo[];
   unterordner: OrdnerInfo[];
 }
 
+/** Fortschritt des laufenden oder letzten Syncs (US-04). */
 export interface SyncFortschritt {
   laeuft: boolean;
-/** Fortschritt des laufenden oder letzten Syncs (US-04). */
   phase: string;
   kurs: string | null;
   kursNr: number;
@@ -135,17 +137,17 @@ export interface SyncFortschritt {
   ergebnis: { neu: number; geaendert: number; entfernt: number; uebersprungen: number; nichtLesbar: number; hinweise: string[] } | null;
 }
 
+/** Anmeldestatus, Modus und Sync-Stand der App (US-02 AK3). */
 export interface Status {
   angemeldet: boolean;
-/** Anmeldestatus, Modus und Sync-Stand der App (US-02 AK3). */
   name: string | null;
   demo: boolean;
   letzterSync: string | null;
   sync: SyncFortschritt;
 }
 
+/** Modul mit Kennung und Namen, z. B. für Auswahllisten. */
 export interface ModulKurz {
   id: string;
-/** Modul mit Kennung und Namen, z. B. für Auswahllisten. */
   name: string;
 }
