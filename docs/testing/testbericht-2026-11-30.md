@@ -8,7 +8,7 @@
 
 | Angabe | Wert |
 |---|---|
-| Version | 0.9.0 (Branch `feature/nextjs-mvp`) |
+| Version | 0.9.0 (Tag `v0.9`); Nachträge bis Stand `main` vom 08.12.2026 |
 | Laufzeit | Node.js 24.14.0, Windows 11 |
 | Werkzeuge | Vitest 3.2.7, @vitest/coverage-v8, ESLint 9 mit `eslint-config-next` 16, TypeScript 6 |
 | Testdaten | Demo-Stud.IP mit erfundenen Kursen (siehe [Testkonzept](01-testkonzept.md)) |
@@ -54,19 +54,31 @@ Laufzeit etwa 7 Sekunden.
 
 Laufzeit etwa 12 Sekunden.
 
+**Nachtrag (08.12.2026, Branch `docs/testdoku-kursbuch`, nach dem Review in [04-review-protokoll.md](04-review-protokoll.md)):** Neu sind TC-U49 und TC-U50 (Refactoring, PR #50) und die unteren Grenznachbarn in TC-U01, TC-U06, TC-U21 und TC-U23. Der Architekturtest gehört nach dem Kursbuch zur statischen QS; er läuft weiter mit `npm test`. Typprüfung und Lint ohne Fehler, Abdeckungsschwelle aus dem Testkonzept eingehalten.
+
+| Stufe | Dateien | Tests | bestanden |
+|---|---|---|---|
+| Unit und Komponente | 6 | 132 | 132 |
+| Integration | 3 | 29 | 29 |
+| Architektur (statisch) | 1 | 7 | 7 |
+| Akzeptanz | 2 | 32 | 32 |
+| **Summe** | **12** | **200** | **200** |
+
+Laufzeit etwa 16 Sekunden.
+
 ### Testabdeckung (`npm run test:coverage`, nur `src/lib`)
 
-| Maß | 30.11.2026 | 04.12.2026 |
-|---|---|---|
-| Anweisungen | 95,5 % (2.420 von 2.534) | 95,6 % (2.464 von 2.578) |
-| Zweige | 86,1 % | 86,5 % (771 von 891) |
-| Funktionen | 92,9 % | 93,1 % (255 von 274) |
+| Maß | 30.11.2026 | 04.12.2026 | 08.12.2026 | Schwelle |
+|---|---|---|---|---|
+| Anweisungen (C0) | 95,5 % (2.420 von 2.534) | 95,6 % (2.464 von 2.578) | 95,7 % (2.470 von 2.580) | 85 % |
+| Zweige (C1) | 86,1 % | 86,5 % (771 von 891) | 86,9 % (778 von 895) | 80 % |
+| Funktionen | 92,9 % | 93,1 % (255 von 274) | 93,8 % (256 von 273) | – |
 
 Nicht abgedeckt sind vor allem `KeyringStore` (echter Schlüsselbund, 58 %), der Standard-Öffner (`explorer.exe`) und einzelne Fehlerzweige des Stud.IP-Clients. Die Oberfläche (`src/app`) ist nicht in der Messung; sie ist über die API-Tests und die manuellen Akzeptanztests geprüft.
 
 ### Manuelle Akzeptanztests und Systemtest
 
-- Demo-Modus im Browser: AT-M01 bis AT-M09 bestanden, AT-M04 teilweise, AT-M10 und AT-M11 offen (siehe [03-akzeptanztests.md](03-akzeptanztests.md)).
+- Demo-Modus im Browser: AT-M01 bis AT-M03, AT-M05 bis AT-M09, AT-M12 und AT-M13 bestanden, AT-M04 teilweise, AT-M10 und AT-M11 offen (siehe [03-akzeptanztests.md](03-akzeptanztests.md)).
 - Rauchtest Produktionsbuild: `npm run start:demo` startet in unter 1 s; Anmeldung über die API liefert den Namen, die Suche nach „Kettenregel“ liefert Treffer aus Mathematik 2 mit Seitenangabe; eine Anfrage mit `Host: evil.example` wird mit 403 abgewiesen.
 
 ### Abdeckung der Anforderungen
