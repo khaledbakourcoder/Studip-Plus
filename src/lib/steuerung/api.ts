@@ -4,6 +4,9 @@
  * Wandelt Fachfehler in HTTP-Statuscodes und deutsche Meldungen um und schützt die
  * lokale API vor Anfragen fremder Webseiten (nur 127.0.0.1/localhost, ändernde Aufrufe
  * nur vom eigenen Ursprung).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import {
@@ -91,6 +94,7 @@ export async function koerper<T extends object>(anfrage: Request): Promise<Parti
   }
 }
 
+/** Prüft einen Wert aus der Anfrage und gibt den passenden Quellentyp oder `null` zurück. */
 export function quellenTyp(wert: unknown): QuellenTyp | null {
   return Object.values(QuellenTyp).includes(wert as QuellenTyp) ? (wert as QuellenTyp) : null;
 }
@@ -112,6 +116,7 @@ export function trefferDarstellen(t: Treffer) {
   };
 }
 
+/** Wandelt eine Datei mit Ort in die JSON-Form der API. */
 export function dateiDarstellen(e: DateiMitOrt) {
   return {
     id: e.datei.id,
@@ -128,8 +133,10 @@ export function dateiDarstellen(e: DateiMitOrt) {
 }
 
 export type DateiDarstellung = ReturnType<typeof dateiDarstellen>;
+/** JSON-Form einer Datei in der API. */
 
 export interface OrdnerDarstellung {
+/** JSON-Form eines Ordners im Ordnerbaum der API. */
   id: string;
   name: string;
   anzahl: number;
@@ -138,6 +145,7 @@ export interface OrdnerDarstellung {
 }
 
 export function baumDarstellen(knoten: OrdnerKnoten[]): OrdnerDarstellung[] {
+/** Wandelt den Ordnerbaum in die JSON-Form der API. */
   return knoten.map((k) => ({
     id: k.id,
     name: k.name,

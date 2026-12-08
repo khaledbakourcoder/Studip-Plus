@@ -2,6 +2,9 @@
  * Repository für Fachobjekte und Sync-Zustand (Entwurfsmuster Repository, ADR-03).
  *
  * Dienste kennen nur `IRepository`. SQL steht ausschließlich hier und im Suchindex.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import type { Frist, FristHerkunft } from "../domaene/fristen";
@@ -89,6 +92,7 @@ function zuFrist(z: Zeile): Frist {
   };
 }
 
+/** Adapter für `IRepository`: speichert alle Fachobjekte in SQLite (ADR-03). Bekannter Code-Smell „Large Class“, siehe Coding-Standard §8. */
 const TABELLE_FUER_TYP: Record<QuellenTyp, string> = {
   [QuellenTyp.DATEI]: "datei",
   [QuellenTyp.ANKUENDIGUNG]: "ankuendigung",

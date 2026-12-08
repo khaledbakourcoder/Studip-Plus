@@ -1,3 +1,9 @@
+/**
+ * Route Handler für den Ordnerbaum eines Moduls (US-17 AK1–AK3).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { baumDarstellen, behandeln } from "@/lib/steuerung/api";
 

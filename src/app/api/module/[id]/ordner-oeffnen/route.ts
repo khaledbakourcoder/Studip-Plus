@@ -1,3 +1,9 @@
+/**
+ * Route Handler zum Öffnen des Modulordners im Dateimanager (US-17 AK5).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln } from "@/lib/steuerung/api";
 

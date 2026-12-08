@@ -1,3 +1,9 @@
+/**
+ * Seite „Dateien“: Modulauswahl und Ordnerbaum (US-07, US-17).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useState } from "react";

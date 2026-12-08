@@ -3,6 +3,9 @@
  *
  * Lädt Kurse, Ordner, Dateien, Termine, Ankündigungen und Nachrichten des aktuellen
  * Semesters. Bricht der Sync ab, bleibt alles bisher Geladene gültig (NFR-06).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { createHash } from "node:crypto";
@@ -23,6 +26,7 @@ import type { IFileStore, IRepository, IStudIP } from "../domaene/schnittstellen
 import type { AufbereitungService } from "./aufbereitung";
 
 export type Uhr = () => Date;
+/** Liefert die aktuelle Zeit; in Tests durch eine feste Uhr ersetzbar. */
 
 /** Erhöhen, wenn sich die Umwandlung ändert; der nächste Sync bereitet dann alle Dateien neu auf. */
 export const AUFBEREITUNG_VERSION = "ts-1";
@@ -65,6 +69,7 @@ function leererFortschritt(): SyncFortschritt {
 }
 
 export class SyncService {
+/** Anwendungsfall Synchronisieren (UC-02, US-04, US-05): gleicht Stud.IP mit dem lokalen Bestand ab und meldet den Fortschritt. */
   private stand: SyncFortschritt = leererFortschritt();
 
   constructor(

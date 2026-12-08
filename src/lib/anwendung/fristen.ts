@@ -3,6 +3,9 @@
  *
  * Zeigt anstehende Fristen aus Stud.IP und selbst eingetragene Fristen gemeinsam an.
  * Eigene Fristen liegen nur lokal und werden nie an Stud.IP übertragen (US-14 AK7).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { randomUUID } from "node:crypto";
@@ -12,11 +15,13 @@ import type { Frist, FristEingabe } from "../domaene/fristen";
 import type { IRepository } from "../domaene/schnittstellen";
 import type { Uhr } from "./sync";
 
+/** Frist mit Modulnamen und verbleibenden Tagen für die Anzeige (US-12 AK1, AK2). */
 export interface FristMitModul extends Frist {
   modulName: string;
   verbleibendeTage: number;
 }
 
+/** Anwendungsfälle Frist eintragen und Fristen verfolgen (UC-04, UC-05, US-12, US-14). */
 export class FristenService {
   constructor(
     private readonly repo: IRepository,

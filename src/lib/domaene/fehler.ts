@@ -1,6 +1,9 @@
 /**
  * Fachliche Fehler, die über Schichtgrenzen gehen. Sie liegen in der Domäne, damit die
  * Anwendungsschicht sie erkennt, ohne die Infrastruktur zu kennen.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 /** Stud.IP lehnt Benutzername oder Passwort ab (HTTP 401, US-01 AK2). */

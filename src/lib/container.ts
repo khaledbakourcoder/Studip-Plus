@@ -5,6 +5,9 @@
  * Gesteuert über Umgebungsvariablen, die `scripts/start.mjs` setzt:
  * - `STUDIP_PLUS_DEMO=1`: erfundenes Stud.IP und Zugangsdaten nur im Arbeitsspeicher
  * - `STUDIP_PLUS_DATEN`: Datenordner (Standard: %LOCALAPPDATA%\studip-plus bzw. ./demo-daten)
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import os from "node:os";
@@ -30,6 +33,7 @@ import { SqliteRepository } from "./infrastruktur/repository";
 import { studipFabrik } from "./infrastruktur/studip-client";
 import { Fts5Suchindex } from "./infrastruktur/suchindex";
 
+/** Alle Dienste der App, fertig verdrahtet (Composition Root). */
 export interface Dienste {
   demo: boolean;
   datenordner: string;
@@ -43,6 +47,7 @@ export interface Dienste {
   db: Datenbank;
 }
 
+/** Einstellungen zum Bau der Dienste; Tests ersetzen hier Adapter. */
 export interface DiensteOptionen {
   datenordner: string;
   demo: boolean;
@@ -54,6 +59,7 @@ export interface DiensteOptionen {
   welt?: DemoWelt;
 }
 
+/** Ordner für Datenbank und Dateien: Umgebungsvariable, Demo-Ordner oder Benutzerprofil. */
 export function standardDatenordner(demo: boolean): string {
   if (process.env.STUDIP_PLUS_DATEN) return path.resolve(process.env.STUDIP_PLUS_DATEN);
   if (demo) return path.resolve("demo-daten");

@@ -1,8 +1,12 @@
 /**
  * Zugriff der Oberfläche auf die lokale HTTP-API (Präsentationsschicht → Steuerung).
  * Die Oberfläche spricht nie direkt mit Diensten, Datenbank oder Stud.IP.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
+/** Fehlerantwort der lokalen API mit HTTP-Status und deutscher Meldung. */
 export class ApiFehler extends Error {
   constructor(
     readonly status: number,
@@ -19,10 +23,12 @@ async function auswerten<T>(antwort: Response): Promise<T> {
   return inhalt as T;
 }
 
+/** Liest JSON von der lokalen API, ohne Browser-Cache. */
 export async function holen<T>(pfad: string): Promise<T> {
   return auswerten<T>(await fetch(pfad, { cache: "no-store" }));
 }
 
+/** Schickt eine ändernde Anfrage (Standard POST) mit JSON-Körper an die lokale API. */
 export async function senden<T = unknown>(pfad: string, koerper?: object, methode = "POST"): Promise<T> {
   return auswerten<T>(
     await fetch(pfad, {
@@ -36,14 +42,17 @@ export async function senden<T = unknown>(pfad: string, koerper?: object, method
 /** Ereignis, nach dem Navigation und Ansichten ihre Daten neu laden (z. B. nach „gelesen“). */
 export const AKTUALISIEREN = "studip-plus:aktualisieren";
 
+/** Meldet allen Ansichten, dass sich Daten geändert haben; sie laden dann neu. */
 export function allesAktualisieren(): void {
   window.dispatchEvent(new Event(AKTUALISIEREN));
 }
 
 // --- Datentypen der API (Datumswerte kommen als ISO-Text) ---------------------------
 
+/** Art eines Eintrags in Neuigkeiten und Suche, wie ihn die API liefert. */
 export type QuellenTyp = "DATEI" | "ANKUENDIGUNG" | "NACHRICHT";
 
+/** Eintrag der Neuigkeiten-Liste, wie ihn die API liefert (US-11, US-16). */
 export interface Neuigkeit {
   typ: QuellenTyp;
   id: string;
@@ -56,6 +65,7 @@ export interface Neuigkeit {
   text: string;
 }
 
+/** Frist mit Modul und verbleibenden Tagen, wie sie die API liefert (US-12). */
 export interface Frist {
   id: string;
   modulId: string;
@@ -68,6 +78,7 @@ export interface Frist {
   verbleibendeTage: number;
 }
 
+/** Veranstaltungstermin für Zeitleiste und Modulansicht (US-13). */
 export interface Termin {
   id: string;
   beginn: string;
@@ -79,6 +90,7 @@ export interface Termin {
   faelltAus: boolean;
 }
 
+/** Suchtreffer mit Quelle und Ausschnitt (US-09, NFR-04). */
 export interface Treffer {
   quelleTyp: QuellenTyp;
   quelleId: string;
@@ -88,6 +100,7 @@ export interface Treffer {
   modulId: string | null;
 }
 
+/** Datei im Ordnerbaum mit Status und Größe (US-17). */
 export interface DateiInfo {
   id: string;
   name: string;
@@ -103,6 +116,7 @@ export interface DateiInfo {
 
 export interface OrdnerInfo {
   id: string;
+/** Ordner im Ordnerbaum mit Anzahl der Dateien und Unterordnern (US-17). */
   name: string;
   anzahl: number;
   dateien: DateiInfo[];
@@ -111,6 +125,7 @@ export interface OrdnerInfo {
 
 export interface SyncFortschritt {
   laeuft: boolean;
+/** Fortschritt des laufenden oder letzten Syncs (US-04). */
   phase: string;
   kurs: string | null;
   kursNr: number;
@@ -122,6 +137,7 @@ export interface SyncFortschritt {
 
 export interface Status {
   angemeldet: boolean;
+/** Anmeldestatus, Modus und Sync-Stand der App (US-02 AK3). */
   name: string | null;
   demo: boolean;
   letzterSync: string | null;
@@ -130,5 +146,6 @@ export interface Status {
 
 export interface ModulKurz {
   id: string;
+/** Modul mit Kennung und Namen, z. B. für Auswahllisten. */
   name: string;
 }

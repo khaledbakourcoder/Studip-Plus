@@ -1,5 +1,8 @@
 /**
  * DateienService: Dateien eines Moduls als Ordnerbaum anzeigen, suchen und öffnen (US-17).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { NichtGefunden } from "../domaene/fehler";
@@ -23,6 +26,7 @@ export function textstatus(datei: Datei): string {
   }
 }
 
+/** Knoten des Ordnerbaums eines Moduls mit Dateien und Unterordnern (US-17). */
 export interface OrdnerKnoten {
   id: string;
   name: string;
@@ -32,6 +36,7 @@ export interface OrdnerKnoten {
   unterordner: OrdnerKnoten[];
 }
 
+/** Anwendungsfall Dateien durchsuchen und öffnen (UC-08, US-17). */
 export class DateienService {
   constructor(
     private readonly repo: IRepository,

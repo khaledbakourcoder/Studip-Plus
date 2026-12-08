@@ -1,3 +1,9 @@
+/**
+ * Route Handler zum Abhaken und Wiederherstellen einer Frist (US-12 AK5, AK8).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln, koerper } from "@/lib/steuerung/api";
 

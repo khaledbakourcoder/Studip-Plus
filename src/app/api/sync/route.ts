@@ -1,3 +1,9 @@
+/**
+ * Route Handler zum Starten des Syncs und Abfragen des Fortschritts (US-04, US-05).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln } from "@/lib/steuerung/api";
 import { syncStarten } from "@/lib/steuerung/sync-starten";

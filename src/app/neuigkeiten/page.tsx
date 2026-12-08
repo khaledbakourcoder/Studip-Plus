@@ -1,3 +1,9 @@
+/**
+ * Seite „Neuigkeiten“ über alle Module mit Filtern (US-11, US-16).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useSearchParams } from "next/navigation";
@@ -173,6 +179,7 @@ function Neuigkeiten() {
   );
 }
 
+/** Seite „Neuigkeiten“; `Suspense` ist nötig, weil die Filter aus der URL gelesen werden. */
 export default function NeuigkeitenSeite() {
   return (
     <Suspense>

@@ -4,6 +4,9 @@
  * Verbirgt Basic Auth, Paginierung über `links.next` und das JSON:API-Format; nach außen
  * gibt es nur Fachobjekte. Der Client sendet nur GET-Anfragen (Stud.IP wird nie geändert)
  * und höchstens 4 gleichzeitig (NFR-08).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { AnmeldungFehlgeschlagen, StudIPFehler, StudIPNichtErreichbar } from "../domaene/fehler";
@@ -84,6 +87,7 @@ export class Begrenzer {
   }
 }
 
+/** Einstellungen des Stud.IP-Clients; Tests setzen eigene Adresse und `fetch`. */
 export interface StudIPClientOptionen {
   basisUrl?: string;
   fetch?: typeof fetch;

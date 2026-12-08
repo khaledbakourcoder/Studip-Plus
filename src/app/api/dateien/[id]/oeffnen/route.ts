@@ -1,3 +1,9 @@
+/**
+ * Route Handler zum Öffnen einer lokalen Datei (US-17 AK4, US-09 AK3).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { QuellenTyp } from "@/lib/domaene/modelle";
 import { behandeln } from "@/lib/steuerung/api";

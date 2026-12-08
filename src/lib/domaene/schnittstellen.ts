@@ -4,6 +4,9 @@
  * Die Dienste der Anwendungsschicht kennen nur diese Schnittstellen. Die Adapter in
  * `lib/infrastruktur/` setzen sie um; welcher Adapter genutzt wird, entscheidet allein
  * die Composition Root `lib/container.ts` (Dependency Inversion).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import type { Frist } from "./fristen";
@@ -85,12 +88,14 @@ export interface DateiMitOrt {
   modulName: string;
 }
 
+/** Termin mit dem Modul, zu dem er gehört (US-13). */
 export interface TerminMitModul {
   termin: Termin;
   modulId: string;
   modulName: string;
 }
 
+/** Kopfdaten eines Moduls: Nummern, Semester, Lehrende. */
 export interface ModulDetails {
   nummern: string[];
   semester: string | null;

@@ -1,3 +1,9 @@
+/**
+ * Route Handler für die Anmeldung bei Stud.IP (US-01, US-02).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { HttpFehler, behandeln, koerper } from "@/lib/steuerung/api";
 import { syncStarten } from "@/lib/steuerung/sync-starten";

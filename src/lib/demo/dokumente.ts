@@ -1,5 +1,8 @@
 /**
  * Erzeugt kleine, echte PDF- und PPTX-Dateien für Demo und Tests (ohne Netz, ohne echte Inhalte).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import JSZip from "jszip";

@@ -1,3 +1,9 @@
+/**
+ * Ordnerbaum der Dateien eines Moduls mit Filter, Status und Öffnen (US-17).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 "use client";
 
 import { useState } from "react";

@@ -1,3 +1,9 @@
+/**
+ * Anzeigeformate der Oberfläche in deutscher Schreibweise und Ortszeit (US-11, US-12, US-13).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import type { CSSProperties } from "react";
 
 /** Anzeigeformate der Oberfläche (deutsche Schreibweise, Ortszeit). */
@@ -6,10 +12,12 @@ export function datum(iso: string | Date): string {
   return new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
+/** Uhrzeit in Ortszeit, z. B. „14:15“. */
 export function uhrzeit(iso: string | Date): string {
   return new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
 }
 
+/** Datum und Uhrzeit, z. B. „Mo, 30.11., 14:15“. */
 export function datumZeit(iso: string | Date): string {
   return `${datum(iso)}, ${uhrzeit(iso)}`;
 }

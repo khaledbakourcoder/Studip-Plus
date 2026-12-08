@@ -1,3 +1,9 @@
+/**
+ * Route Handler für die Navigation: Module mit Zählern und nächster Frist (US-12 AK3).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { behandeln } from "@/lib/steuerung/api";
 

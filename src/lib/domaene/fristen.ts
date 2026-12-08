@@ -4,16 +4,21 @@
  * Eine Frist stammt entweder aus Stud.IP (abgeleitet aus Kursterminen, siehe
  * `istAbgabetermin`) oder ist selbst eingetragen. Selbst eingetragene Fristen
  * liegen nur lokal und gehen nie an Stud.IP (US-14 AK7).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import type { Termin } from "./modelle";
 
 export enum FristHerkunft {
+/** Woher eine Frist stammt: aus Stud.IP oder selbst eingetragen (ADR-11). */
   STUDIP = "STUDIP",
   EIGEN = "EIGEN",
 }
 
 export interface Frist {
+/** Abgabefrist eines Moduls (US-12, US-14). */
   id: string;
   modulId: string;
   titel: string;
@@ -77,6 +82,7 @@ export function nachFaelligkeit(a: Frist, b: Frist): number {
 /** Nur selbst eingetragene Fristen dürfen geändert oder gelöscht werden (US-14 AK5, AK6). */
 export function istAenderbar(frist: Frist): boolean {
   return frist.herkunft === FristHerkunft.EIGEN;
+/** Eingabe des Formulars „Frist eintragen“ bzw. „Frist ändern“ (US-14). */
 }
 
 // --- Eingabe und Prüfung (US-14 AK1–AK4) -----------------------------------------
@@ -86,8 +92,10 @@ export interface FristEingabe {
   titel: string;
   /** Datum als "JJJJ-MM-TT" */
   datum: string;
+/** Feld des Fristen-Formulars, an dem eine Fehlermeldung stehen kann. */
   /** Uhrzeit als "HH:MM", leer oder fehlend: Ende des Tages */
   uhrzeit?: string | null;
+/** Ergebnis der Prüfung einer Fristeingabe: Fehler je Feld und berechnete Fälligkeit (US-14 AK2, AK3). */
 }
 
 export type FristFeld = "titel" | "datum" | "uhrzeit" | "modulId";

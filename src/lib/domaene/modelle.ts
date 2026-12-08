@@ -4,6 +4,9 @@
  * Die Domäne hängt von keiner anderen Schicht ab (Architekturtest
  * tests/architektur/abhaengigkeiten.test.ts). Zeitpunkte sind `Date`-Objekte,
  * gespeichert werden sie als ISO-8601-Text in UTC.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 /** US-04 AK4: größere Dateien werden übersprungen. */
@@ -30,6 +33,7 @@ export enum DateiStatus {
   GEAENDERT = "GEAENDERT",
   ENTFERNT = "ENTFERNT",
   NICHT_LESBAR = "NICHT_LESBAR",
+/** Status einer Datei nach dem Sync (US-05, US-11, US-17 AK3). */
   UEBERSPRUNGEN = "UEBERSPRUNGEN",
 }
 
@@ -39,6 +43,7 @@ export enum QuellenTyp {
   NACHRICHT = "NACHRICHT",
 }
 
+/** Art einer Quelle in Suche und Neuigkeiten. */
 /** Schätzt Token als Zeichenzahl geteilt durch ZEICHEN_PRO_TOKEN (ADR-06, Regel 2). */
 export function tokensSchaetzen(text: string): number {
   return Math.max(1, Math.ceil(text.length / ZEICHEN_PRO_TOKEN));
@@ -56,6 +61,7 @@ export interface Semester {
   beginn: Date;
   ende: Date;
   istAktuell: boolean;
+/** Semester aus Stud.IP mit Beginn und Ende. */
 }
 
 export interface Modul {
@@ -64,11 +70,13 @@ export interface Modul {
 }
 
 export interface Kurs {
+/** Modul, zu dem ein oder mehrere Kurse gehören (US-08). */
   id: string;
   titel: string;
   nummer: string | null;
   dateibereichAktiv: boolean;
   startSemesterId: string | null;
+/** Veranstaltung aus Stud.IP. */
   /** null: unbegrenzter Kurs */
   endSemesterId: string | null;
   semesterId?: string | null;
@@ -81,6 +89,7 @@ export interface Person {
 }
 
 /** Rolle einer lehrenden Person im Kurs. */
+/** Person aus Stud.IP, z. B. Lehrende oder Absender einer Nachricht. */
 export type Lehrrolle = "dozent" | "tutor";
 
 export interface Lehrende {
@@ -89,11 +98,13 @@ export interface Lehrende {
 }
 
 export interface Ordner {
+/** Person mit ihrer Rolle in einem Kurs. */
   id: string;
   kursId: string;
   name: string;
   typ: string;
   elternId: string | null;
+/** Ordner im Dateibereich eines Kurses. */
   lesbar: boolean;
   dateiAnzahl: number | null;
 }
@@ -104,6 +115,7 @@ export interface Datei {
   ordnerId: string;
   /** files-ID, Teil des Delta-Schlüssels (US-05 AK3) */
   dateiId: string;
+/** Datei aus Stud.IP mit lokalem Speicherort und Status (US-04 bis US-07). */
   name: string;
   chdate: Date;
   groesse: number;
@@ -124,6 +136,7 @@ export interface Termin {
   beginn: Date;
   ende: Date | null;
   titel: string | null;
+/** Veranstaltungstermin eines Kurses (US-13). */
   art: string | null;
   raum: string | null;
   gruppe: string | null;
@@ -136,6 +149,7 @@ export interface Ankuendigung {
   titel: string;
   inhalt: string;
   veroeffentlicht: Date;
+/** Ankündigung eines Kurses (US-11). */
   gelesenAm: Date | null;
 }
 
@@ -145,6 +159,7 @@ export interface Nachricht {
   inhalt: string;
   gesendet: Date;
   absenderId: string | null;
+/** Stud.IP-Nachricht an die angemeldete Person (US-16). */
   absenderName: string | null;
   inStudipGelesen: boolean;
   gelesenAm: Date | null;
@@ -193,6 +208,7 @@ export interface SyncErgebnis {
   entfernt: number;
   uebersprungen: number;
   nichtLesbar: number;
+/** Zähler und Hinweise eines Sync-Laufs (US-04, US-05). */
   kurse: number;
   nachrichten: number;
   hinweise: string[];
@@ -204,6 +220,7 @@ export function leeresSyncErgebnis(): SyncErgebnis {
 
 // --- Fachregeln -------------------------------------------------------------------
 
+/** Neues Sync-Ergebnis mit allen Zählern auf null. */
 /** Liegt der Zeitpunkt im Semester (Grenzen eingeschlossen)? */
 export function semesterEnthaelt(semester: Semester, zeitpunkt: Date): boolean {
   return semester.beginn.getTime() <= zeitpunkt.getTime() && zeitpunkt.getTime() <= semester.ende.getTime();
@@ -241,6 +258,7 @@ export function dateiIstUnterstuetzt(datei: Pick<Datei, "name" | "mimeTyp">): bo
 
 /** Grund, warum die Datei nicht übernommen wird (US-04 AK4), sonst null. */
 export function ausschlussgrund(datei: Pick<Datei, "name" | "mimeTyp" | "herunterladbar" | "groesse">): string | null {
+/** Ob die Datei durchsuchbar gemacht werden kann, nach Endung oder MIME-Typ (US-07). */
   if (!datei.herunterladbar) return "nicht herunterladbar";
   if (datei.groesse > MAX_DATEIGROESSE) return "größer als 50 MB";
   if (!dateiIstUnterstuetzt(datei)) return "Dateityp nicht unterstützt";
@@ -253,6 +271,7 @@ export function istNeuOderGeaendert(datei: Pick<Datei, "status">): boolean {
 
 /** Läuft der Termin gerade (US-13 AK3)? */
 export function terminLaeuft(termin: Termin, jetzt: Date): boolean {
+/** Ob eine Datei seit dem letzten Lesen neu oder geändert ist (US-11). */
   const ende = termin.ende ?? termin.beginn;
   return termin.beginn.getTime() <= jetzt.getTime() && jetzt.getTime() <= ende.getTime();
 }

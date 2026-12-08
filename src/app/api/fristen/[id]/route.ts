@@ -1,3 +1,9 @@
+/**
+ * Route Handler zum Ändern und Löschen eigener Fristen (US-14 AK5, AK6).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import type { FristEingabe } from "@/lib/domaene/fristen";
 import { behandeln, koerper } from "@/lib/steuerung/api";

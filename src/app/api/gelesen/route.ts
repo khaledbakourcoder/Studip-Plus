@@ -1,3 +1,9 @@
+/**
+ * Route Handler, der einen Eintrag lokal als gelesen markiert (US-11 AK5, US-16 AK5).
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
+ */
 import { dienste } from "@/lib/container";
 import { HttpFehler, behandeln, koerper, quellenTyp } from "@/lib/steuerung/api";
 

@@ -1,5 +1,8 @@
 /**
  * Startet den Sync im Hintergrund; die Oberfläche fragt den Fortschritt über GET /api/sync ab.
+ *
+ * Autor: Khaled Bakour (mit KI-Unterstützung, siehe ki-nutzung.md)
+ * Erstellt: 30.11.2026
  */
 
 import { dienste } from "../container";
