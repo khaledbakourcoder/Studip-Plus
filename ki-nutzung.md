@@ -38,7 +38,7 @@ Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist
 | 30.11.2026 | Next.js-Implementierung und restliche Artefakte | Gesamtes Next.js-Projekt, Tests und fehlende Pflichtartefakte nach der Projektaufgabe; Tag v0.9; Neugestaltung mit `frontend-design`; exploratives Testen; BUG-02 bis BUG-13 | Gestaltung gewählt (erste Variante verworfen). Aufräumen der Dateiansicht und Gliederung der Neuigkeiten selbst vorgegeben. Abgleich mit den Vorgaben des Professors selbst angefragt. |
 | 01.12.2026 | Git-Prüfung, echter Test, GitHub | Historie geprüft; Test mit eigenem Stud.IP-Konto, BUG-14; Commits aufgeteilt; Prompts dieser Datei umformuliert; Issues und Board; Tags gepusht; tägliche Erinnerung | GitHub-Repository selbst angelegt. Test mit eigenem Konto freigegeben. Automatische tägliche Pushes gewünscht, von der KI abgelehnt (siehe P-31). |
 | 03.12.2026 | Zwei Funktionen über Issue, Branch und PR | US-12 AK8 (#25, PR #26) und US-11 AK6 (#27, PR #28); Klassendiagramme ergänzt | Vorschläge 1 und 2 ausgewählt; Merges freigegeben; selbst bemerkt, dass in Diagrammen Methoden und Attribute fehlten |
-| 04.12.2026 | Aufräumen, Meilensteine, Prüfvermerke | Ordner `spike-studip/` und `Software/` entfernt; CHANGELOG für v0.1 bis v0.3 (PR #29); Testbericht und Prüfvermerke (PR #30); Projektprüfung mit Codex | Aufräumen und beide Ergänzungen freigegeben. Zur Entstehung der Prüfvermerke siehe Abschnitt „Prüfvermerke“. |
+| 04.12.2026 | Aufräumen, Meilensteine, Prüfvermerke | Ordner `Software/` aus dem Projektordner verschoben; in `spike-studip/` nur Reste gelöscht (Ausgabe, Cache), die `README.md` mit den API-Ergebnissen bleibt; CHANGELOG für v0.1 bis v0.3 (PR #29); Testbericht und Prüfvermerke (PR #30); Projektprüfung mit Codex | Aufräumen und beide Ergänzungen freigegeben. Zur Entstehung der Prüfvermerke siehe Abschnitt „Prüfvermerke“. |
 | 07.–08.12.2026 | Prüfung der Abgabe und Korrekturen | Folien und Projektaufgabe mit dem Repository abgeglichen; Mängelliste; Korrektur dieser Datei; Issues #31 bis #42 und ihre Umsetzung | Prüfung selbst angestoßen. Vorgabe: in dieser Datei nur ausformulierte, inhaltlich unveränderte Prompts. |
 
 ## Prompts
@@ -113,6 +113,7 @@ Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist
 | Entfernung der KI am 10.11. aus Datenschutzgründen | Am 10.11. war der Grund die neue Idee, Daten mehrerer Plattformen zusammenzuführen (P-21). Die Sensibilität von KI und Hochschulfolien nannte der Projektbearbeiter am 26.11. (P-24). |
 | Phasen vor dem 29.10., Claude Design, Subagenten, Moodle-Anmeldung durch die KI, `frontend-design` und die Python-Implementierung vom 30.10. fehlten | Jetzt in „Werkzeuge“, „Übersicht“ und „Prompts“ ergänzt |
 | Prüfung des „Wortlauts der Änderung vom 13.11.2026“ am 04.12. | Diesen Wortlaut gibt es nicht, siehe „Prüfvermerke“ |
+| Am 04.12. seien die Ordner `spike-studip/` und `Software/` entfernt worden | `Software/` wurde aus dem Projektordner verschoben. In `spike-studip/` wurden nur die Reste gelöscht; die `README.md` mit den API-Ergebnissen ist im Repository geblieben, weil Code und Dokumente darauf verweisen. |
 
 ## Vorgaben des Projektbearbeiters
 
