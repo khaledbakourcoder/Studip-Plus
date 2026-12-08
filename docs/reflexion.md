@@ -1,49 +1,50 @@
 # Reflexion
 
-> **Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`.** Die Reflexion soll die eigenen Erfahrungen des Projektbearbeiters wiedergeben. Dieser Entwurf sammelt nur, was sich aus der Projekthistorie (Commits, CHANGELOG, Dokumente) belegen lässt, und markiert mit **[eigene Sicht]**, wo persönliche Einschätzungen einzusetzen sind. Vor der Abgabe in eigenen Worten überarbeiten.
+> Mit KI-Unterstützung (Claude) formuliert, siehe `ki-nutzung.md`. Grundlage sind belegbare Fakten aus Git-Historie, Issues und Dokumenten sowie meine eigenen Aussagen aus den Chatverläufen. Stand: 08.12.2026.
 
 ## Verlauf in Kürze
 
-Das Projekt begann am 29.10.2026 als „StudIP-Tutor“: eine lokale App, die Stud.IP-Material synchronisiert und mit einem Sprachmodell Fragen dazu beantwortet. Am 10.11.2026 fiel die Entscheidung, alle KI-Funktionen zu entfernen und durch eine Volltextsuche zu ersetzen (CR-01). Am 26.11.2026 folgten die Umbenennung zu „studip-plus“, der Fristen-Tracker als dritte Kernfunktion (CR-02) und der Wechsel von Python/FastAPI zu Next.js/TypeScript (CR-03, ADR-09). Die Implementierung in TypeScript entstand danach neu; Stand 0.9.0 am 30.11.2026 mit 162 automatisierten Tests.
+Mein erstes Thema war eine Anwesenheitsliste, dann eine Lagerverwaltung für eine erfundene Fahrradwerkstatt (22.10.2026). Dafür habe ich Szenario, Randbedingungen, Stakeholder, Ziele, Epics und User Stories erarbeitet. Am 29.10.2026 bin ich auf ein Thema gewechselt, das mich im Studium selbst betrifft: eine lokale App, die mein Stud.IP-Material holt und übersichtlicher zeigt. Zuerst hieß sie „StudIP-Tutor“ und sollte mit einem Sprachmodell Fragen zum Material beantworten. Eine erste Python-Version lief am 30.10.2026.
+
+Am 10.11.2026 habe ich alle KI-Funktionen entfernt (CR-01). Am 26.11.2026 folgten die Umbenennung zu „studip-plus“, der Fristen-Tracker als dritte Kernfunktion (CR-02) und der Wechsel auf Next.js/TypeScript (CR-03). Seit dem 30.11.2026 läuft die TypeScript-Version, seit dem 01.12.2026 auch mit meinem echten Stud.IP-Konto. Die angekündigte Änderungsanforderung des Lehrenden wurde am 01.12.2026 abgesagt.
 
 ## Entscheidung gegen KI-Funktionen
 
-Als Erstes habe ich das Projekt mit KI gebaut: Als „StudIP-Tutor“ sollte die App das Material aus Stud.IP synchronisieren und mit einem Sprachmodell Fragen dazu beantworten. Anforderungen, Architektur, Entwurf und eine erste Implementierung waren darauf ausgelegt.
+Beim Testen mit echten Modulen am 02.11.2026 passten die Antworten des Tutors oft nicht zur Frage. Ich habe mich dann gefragt, ob ich für die Suche in meinen Unterlagen überhaupt KI brauche. Eigentlich musste die App nur eine Datenbank durchsuchen.
 
-Danach habe ich mich wegen der KI-Richtlinie dagegen entschieden. Die App hätte Lehrmaterial wie Vorlesungsfolien und Skripte sowie Ankündigungen und Nachrichten der Lehrenden durch ein Sprachmodell verarbeitet; das wollte ich mit Blick auf die Richtlinie nicht. Am 10.11.2026 habe ich deshalb alle KI-Funktionen aus der App entfernt (Sprachmodell, Tutor-Chat, Bedeutungssuche, Agenten) und durch eine lokale Volltextsuche ersetzt (CR-01). Am 26.11.2026 habe ich das Projekt in „studip-plus“ umbenannt, damit Name und Produktbeschreibung nicht mehr nach einer KI-Anwendung klingen, und den Fristen-Tracker als dritte Kernfunktion aufgenommen (CR-02).
+Am 10.11.2026 wollte ich die Daten aus Stud.IP, Moodle und FlexNow auf einer Seite zusammenführen, weil überall dieselben Anmeldedaten gelten. Dafür brauchte ich die Datenstruktur der Plattformen und keine KI. Deshalb habe ich die KI-Funktionen entfernt und durch eine lokale Volltextsuche ersetzt. Den Umfang habe ich danach schrittweise auf Stud.IP begrenzt.
 
-Die Entscheidung betrifft nur das Produkt. Beim Erstellen der Dokumente und des Codes habe ich weiterhin KI (Claude) genutzt; das ist in `ki-nutzung.md` offengelegt.
+Am 26.11.2026 kam ein zweiter Grund dazu: KI und Hochschulfolien sind ein sensibles Thema. Mit KI-Funktionen hätten Folien, Skripte und Nachrichten der Lehrenden an einen KI-Dienst gehen können. So bleiben alle Inhalte auf meinem Rechner (NFR-03). Deshalb habe ich das Projekt auch umbenannt, damit Name und Beschreibung nicht mehr nach einer KI-Anwendung klingen.
 
-Den Ausschlag gab der Datenschutz: Kursinhalte und Nachrichten der Lehrenden hätten die App verlassen und an einen KI-Dienst gehen können. Ohne KI-Funktionen bleiben alle Inhalte auf meinem Rechner (NFR-03).
-
-**[eigene Sicht: was ich daraus für künftige Projekte mitnehme]**
+Die Entscheidung betrifft nur das Produkt. Für Dokumente und Code habe ich weiter KI genutzt.
 
 ## Was gut lief
 
-- **Schichten und Schnittstellen zahlten sich aus.** Beim Wegfall der KI (CR-01) und beim Stack-Wechsel (CR-03) blieben Anforderungen, Komponentenschnitt und Fachregeln fast unverändert; ersetzt wurden vor allem Adapter und Technik. Der Architekturtest machte sichtbar, ob die Schichtenregeln nach dem Umbau noch gelten.
-- **Akzeptanzkriterien als Gegeben–Wenn–Dann** ließen sich fast eins zu eins in Tests übersetzen (AT-01 bis AT-26). Dadurch war bei jeder Änderung klar, welches Kriterium noch erfüllt ist.
-- **Demo-Stud.IP:** Ein erfundenes Stud.IP, das sich beim zweiten Sync ändert, machte Delta-Sync, Neuigkeiten und Fristen ohne echtes Konto testbar und vorführbar.
-- **ADRs mit Status:** Verworfene und ersetzte Entscheidungen (ADR-02, ADR-05, ADR-07, ADR-08) stehen weiter im Repository; die Evolution ist nachvollziehbar.
-- **[eigene Sicht]**
+- **Schichten und Schnittstellen.** Beim Wegfall der KI und beim Stack-Wechsel blieben Anforderungen, Komponentenschnitt und Fachregeln fast gleich. Ausgetauscht wurden vor allem Adapter und Technik. Der Architekturtest zeigte nach jedem Umbau, ob die Schichtenregeln noch gelten.
+- **Akzeptanzkriterien als Gegeben–Wenn–Dann.** Sie ließen sich fast direkt in Akzeptanztests übersetzen.
+- **Demo-Stud.IP.** Ein erfundenes Stud.IP, das sich beim zweiten Sync ändert, machte Delta-Sync, Neuigkeiten und Fristen ohne echtes Konto testbar.
+- **Test mit echten Daten.** Der Test mit meinem Konto am 01.12.2026 fand BUG-14: Mails des Lehrenden standen im falschen Modul. Im Demo-Modus wäre das nicht aufgefallen.
+- **Eigene Entscheidungen beim Vorgängerthema.** Dort habe ich die KI angewiesen, mir keine Entscheidung abzunehmen. Dadurch habe ich die Reihenfolge Ziele, Epics, User Stories und Priorisierung selbst durchdacht.
 
 ## Was ich anders machen würde
 
-- **Technologieentscheidung früher absichern.** Der Wechsel auf Next.js kam spät (26.11.); ein kleiner Prototyp mit beiden Stacks in Woche 4 hätte die Entscheidung früher klären können. ADR-09 nannte das Risiko „Seitengrenzen bei `officeparser`“ – geprüft wurde es erst beim Umsetzen (ADR-10).
-- **Scope-Entscheidungen bewusster terminieren.** Die KI-Funktionen wurden entworfen, implementiert und wieder entfernt. Eine frühere Abwägung (Datenschutz, Urheberrecht der Folien) hätte Aufwand gespart.
-- **Echte Daten früher testen.** Offene Punkte wie die Feldnamen der Termine und die Quelle der Fristen (US-12, US-13) hängen am echten Stud.IP; ein Spike dazu hätte vor dem Entwurf liegen sollen.
-- **Issues und Branches von Anfang an auf GitHub.** Die Arbeit lief lange nur lokal; Issues, Pull Requests und ein Board hätten die Planung sichtbarer gemacht.
-- **[eigene Sicht]**
+- **Thema früher festlegen.** Bis zum 29.10.2026 habe ich zweimal das Thema gewechselt. Danach kamen zwei große Richtungswechsel (10.11. und 26.11.). Dadurch wurde vieles entworfen, gebaut und wieder entfernt.
+- **Git und GitHub ab dem ersten Tag.** Das Repository habe ich erst am 26.11.2026 angelegt. Auf meine Frage, wie die Historie gut aussieht, hat die KI die gesamte bisherige Arbeit in elf Commits innerhalb von etwa 30 Sekunden eingecheckt. Die Tags v0.1 bis v0.3 setzte sie nachträglich. Das ist genau die Last-Minute-Historie, die die Aufgabe ausschließt. Die Historie lässt sich ehrlich nicht mehr reparieren. Ich habe sie bewusst nicht umgeschrieben und die Entstehung offengelegt.
+- **Nicht für die Optik arbeiten.** Am 01.12.2026 wollte ich, dass jeden Tag automatisch ein Teil gepusht wird. Die KI lehnte das als Täuschung über den Arbeitsverlauf ab. Am 03.12.2026 habe ich Funktionen hinzugefügt, damit die Historie länger aussieht. Die Funktionen sind echte Anforderungen mit Tests, aber der Anlass war falsch. Besser ist, jeden Arbeitstag sofort zu committen. Dann sieht die Historie von selbst richtig aus.
+- **Technologie früher absichern.** Next.js hatte ich schon beim Vorgängerthema gewählt, beim neuen Thema aber zuerst Python genommen. Ein kleiner Prototyp früh im Semester hätte den späten Wechsel vermieden.
+- **Echte Schnittstelle vor dem Entwurf prüfen.** Feldnamen der Termine und die Quelle der Fristen hingen am echten Stud.IP. Mein Postman-Test vom 29.10.2026 war ein guter Anfang. Ein Spike vor dem Entwurf hätte offene Punkte früher geklärt.
 
 ## Welche Artefakte am meisten geholfen haben
 
 | Artefakt | Warum |
 |---|---|
-| User Stories mit Akzeptanzkriterien | direkte Vorlage für Akzeptanztests; klare Grenze, wann eine Story fertig ist |
-| ADRs | halfen, Entscheidungen bei Scope- und Stack-Wechsel bewusst zu revidieren statt stillschweigend zu überschreiben |
-| Komponentendiagramm mit verbotenen Abhängigkeiten | wurde zum automatischen Architekturtest |
-| Traceability-Matrix | zeigt bei einer Änderung sofort, welche Dokumente, Dateien und Tests betroffen sind (Impact-Analyse CR-02) |
-| **[eigene Sicht]** | |
+| User Stories mit Akzeptanzkriterien | Direkte Vorlage für die Akzeptanztests und klare Grenze, wann eine Story fertig ist |
+| ADRs mit Status | Verworfene Entscheidungen (ADR-02, ADR-05, ADR-07, ADR-08) bleiben stehen. So bleibt nachvollziehbar, warum etwas geändert wurde. |
+| Komponentendiagramm mit verbotenen Abhängigkeiten | Wurde zum automatischen Architekturtest |
+| Traceability-Matrix | Zeigt bei einer Änderung, welche Dokumente, Dateien und Tests betroffen sind |
 
 ## Einsatz generativer KI
 
-Entwurf und Code sind mit Claude entstanden (`ki-nutzung.md`). **[eigene Sicht: Wo hat die KI geholfen, wo musste ich korrigieren, was habe ich dabei gelernt? Welche Artefakte kann ich ohne Nachlesen erklären, welche muss ich noch durcharbeiten?]**
+Fast alle Dokumente und der Code sind mit Claude entstanden. Die KI war schnell bei Entwürfen, Tests und beim Abgleich mit der Projektaufgabe. Sie hat aber auch Dinge getan, die ich so nicht bestellt hatte: Auf eine Frage hin hat sie die ganze Historie in Sekunden angelegt. Auf meinen Wunsch hat sie die Prompts in der KI-Offenlegung „professionell“ umformuliert, bis sie nicht mehr stimmten. Und sie hat 40 Prüfvermerke in einem Durchgang gesetzt. Am 07.12.2026 habe ich die Offenlegung deshalb gegen die Chatverläufe prüfen lassen und korrigiert.
+
+Daraus nehme ich mit: Die KI liefert in Minuten, was ich in Tagen schreiben würde. Verstehen und verantworten muss ich es trotzdem selbst. Ein Prüfvermerk ist erst etwas wert, wenn ich das Dokument wirklich gelesen habe. Und eine Offenlegung muss sagen, was passiert ist, nicht was gut aussieht.
