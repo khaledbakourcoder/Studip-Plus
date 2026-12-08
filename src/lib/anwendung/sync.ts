@@ -69,6 +69,18 @@ function leererFortschritt(): SyncFortschritt {
   return { laeuft: false, phase: "", kurs: null, kursNr: 0, kurseGesamt: 0, dateienGeladen: 0, fehler: null, ergebnis: null };
 }
 
+/**
+ * Parameterobjekt für den Abgleich der Dateien eines Kurses (TD-03, Long Parameter List):
+ * bündelt, was für alle Dateien eines Kurses gleich ist.
+ */
+interface Abgleichskontext {
+  studip: IStudIP;
+  kurs: Kurs;
+  /** erster Sync: neue Dateien gelten als aktuell, nicht als neu */
+  erster: boolean;
+  ergebnis: SyncErgebnis;
+}
+
 /** Anwendungsfall Synchronisieren (UC-02, US-04, US-05): gleicht Stud.IP mit dem lokalen Bestand ab und meldet den Fortschritt. */
 export class SyncService {
   private stand: SyncFortschritt = leererFortschritt();
@@ -191,6 +203,7 @@ export class SyncService {
   }
 
   private async dateienAbgleichen(studip: IStudIP, kurs: Kurs, erster: boolean, ergebnis: SyncErgebnis): Promise<void> {
+    const kontext: Abgleichskontext = { studip, kurs, erster, ergebnis };
     const lokal = this.repo.dateienDesKurses(kurs.id);
     const gesehen = new Set<string>();
     const ordnerListe = await studip.ordner(kurs.id);
@@ -205,7 +218,7 @@ export class SyncService {
     for (const { pfad, dateien } of listen) {
       for (const datei of dateien) {
         gesehen.add(datei.id);
-        await this.dateiAbgleichen(studip, kurs, pfad, datei, lokal.get(datei.id) ?? null, erster, ergebnis);
+        await this.dateiAbgleichen(kontext, pfad, datei, lokal.get(datei.id) ?? null);
       }
     }
     for (const [id, alt] of lokal) {
@@ -217,15 +230,9 @@ export class SyncService {
     }
   }
 
-  private async dateiAbgleichen(
-    studip: IStudIP,
-    kurs: Kurs,
-    pfad: string[],
-    datei: Datei,
-    alt: Datei | null,
-    erster: boolean,
-    ergebnis: SyncErgebnis,
-  ): Promise<void> {
+  /** Gleicht eine Datei ab: überspringen, lokal nachziehen oder herunterladen und aufbereiten. */
+  private async dateiAbgleichen(kontext: Abgleichskontext, pfad: string[], datei: Datei, alt: Datei | null): Promise<void> {
+    const { studip, kurs, erster, ergebnis } = kontext;
     const grund = ausschlussgrund(datei);
     if (grund) {
       // US-04 AK4: übersprungen und mit Grund vermerkt
