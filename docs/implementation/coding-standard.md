@@ -72,8 +72,8 @@ Kursbuch 5.4: Code-Smells werden gesucht, behoben oder bewusst als technische Sc
 
 | ID | Smell | Fundstelle | Warum noch nicht behoben | Abbau |
 |---|---|---|---|---|
-| TD-01 | Large Class | `SqliteRepository` (39 Methoden) und `IRepository` | Aufteilung betrifft alle Dienste und Tests; Risiko kurz vor der Abgabe zu hoch | Je Fachobjekt ein Repository (Fristen, Dateien, Nachrichten …), siehe SOLID-Bewertung in `04-entwurfsprinzipien.md` |
-| TD-02 | Long Method | `SqliteRepository.neuigkeiten()` (75 Zeilen) | Drei ähnliche SQL-Abfragen; durch Akzeptanztests abgesichert | Je Quellentyp eine Hilfsmethode |
-| TD-03 | Long Parameter List | `SyncService.dateiAbgleichen()` (7 Parameter) | Privat, nur eine Aufrufstelle | Parameterobjekt „Abgleichskontext“ |
+| TD-01 | Large Class | `SqliteRepository` (41 Methoden, davon 3 private Hilfsmethoden aus TD-02) und `IRepository` | Aufteilung betrifft alle Dienste und Tests; Risiko kurz vor der Abgabe zu hoch | Je Fachobjekt ein Repository (Fristen, Dateien, Nachrichten …), siehe SOLID-Bewertung in `04-entwurfsprinzipien.md` |
+| TD-02 | Long Method | `SqliteRepository.neuigkeiten()` (75 Zeilen) | – | **behoben am 08.12.2026:** je Quellentyp eine Hilfsmethode (`neueDateien`, `ankuendigungenAlsNeuigkeit`, `nachrichtenAlsNeuigkeit`), höchstens 36 Zeilen |
+| TD-03 | Long Parameter List | `SyncService.dateiAbgleichen()` (7 Parameter) | – | **behoben am 08.12.2026:** Parameterobjekt `Abgleichskontext`, jetzt 4 Parameter |
 
-Die Schulden stehen auch in Issue #49 und werden nach v1.0 abgebaut.
+Die Schulden stehen auch in Issue #49. TD-02 und TD-03 sind abgebaut; TD-01 bleibt bis nach v1.0, weil die Aufteilung alle Dienste und Tests betrifft.

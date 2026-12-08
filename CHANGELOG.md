@@ -17,7 +17,7 @@ Stand 08.12.2026. Der Tag `v1.0` wird erst gesetzt, wenn der Lehrende Lesezugrif
 - **Oberfläche „Modern hell“** (Branch `feature/oberflaeche-modern`): helle Navigation mit Symbolen und Logo, jedes Modul mit fester Farbe an Kürzel-Kachel und Terminen, Karten mit weicheren Rundungen, Suchfeld mit Lupe, Reiter als Umschalter, Filter als Pillen; Datum als Überschrift von „Mein Tag“, Kennzahlen als eine Leiste. Systemschrift Segoe UI Variable, weiterhin keine Schriften aus dem Internet (NFR-03). Beschrieben in `docs/design/05-oberflaeche.md`.
 - **Dateiansicht aufgeräumt:** Module links als Liste statt 17 umbrechender Reiter; Dateien mit Typ-Kachel, Größe und Datum; Status nur noch als kurze Pille, wenn er etwas sagt; Ordner mit Symbol und Dateizahl; in der Seitenleiste der Modulansicht zweizeilige Namen.
 - **Neuigkeiten aufgeräumt:** eine Liste mit Zwischenüberschriften statt einer Karte je Zeitgruppe; Einträge mit Symbol der Art in der Modulfarbe, Titel ohne Linkfarbe, kurzer Detailzeile ohne Wiederholungen (z. B. kein „Ankündigung im Kurs …“ mehr) und Datum rechts; Filter als Umschalter. Standardmäßig nach Modul aufgeteilt (aufklappbare Blöcke, offen nur mit Ungelesenem), wahlweise nach Zeit. Die neue Darstellung der Einträge gilt auch für „Mein Tag“ und die Seitenleiste der Modulansicht.
-- **Code-Qualität** (#39): Dateikopf mit Zweck, Autor und Datum in allen Quelldateien, JSDoc für öffentliche Funktionen und Klassen; magische Zahlen als Konstanten (`BYTES_PRO_MB`, `MS_PRO_TAG`); eine Größenformatierung (`groesseLesbar`) und `modulIdVon()` statt doppelter Logik; toter Code entfernt. Register technischer Schulden TD-01 bis TD-03 im Coding-Standard (#49).
+- **Code-Qualität** (#39): Dateikopf mit Zweck, Autor und Datum in allen Quelldateien, JSDoc für öffentliche Funktionen und Klassen; magische Zahlen als Konstanten (`BYTES_PRO_MB`, `MS_PRO_TAG`); eine Größenformatierung (`groesseLesbar`) und `modulIdVon()` statt doppelter Logik; toter Code entfernt. Register technischer Schulden TD-01 bis TD-03 im Coding-Standard (#49); davon TD-02 (`neuigkeiten()` aufgeteilt) und TD-03 (Parameterobjekt `Abgleichskontext`) abgebaut.
 - **Entwurf** (#38): Klassendiagramm mit Multiplizitäten nach `schema.sql`, Assoziationsnamen, Rollen, Stereotypen und Parametertypen; ER-Diagramm mit `rolle`; SOLID einzeln begründet.
 - **Tests** (#40): Grenznachbarn ergänzt, Teststufen nach Kursbuch, Äquivalenzklassen und Kombinationsstrategie im Testkonzept, Spalten „Erwartet“ und „Schwere“; Abdeckungsschwelle C0 85 %, C1 80 % in `vitest.config.ts`. 200 Tests, C0 95,7 %, C1 86,9 %.
 - **Offenlegung und Meilensteine** (#31 bis #35): CHANGELOG für v0.1 bis v0.3, Testbericht auf 185 Tests, `ki-nutzung.md` mit den Chatverläufen abgeglichen, Absage der Änderungsanforderung vom 13.11.2026 in `change-request.md`, Reflexion fertiggestellt.
@@ -31,7 +31,7 @@ Stand 08.12.2026. Der Tag `v1.0` wird erst gesetzt, wenn der Lehrende Lesezugrif
 - Bedienbarkeitstest mit drei Personen ohne Vorkenntnisse steht aus (OFF-03, #17).
 - Netzwerkmitschnitt eines Syncs gegen das echte Stud.IP fehlt (OFF-04).
 - `KeyringStore` nicht automatisiert getestet (OFF-02); DOCX/XLSX ohne Seitenangabe, keine OCR (OFF-06); mehrere Kurse je Modul nicht umgesetzt (OFF-07).
-- Technische Schulden TD-01 bis TD-03 (#49).
+- Technische Schuld TD-01: `SqliteRepository` als Large Class (#49).
 
 ## [0.9.0] – 30.11.2026: Implementierung und Tests (Next.js/TypeScript)
 

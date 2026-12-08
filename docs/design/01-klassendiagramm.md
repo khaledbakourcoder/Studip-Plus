@@ -373,9 +373,17 @@ classDiagram
         -bereich(ergebnis: SyncErgebnis, beschreibung: string, arbeit: Funktion~Promise~void~~) Promise
         -kursAbgleichen(studip: IStudIP, kurs: Kurs, erster: boolean, ergebnis: SyncErgebnis) Promise
         -dateienAbgleichen(studip: IStudIP, kurs: Kurs, erster: boolean, ergebnis: SyncErgebnis) Promise
-        -dateiAbgleichen(studip: IStudIP, kurs: Kurs, pfad: string[], datei: Datei, alt: Datei?, erster: boolean, ergebnis: SyncErgebnis) Promise
+        -dateiAbgleichen(kontext: Abgleichskontext, pfad: string[], datei: Datei, alt: Datei?) Promise
         -nachrichtenAbgleichen(studip: IStudIP, nutzer: Person, semester: Semester, ergebnis: SyncErgebnis) Promise
     }
+    class Abgleichskontext {
+        <<value>>
+        +studip: IStudIP
+        +kurs: Kurs
+        +erster: boolean
+        +ergebnis: SyncErgebnis
+    }
+    SyncService ..> Abgleichskontext : nutzt
     class AufbereitungService {
         <<control>>
         +aufbereiten(datei: Datei, modulId: string) Promise~DateiStatus~
