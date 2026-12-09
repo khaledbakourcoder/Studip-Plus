@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
-> Stand 30.11.2026 (Version 0.9.0). Richtung: Anforderung → Use Case → Architektur → Entwurf → Code → Test. Pfade im Code relativ zu `src/`, Testfälle in [02-testfaelle.md](testing/02-testfaelle.md) und [03-akzeptanztests.md](testing/03-akzeptanztests.md).
+> Stand 09.12.2026 (Version 1.0.0); alle genannten Dateien, Funktionen und Test-IDs am 09.12.2026 im Code und in `tests/` nachgeschlagen. Richtung: Anforderung → Use Case → Architektur → Entwurf → Code → Test. Pfade im Code relativ zu `src/`, Testfälle in [02-testfaelle.md](testing/02-testfaelle.md) und [03-akzeptanztests.md](testing/03-akzeptanztests.md).
 
 Abkürzungen: **K** = Komponente in [02-komponenten.md](architecture/02-komponenten.md), **KD** = [Klassendiagramm](design/01-klassendiagramm.md), **SD** = [Sequenzdiagramme](design/02-sequenzdiagramme.md), **DM** = [Datenmodell](design/03-datenmodell.md)/[Schema](design/07-datenbankschema.md), **UI** = [Oberfläche](design/05-oberflaeche.md).
 

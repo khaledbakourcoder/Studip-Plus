@@ -1,5 +1,7 @@
 # Testbericht 30.11.2026
 
+> Abgelöst durch den [Testbericht vom 09.12.2026](testbericht-2026-12-09.md) für das Release v1.0. Dieser Bericht bleibt als Verlauf stehen.
+
 > Erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft: am 04.12.2026 vom Projektbearbeiter.
 >
 > Erster Testbericht für die Next.js/TypeScript-Umsetzung (ADR-09). Der Bericht vom [02.11.2026](testbericht-2026-11-02.md) betrifft die gelöschte Python-Implementierung und bleibt als Verlauf stehen.

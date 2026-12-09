@@ -7,21 +7,21 @@ Diese Datei legt offen, wo generative KI bei diesem Projekt eingesetzt wurde. Di
 - **Grundlage:** Die Angaben wurden am 08.12.2026 mit den gespeicherten Chatverläufen von Claude Code abgeglichen. Frühere Fassungen dieser Datei enthielten Fehler. Diese sind unten unter „Korrekturen“ aufgeführt.
 - **Prompts:** Sie sind sinngemäß wiedergegeben und sprachlich ausformuliert. Die Originale waren meist kurz und umgangssprachlich. Inhalt, Umfang und Absicht sind dabei unverändert geblieben. Wo das Original nur eine Zeile war, steht das in der Spalte „Anmerkung“.
 - **Rückfragen:** Viele Schritte bestätigte der Projektbearbeiter nur mit „Ja, …“. Solche Bestätigungen stehen beim jeweiligen Prompt und nicht als eigener Prompt.
-- **Codex:** Die Angaben zu OpenAI Codex (04.12.2026) stammen vom Projektbearbeiter. Für Codex liegen keine Verläufe vor, sie sind daher nicht gegengeprüft.
+- **Codex:** Die Angaben zu OpenAI Codex (04.12.2026) stammen vom Projektbearbeiter. Für Codex liegen keine Verläufe vor, sie sind daher nicht gegengeprüft. Vom 09.12.2026 liegt das Ergebnis selbst vor (Maßnahmenplan, P-52), der Prompt nicht.
 - **Verständnisfragen:** Reine Fragen ohne Auftrag (z. B. „Was ist FTS5?“) sind nicht einzeln aufgeführt.
 
 ## Werkzeuge
 
 | Werkzeug | Zeitraum | Zweck |
 |---|---|---|
-| Claude Code (Claude) | 21.10.–08.12.2026 | Artefakte, Code, Tests, Git und GitHub |
+| Claude Code (Claude) | 21.10.–09.12.2026 | Artefakte, Code, Tests, Git und GitHub |
 | Claude Design | 29.10. und 02.11.2026 | Oberflächenentwürfe (damals mit Tutor-Chat) |
 | Skill `frontend-design` | 30.11.2026 | Neugestaltung der Oberfläche |
 | Subagenten in `.claude/agents/` | ab 26.11.2026 | Je ein Agent pro Vorlesungsthema, aus den Kursfolien erzeugt |
 | Geplante Aufgabe in Claude Code | ab 01.12.2026 | Tägliche Erinnerung um 18 Uhr, nur lesend |
 | graphify | 21.10.2026 | Wissensgraph aus den Kursfolien |
 | Caveman-Plugin | ab 21.10.2026 | Kürzere Antworten im Chat, ohne Einfluss auf Dateien |
-| OpenAI Codex | 04.12.2026 | Projektprüfung und Ergänzung dieser Datei |
+| OpenAI Codex | 04.12. und 09.12.2026 | Projektprüfung und Ergänzung dieser Datei (04.12.); Maßnahmenplan für die Abgabe (09.12.) |
 
 ## Übersicht
 
@@ -40,6 +40,7 @@ Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist
 | 03.12.2026 | Zwei Funktionen über Issue, Branch und PR | US-12 AK8 (#25, PR #26) und US-11 AK6 (#27, PR #28); Klassendiagramme ergänzt | Vorschläge 1 und 2 ausgewählt; Merges freigegeben; selbst bemerkt, dass in Diagrammen Methoden und Attribute fehlten |
 | 04.12.2026 | Aufräumen, Meilensteine, Prüfvermerke | Ordner `Software/` aus dem Projektordner verschoben; in `spike-studip/` nur Reste gelöscht (Ausgabe, Cache), die `README.md` mit den API-Ergebnissen bleibt; CHANGELOG für v0.1 bis v0.3 (PR #29); Testbericht und Prüfvermerke (PR #30); Projektprüfung mit Codex | Aufräumen und beide Ergänzungen freigegeben. Zur Entstehung der Prüfvermerke siehe Abschnitt „Prüfvermerke“. |
 | 07.–08.12.2026 | Prüfung der Abgabe und Korrekturen | Folien und Projektaufgabe mit dem Repository abgeglichen; Mängelliste; Korrektur dieser Datei; Issues #31 bis #42 und ihre Umsetzung | Prüfung selbst angestoßen. Vorgabe: in dieser Datei nur ausformulierte, inhaltlich unveränderte Prompts. |
+| 09.12.2026 | Maßnahmenplan, Gegenprüfung, Korrekturen vor dem Neusetzen von v1.0 | Codex erstellte einen Maßnahmenplan; Claude prüfte ihn gegen Projektaufgabe, Kursbuch und GitHub-Historie, prüfte den Tag `v1.0` in einem frischen Klon, entwarf eine Nachricht an den Lehrenden und setzte Issue #58 um (MVP-Abnahme, Standangaben, Testbericht vom 09.12.2026 mit Browsertest im Demo-Modus) | Beide Prüfungen selbst angestoßen. Neusetzen des Tags nach eigener Angabe mit dem Lehrenden geklärt. Umsetzung und Merge freigegeben; den Tag setzt die KI nur nach ausdrücklicher Freigabe. |
 
 ## Prompts
 
@@ -96,6 +97,8 @@ Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist
 | P-49 | 07.12.2026 | „Lies alle Folien des Professors und die Abgabevorgaben. Prüfe, ob meine Abgabe bis jetzt ausreicht und was fehlt. Prüfe auch Issues, GitHub-Projekt und Commit-Namen. Untersuche vor allem die KI-Dokumentation, schreibe aber nichts hinein. Erstelle eine Liste der Mängel mit Lösungsvorschlägen und überlege genau, ob jede Lösung sinnvoll ist.“ | Nur lesend; Moodle-Anmeldung durch den Projektbearbeiter |
 | P-50 | 08.12.2026 | „Arbeite, bis alle bestehenden Punkte erledigt sind. Achte darauf, in die KI-Nutzung nur ausformulierte Prompts zu schreiben.“ | Umsetzung über Issues #31 bis #42 und Pull Requests #43 bis #54; die KI hat die Pull Requests nach bestandener Prüfung selbst zusammengeführt. Ein Befund der KI erwies sich als falsch (Review-Protokoll R-17). Lesezugriff für den Lehrenden, der Test mit drei Personen (#17), der Tag `v1.0` und die Abgabe in Moodle bleiben beim Projektbearbeiter. |
 | P-51 | 08.12.2026 | „Der Lesezugriff ist schon erledigt. Was ist mit dem Tag v1.0? Setze einen Tag.“ | Der Projektbearbeiter hatte das Repository selbst auf öffentlich gestellt. Die KI passte CHANGELOG und Review-Protokoll an (PR #55) und setzte den Tag `v1.0`. Der Test mit drei Personen (#17) war zu diesem Zeitpunkt noch offen und ist als Einschränkung vermerkt. |
+| P-52 | 09.12.2026 | Codex: Prompt nicht dokumentiert | Ergebnis: Maßnahmenplan für die Abgabe (lokale Datei, nicht im Repository) mit der Bitte um eine unabhängige Prüfung durch Claude |
+| P-53 | 09.12.2026 | „Lies die README.md im Ordner Projekt-Abgabe-Fertig-machen. Codex hat das Projekt untersucht und diesen Maßnahmenplan erstellt. Überprüfe ihn unabhängig und kritisch anhand der Projektaufgabe, des Kursbuchs und der GitHub-Historie. Teile mir mit, wo du zustimmst, widersprichst oder Ergänzungen empfiehlst. Ändere zunächst nichts.“ | Zuerst nur lesend, Tests und Build im frischen Klon des Tags. Danach bestätigt: „Ja, vorbereiten“ (Entwurf einer Nachricht an den Lehrenden zum Neusetzen des Tags und zur Themenabstimmung; versendet nicht von der KI), „Neusetzen bestätigt“, „Ja, mit Merge“ (Korrekturpaket über Issue #58) |
 
 ## Prüfvermerke
 
@@ -127,3 +130,4 @@ Die Spalte „Geprüft/verändert“ nennt nur, was in den Verläufen belegt ist
 | 01.12.2026 | Repository selbst angelegt; Commits aufteilen | P-37 |
 | 03.12.2026 | Vorschläge 1 und 2 umsetzen; Merges von PR #26 und #28 | P-42 |
 | 08.12.2026 | Nur ausformulierte, inhaltlich unveränderte Prompts in dieser Datei | P-50 |
+| 09.12.2026 | Plan zuerst nur prüfen, nichts ändern; danach Korrekturen mit Merge; Tag `v1.0` nur nach ausdrücklicher Freigabe neu setzen | P-53 |
