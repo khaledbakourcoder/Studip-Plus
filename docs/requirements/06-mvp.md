@@ -57,3 +57,16 @@ Videos, Archive, Dateien über 50 MB und nicht unterstützte Dateitypen sind nic
 - Alle Stories mit „ja“ sind abgenommen. Von US-08 gilt nur AK1.
 - NFR-01 bis NFR-04 sind erfüllt.
 - Ein Netzwerkmitschnitt während Sync und Nutzung zeigt an Stud.IP nur GET-Anfragen.
+
+### Stand der Abnahme bei Release v1.0
+
+Die Kriterien oben sind nicht vollständig erfüllt. Offene Punkte sind als Issues erfasst ([issues.md](../testing/issues.md)).
+
+| Kriterium | Stand | Nachweis bzw. offen |
+|---|---|---|
+| Stories mit „ja“ | abgenommen, mit Einschränkung bei US-13 | automatisierte Akzeptanztests AT-01 bis AT-27 bestanden; manuell AT-M04 nur teilweise und AT-M10 offen, die Logik prüfen TC-U07, AT-22 und TC-I23 |
+| NFR-01 | erfüllt, mit Einschränkung | AT-N01, TC-I30; der echte Schlüsselbund ist nicht automatisiert getestet (OFF-02, #16) |
+| NFR-02 | erfüllt | Architekturtests TC-A01 bis TC-A06; AT-N02 zählt Aufrufe von `fetch` statt eines Netzwerkmitschnitts |
+| NFR-03 | nicht vollständig nachgewiesen | AT-N02, TC-I24; Netzwerkmitschnitt eines Syncs gegen das echte Stud.IP fehlt (OFF-04, #18) |
+| NFR-04 | erfüllt, mit Einschränkung | TC-U05, TC-U42, AT-N03; DOCX und XLSX haben keine Seitenangabe (OFF-06, #20) |
+| Netzwerkmitschnitt, nur GET-Anfragen | offen | Der Stud.IP-Client sendet nur GET-Anfragen (TC-I24); ein Mitschnitt fehlt (OFF-04, #18) |
