@@ -2,7 +2,7 @@
 
 > Entwurf, erstellt mit KI-Unterstützung (Claude), siehe `ki-nutzung.md`. Geprüft und angepasst: am 04.12.2026 vom Projektbearbeiter.
 >
-> Stand 09.12.2026 (Version 1.0.0); die manuellen Tests stammen vom 30.11. und 03.12.2026 und wurden für v1.0 nicht wiederholt. Abgeleitet aus den Akzeptanzkriterien in [04-user-stories.md](../requirements/04-user-stories.md) und den Messungen in [05-nfr.md](../requirements/05-nfr.md). Automatisierte Tests: `tests/akzeptanz/user-stories.test.ts` (AT-01 bis AT-27) und `tests/akzeptanz/nfr.test.ts` (AT-N01 bis AT-N05). Manuelle Tests (AT-M…) laufen im Demo-Modus.
+> Stand 09.12.2026 (Version 1.0.0); die manuellen Tests stammen vom 30.11. und 03.12.2026; für v1.0 wurde nur AT-M04 wiederholt (09.12.2026, [Testbericht](testbericht-2026-12-09.md)). Abgeleitet aus den Akzeptanzkriterien in [04-user-stories.md](../requirements/04-user-stories.md) und den Messungen in [05-nfr.md](../requirements/05-nfr.md). Automatisierte Tests: `tests/akzeptanz/user-stories.test.ts` (AT-01 bis AT-27) und `tests/akzeptanz/nfr.test.ts` (AT-N01 bis AT-N05). Manuelle Tests (AT-M…) laufen im Demo-Modus.
 
 Testdaten: Demo-Stud.IP (siehe [Testkonzept](01-testkonzept.md), Abschnitt 4), Anmeldung `demo` / `demo`, Uhrzeit in automatisierten Tests Mo 30.11.2026, 15:00.
 
@@ -59,7 +59,7 @@ Vorbereitung: `npm run dev:demo -- --neu`, Browser auf `http://127.0.0.1:8766`, 
 | AT-M01 | US-01 AK2 | falsches Passwort, „Anmelden“ | rote Meldung „Benutzername oder Passwort falsch“ unter den Feldern | bestanden |
 | AT-M02 | NFR-07 | App öffnen → Zugangsdaten → „Anmelden“ | Sync startet ohne weiteren Klick, Fortschritt unten links; danach „Mein Tag“ mit Daten (3 Schritte) | bestanden |
 | AT-M03 | US-09 AK5 | App öffnen | „Mein Tag“ offen, Suchfeld oben | bestanden |
-| AT-M04 | US-13 AK1, AK3, AK4 | „Mein Tag“ → „Heute“ | Zeitleiste 08:00–18:00, rote Linie mit Uhrzeit, vergangene Termine blasser, laufender Termin grün mit „läuft“ | teilweise: Linie mit Uhrzeit und blasse vergangene Termine gesehen (16:24); „läuft“ war zur Testzeit nicht sichtbar, Logik durch TC-U07 geprüft |
+| AT-M04 | US-13 AK1, AK3, AK4 | „Mein Tag“ → „Heute“ | Zeitleiste 08:00–18:00, rote Linie mit Uhrzeit, vergangene Termine blasser, laufender Termin grün mit „läuft“ | bestanden (09.12.2026, 10:14: Linie mit Uhrzeit, Mathematik 2 blasser, Datenbanken grün mit „läuft“); am 30.11. nur teilweise, weil zur Testzeit kein Termin lief |
 | AT-M05 | US-12 AK1, AK4 | Navigation | „T−3“ bei Datenbanken in Signalfarbe, „T−9“ bei SE grau | bestanden |
 | AT-M06 | US-14 AK3, AK4 | Modul Datenbanken → „Fristen“ → „+ Frist eintragen“ → leer speichern; dann Datum 20.11.2026 | „Pflichtfeld“ an Titel und Datum; „Das Datum liegt in der Vergangenheit“ | bestanden |
 | AT-M07 | US-14 AK1 | Titel „Lerngruppe Klausur“, 08.12.2026, speichern | Frist mit „selbst eingetragen“, T−8, Links „ändern“/„löschen“; Zähler „Fristen“ 2 → 3 | bestanden |

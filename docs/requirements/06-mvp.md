@@ -64,7 +64,7 @@ Die Kriterien oben sind nicht vollständig erfüllt. Offene Punkte sind als Issu
 
 | Kriterium | Stand | Nachweis bzw. offen |
 |---|---|---|
-| Stories mit „ja“ | abgenommen, mit Einschränkung bei US-13 | automatisierte Akzeptanztests AT-01 bis AT-27 bestanden; manuell AT-M04 nur teilweise und AT-M10 offen, die Logik prüfen TC-U07, AT-22 und TC-I23 |
+| Stories mit „ja“ | abgenommen, mit Einschränkung bei US-13 | automatisierte Akzeptanztests AT-01 bis AT-27 bestanden; manuell ist AT-M10 (ausgefallener Termin) offen, die Logik prüfen AT-22 und TC-I23 |
 | NFR-01 | erfüllt, mit Einschränkung | AT-N01, TC-I30; der echte Schlüsselbund ist nicht automatisiert getestet (OFF-02, #16) |
 | NFR-02 | erfüllt | Architekturtests TC-A01 bis TC-A06; AT-N02 zählt Aufrufe von `fetch` statt eines Netzwerkmitschnitts |
 | NFR-03 | nicht vollständig nachgewiesen | AT-N02, TC-I24; Netzwerkmitschnitt eines Syncs gegen das echte Stud.IP fehlt (OFF-04, #18) |
