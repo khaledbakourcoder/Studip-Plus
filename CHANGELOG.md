@@ -6,6 +6,8 @@ Alle wichtigen Änderungen je Release. Releases sind Git-Tags je Meilenstein der
 
 Tag `v1.0`. Das Repository ist seit dem 08.12.2026 öffentlich, damit der Lehrende Lesezugriff hat. Der Bedienbarkeitstest mit drei Personen (NFR-07, #17) war beim Setzen des Tags noch nicht durchgeführt und steht unter „Bekannte Einschränkungen“.
 
+Der Tag `v1.0` wurde zuerst am 08.12.2026 auf `d5fc235` gesetzt. Nach den Korrekturen aus #58 wurde er vor dem Abgabetermin neu gesetzt; laut Projektbearbeiter ist das mit dem Lehrenden geklärt. Der Code blieb dabei unverändert, geändert wurden nur Dokumente.
+
 ### Neu
 - **Fristen wiederherstellen** (US-12 AK8, #25): Nach dem Abhaken zeigt jede Fristenliste „Rückgängig“; die Seite „Fristen“ blendet erledigte, noch nicht abgelaufene Fristen ein und holt sie mit „Wiederherstellen“ zurück (`GET /api/fristen?erledigt=1`, Tests TC-U47, TC-I39, AT-27).
 - **Rückfrage vor „Alle als gelesen markieren“** (US-11 AK6, #27): nennt Zahl, Art und Bereich der betroffenen Einträge; „Abbrechen“ ändert nichts; ohne Ungelesenes ist der Knopf deaktiviert (Test TC-U48, AT-M13).
@@ -20,6 +22,7 @@ Tag `v1.0`. Das Repository ist seit dem 08.12.2026 öffentlich, damit der Lehren
 - **Code-Qualität** (#39): Dateikopf mit Zweck, Autor und Datum in allen Quelldateien, JSDoc für öffentliche Funktionen und Klassen; magische Zahlen als Konstanten (`BYTES_PRO_MB`, `MS_PRO_TAG`); eine Größenformatierung (`groesseLesbar`) und `modulIdVon()` statt doppelter Logik; toter Code entfernt. Register technischer Schulden TD-01 bis TD-03 im Coding-Standard (#49); davon TD-02 (`neuigkeiten()` aufgeteilt) und TD-03 (Parameterobjekt `Abgleichskontext`) abgebaut.
 - **Entwurf** (#38): Klassendiagramm mit Multiplizitäten nach `schema.sql`, Assoziationsnamen, Rollen, Stereotypen und Parametertypen; ER-Diagramm mit `rolle`; SOLID einzeln begründet.
 - **Tests** (#40): Grenznachbarn ergänzt, Teststufen nach Kursbuch, Äquivalenzklassen und Kombinationsstrategie im Testkonzept, Spalten „Erwartet“ und „Schwere“; Abdeckungsschwelle C0 85 %, C1 80 % in `vitest.config.ts`. 200 Tests, C0 95,7 %, C1 86,9 %.
+- **Korrekturen vor dem Neusetzen des Tags** (#58): Stand der MVP-Abnahme mit offenen Punkten in `06-mvp.md`; Standangaben von Traceability-Matrix und Akzeptanztests auf v1.0 nach Nachprüfung aller Verweise; zusammengefasster Testbericht vom 09.12.2026 mit frischem Lauf und Start nach README (AT-M04 jetzt bestanden); getestete Node-Version im README; `ki-nutzung.md` um den 09.12.2026 ergänzt; Board-Status im Review-Protokoll und Angabe zu `spike-studip/` in `ki-nutzung.md` richtiggestellt (#56, #57).
 - **Offenlegung und Meilensteine** (#31 bis #35): CHANGELOG für v0.1 bis v0.3, Testbericht auf 185 Tests, `ki-nutzung.md` mit den Chatverläufen abgeglichen, Absage der Änderungsanforderung vom 13.11.2026 in `change-request.md`, Reflexion fertiggestellt.
 
 ### Behoben
