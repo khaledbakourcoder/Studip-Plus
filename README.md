@@ -12,7 +12,7 @@ Die App lädt die Materialien der Kurse des aktuellen Semesters auf den eigenen 
 
 ## Installation
 
-Voraussetzung: [Node.js](https://nodejs.org) ab Version 20 (LTS empfohlen). Im Projektordner:
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 20; getestet mit Node.js 24 LTS (Testbericht, CI). Im Projektordner:
 
 ```powershell
 npm install
